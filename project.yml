@@ -54,11 +54,20 @@ targets:
         com.apple.security.personal-information.calendars: true
         com.apple.security.files.user-selected.read-write: true
         com.apple.security.application-groups: [group.fr.prepa-mpsi]
+    postBuildScripts:
+      # Recopie toujours la dernière version de l'interface (App/Web), même si Xcode croit qu'elle n'a pas changé : Pull puis ⌘R suffit.
+      - name: Recopier l'interface
+        basedOnDependencyAnalysis: false
+        script: |
+          DEST="${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Web"
+          mkdir -p "$DEST"
+          rsync -a --delete "${SRCROOT}/App/Web/" "$DEST/"
     dependencies:
       - target: PrepaWidgets
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: fr.prepa-mpsi.app
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "1,2"
         SUPPORTS_MACCATALYST: NO
