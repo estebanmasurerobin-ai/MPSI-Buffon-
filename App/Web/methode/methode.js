@@ -65,7 +65,7 @@ const concours=[
  plus:{t:'Épreuves propres aux ENS',h:['Épreuve','Durée','Écoles'],r:[['Maths C','4 h','Les quatre ENS'],['Maths D','6 h','Ulm'],['Informatique fondamentale','4 h','Ulm, Lyon'],['Oral de maths propre à l’école',null,'Ulm, coef 30'],['Oral de maths commun',null,'Les quatre ENS'],['TIPE',null,'Lyon, Saclay, Rennes']]},
  et2:'Places en MP (2026)',
  ecoles:[['École polytechnique',163],['ENS Ulm',38],['ENS Paris-Saclay',21],['ENS Lyon',17],['ENS Rennes',null],['ESPCI',5]],
- regles:['Un seul écrit pour l’X et les ENS : chaque école choisit ses épreuves et ses coefficients.','À l’X, l’analyse de documents scientifiques remplace le TIPE.','À l’X, deux classements séparés : option informatique, ou physique et SI.','À l’X, les 3/2 ont 50 points de bonus, les 5/2 en ont 30.','À Ulm, le français et la langue ne comptent qu’à l’admission.'],
+ regles:['Un seul écrit pour l’X et les ENS : chaque école choisit ses épreuves et ses coefficients.','À l’X, l’analyse de documents scientifiques remplace le TIPE.','À l’X, deux classements séparés : option informatique, ou physique et SI.','À l’X, les 3/2 ont 50 points de bonus à l’écrit et 120 au classement final ; les 5/2, 30 puis 80.','À Ulm, le français et la langue ne comptent qu’à l’admission.'],
  src:['xS','ha','th','gp','st']}
 ];
 const fiches=[
