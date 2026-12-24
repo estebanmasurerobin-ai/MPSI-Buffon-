@@ -14,6 +14,7 @@ enum CleOrga {
     static let calendrier = "orga.calendrier"        // où vont les révisions planifiées
     static let listeRappels = "orga.listeRappels"    // où vont les rappels ajoutés par l'appli
     static let listesAccueil = "orga.listesAccueil"  // listes de Rappels montrées sur l'Accueil
+    static let encore = "orga.encore"              // calendrier où l'app Encore inscrit ses sessions de travail
     static let defaut = "Langue"                     // choix d'Estéban (24/12)
 }
 let reglagesOrga = UserDefaults(suiteName: "group.fr.prepa-mpsi") ?? .standard
@@ -24,6 +25,7 @@ final class Organisation: ObservableObject {
     @Published var evenements: [EKEvent] = []     // emploi du temps, colles, DS…
     @Published var rappels: [EKReminder] = []     // rappels non terminés
     @Published var acces = false
+    @Published var sessions: [EKEvent] = []      // sessions Encore des 35 derniers jours
 
     // Demande l'accès complet (iOS 17 / macOS 14) aux deux apps.
     func demanderAcces() async {
@@ -39,6 +41,13 @@ final class Organisation: ObservableObject {
         let fin = Calendar.current.date(byAdding: .day, value: 21, to: debut)!
         evenements = store.events(matching: store.predicateForEvents(withStart: debut, end: fin, calendars: nil))
             .sorted { $0.startDate < $1.startDate }
+        // Sessions de travail d'Encore (minuteur) : calendrier choisi dans Réglages, « Encore » par défaut.
+        let nomEncore = reglagesOrga.string(forKey: CleOrga.encore) ?? "Encore"
+        let calsEncore = store.calendars(for: .event).filter { $0.title == nomEncore }
+        if calsEncore.isEmpty { sessions = [] } else {
+            let d35 = Calendar.current.date(byAdding: .day, value: -35, to: debut)!
+            sessions = store.events(matching: store.predicateForEvents(withStart: d35, end: .now, calendars: calsEncore))
+        }
         let p = store.predicateForIncompleteReminders(withDueDateStarting: nil, ending: nil, calendars: nil)
         rappels = await withCheckedContinuation { c in store.fetchReminders(matching: p) { c.resume(returning: $0 ?? []) } }
     }
@@ -120,7 +129,9 @@ final class Organisation: ObservableObject {
             return String(format: "#%02x%02x%02x", Int(comps[0] * 255), Int(comps[1] * 255), Int(comps[2] * 255))
         }
         let ms: (Date) -> Double = { $0.timeIntervalSince1970 * 1000 }
-        let ev = evenements.filter { $0.endDate > .now }.prefix(60).map { e -> [String: Any] in
+        let nomEncore = reglagesOrga.string(forKey: CleOrga.encore) ?? "Encore"
+        let travail = sessions.filter { !$0.isAllDay }.map { e -> [String: Any] in ["d": ms(e.startDate), "f": ms(min(e.endDate, .now))] }
+        let ev = evenements.filter { $0.endDate > .now && $0.calendar.title != nomEncore }.prefix(60).map { e -> [String: Any] in
             ["t": e.title ?? "", "d": ms(e.startDate), "f": ms(e.endDate), "j": e.isAllDay, "lieu": e.location ?? "", "c": hex(e.calendar.cgColor)]
         }
         var listes: [String: Any] = [:]
@@ -131,7 +142,8 @@ final class Organisation: ObservableObject {
                 return o
             }
         }
-        return ["evenements": ev, "listes": listes, "calendriers": nomsCalendriers, "listesRappels": nomsListes]
+        let tous = store.calendars(for: .event).map(\.title).sorted()
+        return ["evenements": ev, "listes": listes, "calendriers": nomsCalendriers, "listesRappels": nomsListes, "tousCalendriers": tous, "travail": travail, "encore": nomEncore]
     }
 
     // Crée au besoin le calendrier « Révisions » et la liste « Prépa » (iCloud de préférence).
