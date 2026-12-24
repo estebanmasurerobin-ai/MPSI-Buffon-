@@ -413,7 +413,9 @@ main[data-v=subject] .segw{margin-bottom:8px}
 .pill b{font-weight:600;color:var(--fg,#eef2f8);white-space:nowrap}.pill span{color:var(--mute);font-size:13px}
 .agd{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px;margin:4px 0 10px}
 [data-v=accueil] .blk .agd{margin:4px 12px 12px}
-.agb{display:flex;flex-direction:column;gap:3px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.04);border-left:3px solid var(--c)}
+.agb{position:relative;display:flex;flex-direction:column;gap:3px;padding:11px 13px 11px 20px;border-radius:14px;background:color-mix(in srgb,var(--c) 13%,transparent)}
+.agb::before{content:'';position:absolute;left:6px;top:8px;bottom:8px;width:4px;border-radius:4px;background:var(--c)}
+.agh>span::first-letter{text-transform:uppercase}.agh>span{display:inline-block}
 .agb b{color:var(--c);font-size:13px;font-weight:600}.agb .t{font-weight:600;font-size:15px;line-height:1.25}.agb .s{color:var(--mute);font-size:12.5px}
 
 .ldash{margin:6px 0 22px}
@@ -430,6 +432,13 @@ button.rub:hover{border-color:var(--acc)}
 .rub .sic{width:46px;height:46px;border-radius:50%;border:1px solid var(--acc);display:grid;place-items:center;color:var(--acc);margin-bottom:6px}
 .rub .sic svg{width:22px;height:22px}
 .rub b{font:500 23px var(--serif)}.rub span:last-child{color:var(--mute);font-size:14px}
+
+.scr{max-height:340px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.agr.scr{max-height:220px;margin-top:6px}
+.agh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.agnav{display:inline-flex;gap:6px}
+button.agb0{width:34px;height:34px;min-height:0;margin:0;padding:0!important;border-radius:50%;border:1px solid rgba(242,193,78,.35);background:none!important;color:var(--acc)!important;font-size:20px;line-height:1;box-shadow:none}
+button.agb0:disabled{opacity:.3}
 </style>
 </head>
 <body>
@@ -1049,7 +1058,7 @@ const nat=m=>{try{window.webkit.messageHandlers.prepa.postMessage(m)}catch(e){}}
 let AG=null; // {evenements:[{t,d,f,j,lieu,c}], listes:{nom:[{id,t,d}]}, calendriers:[], listesRappels:[]}
 window.prepaNative={dl(n,t){DLST=[n,t];const e=document.getElementById('dlst');if(e)e.textContent=n+' / '+t},agenda(a){AG=a;if(['accueil','reglages'].includes(parse().v))render()},go(h){location.hash=h},reponses(l){for(const r of l||[]){const v=S.vocab[r.id];if(v)grade(v,r.su==='1','')}render()}};
 /* Tous les documents à garder sur l'appareil (app native) : PDF des sites et notebooks, sauf Bertault et BibMath */
-let DLST=null;const APPV='24 déc. 16 h 05';
+let DLST=null,AGI=0;const APPV='24 déc. 16 h 10';
 const allDocs=()=>{const out=new Set(),add=x=>{if(!x)return;if(x.nb){out.add(nbSrc(x.nb));return}for(const u of [x.u,x.u2]){if(!u||!/^https?:/.test(u)||/bertault|bibmath/i.test(u))continue;const m=u.match(/drive\.google\.com\/file\/d\/([^/]+)/);if(m)out.add('https://drive.usercontent.google.com/download?id='+m[1]+'&export=download');else if(/\.pdf($|\?)/i.test(u))out.add(u)}};
  for(const k in SUB){const s=SUB[k];for(const c of s.ch){for(const t of ['cours','exos','dm'])(c[t]||[]).forEach(add);for(const t of ['cours','exos'])carFor(c.id,t).forEach(add)}[].concat(s.extra||[]).forEach(e=>(e.items||[]).forEach(add));carExtra(k).forEach(([t,a])=>a.forEach(add))}
  try{(THEME.l||[]).forEach(add);LMETH.forEach(add)}catch(e){}return [...out]};
@@ -1057,20 +1066,22 @@ const natDoc=d=>{let u=d.u||'';const m=u.match(/drive\.google\.com\/file\/d\/([^
 const hm=d=>new Date(d).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
 const agendaHTML=()=>{if(!NAT)return '';if(!AG)return `<h2>À venir</h2><div class="list glass"><button class="row" id="nacc" style="all:unset;display:flex;padding:16px 18px;cursor:pointer;color:var(--acc);font-weight:600">Afficher mon Calendrier et mes Rappels</button></div>`;
  const ev=(AG.evenements||[]).slice(0,4);const jour=d=>{const x=new Date(d),t=new Date();t.setHours(0,0,0,0);const k=Math.round((new Date(x).setHours(0,0,0,0)-t)/864e5);return k===0?'Aujourd’hui':k===1?'Demain':x.toLocaleDateString('fr-FR',k<7?{weekday:'long'}:{weekday:'long',day:'numeric',month:'long'})};
- const all=AG.evenements||[],now=Date.now(),ymdD=d=>new Date(d).toDateString();
- const cours=all.filter(e=>!e.j&&new Date(e.f).getTime()>now);const d0=cours[0]&&ymdD(cours[0].d);const jl=cours.filter(e=>ymdD(e.d)===d0).slice(0,8);
- const boxes=jl.length?`<h2>${jour(jl[0].d)}</h2><div class="agd">${jl.map(e=>`<div class="agb" style="--c:${esc(e.c||'#f2c14e')}"><b>${hm(e.d)}</b><span class="t">${esc(e.t)}</span>${e.lieu?`<span class="s">${esc(e.lieu)}</span>`:''}</div>`).join('')}</div>`:'';
- if(document.documentElement.dataset.dev!=='iphone'&&boxes){const rest=all.filter(e=>!jl.includes(e)).slice(0,3);let h=boxes+(rest.length?`<div class="list glass agr">${rest.map(e=>`<div class="row"><span class="evc" style="background:${esc(e.c||'#f2c14e')}"></span><span class="tx"><span class="t">${esc(e.t)}</span><br><span class="s">${jour(e.d)}${e.j?'':' · '+hm(e.d)}${e.lieu?' · '+esc(e.lieu):''}</span></span></div>`).join('')}</div>`:'');
-  for(const [nom,l] of Object.entries(AG.listes||{}))if(l.length)h+=`<h2>${esc(nom)}</h2><div class="list glass">${l.slice(0,5).map(r=>`<div class="row"><button class="chk" data-rid="${esc(r.id)}" aria-label="Terminé"></button><span class="tx"><span class="t">${esc(r.t)}</span>${r.d?`<br><span class="s">${new Date(r.d).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</span>`:''}</span></div>`).join('')}</div>`;return h}
+ const all=(AG.evenements||[]).filter(e=>new Date(e.f).getTime()>Date.now()),ymdD=d=>new Date(d).toDateString();
+ if(document.documentElement.dataset.dev!=='iphone'){
+  const days=[...new Set(all.filter(e=>!e.j).map(e=>ymdD(e.d)))];AGI=Math.max(0,Math.min(AGI,days.length-1));const dk=days[AGI],jl=all.filter(e=>!e.j&&ymdD(e.d)===dk);
+  const nav=days.length>1?`<span class="agnav"><button class="agb0" data-agi="${AGI-1}" ${AGI?'':'disabled'} aria-label="Jour précédent">‹</button><button class="agb0" data-agi="${AGI+1}" ${AGI<days.length-1?'':'disabled'} aria-label="Jour suivant">›</button></span>`:'';
+  let h=`<h2 class="agh"><span>${jl.length?jour(jl[0].d):'Emploi du temps'}</span>${nav}</h2>${jl.length?`<div class="agd">${jl.map(e=>`<div class="agb" style="--c:${esc(e.c||'#f2c14e')}"><b>${hm(e.d)}</b><span class="t">${esc(e.t)}</span>${e.lieu?`<span class="s">${esc(e.lieu)}</span>`:''}</div>`).join('')}</div>`:'<div class="list glass"><div class="row"><span class="tx"><span class="t">Rien de prévu</span></span></div></div>'}`;
+  const rest=all.filter(e=>!jl.includes(e));if(rest.length)h+=`<div class="list glass agr scr">${rest.map(e=>`<div class="row"><span class="evc" style="background:${esc(e.c||'#f2c14e')}"></span><span class="tx"><span class="t">${esc(e.t)}</span><br><span class="s">${jour(e.d)}${e.j?'':' · '+hm(e.d)}${e.lieu?' · '+esc(e.lieu):''}</span></span></div>`).join('')}</div>`;
+  for(const [nom,l] of Object.entries(AG.listes||{}))if(l.length)h+=`<h2>${esc(nom)}</h2><div class="list glass scr">${l.map(r=>`<div class="row"><button class="chk" data-rid="${esc(r.id)}" aria-label="Terminé"></button><span class="tx"><span class="t">${esc(r.t)}</span>${r.d?`<br><span class="s">${new Date(r.d).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</span>`:''}</span></div>`).join('')}</div>`;return h}
  let h=`<h2>À venir</h2><div class="list glass">${ev.length?ev.map(e=>`<div class="row"><span class="evc" style="background:${esc(e.c||'#f2c14e')}"></span><span class="tx"><span class="t">${esc(e.t)}</span><br><span class="s">${jour(e.d)}${e.j?'':' · '+hm(e.d)+' – '+hm(e.f)}${e.lieu?' · '+esc(e.lieu):''}</span></span></div>`).join(''):'<div class="row"><span class="tx"><span class="t">Rien de prévu</span></span></div>'}</div>`;
- for(const [nom,l] of Object.entries(AG.listes||{}))if(l.length)h+=`<h2>${esc(nom)}</h2><div class="list glass">${l.slice(0,5).map(r=>`<div class="row"><button class="chk" data-rid="${esc(r.id)}" aria-label="Terminé"></button><span class="tx"><span class="t">${esc(r.t)}</span>${r.d?`<br><span class="s">${new Date(r.d).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</span>`:''}</span></div>`).join('')}</div>`;
+ for(const [nom,l] of Object.entries(AG.listes||{}))if(l.length)h+=`<h2>${esc(nom)}</h2><div class="list glass scr">${l.map(r=>`<div class="row"><button class="chk" data-rid="${esc(r.id)}" aria-label="Terminé"></button><span class="tx"><span class="t">${esc(r.t)}</span>${r.d?`<br><span class="s">${new Date(r.d).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</span>`:''}</span></div>`).join('')}</div>`;
  return h};
 const orgaReglages=()=>{if(!NAT)return '';const C=AG?.calendriers||[],L=AG?.listesRappels||[],show=SET.rshow||['Devoirs','À faire','Programmer'];
  const sel=(id,list,cur)=>`<select id="${id}">${list.map(n=>`<option${n===cur?' selected':''}>${esc(n)}</option>`).join('')}</select>`;
  return `<h2>Calendrier et Rappels</h2><div class="list glass">
  <div class="row set"><span class="tx"><span class="t">Révisions ajoutées dans</span></span>${sel('scal',C,SET.cal||'Langue')}</div>
  <div class="row set"><span class="tx"><span class="t">Rappels ajoutés dans</span></span>${sel('slst',L,SET.rlist||'Langue')}</div></div>
- <p class="lab" style="margin:16px 6px 8px">Listes sur l’Accueil</p><div class="list glass">${L.map(n=>`<label class="row set"><span class="tx"><span class="t">${esc(n)}</span></span><input type="checkbox" class="rshow" value="${esc(n)}"${show.includes(n)?' checked':''} style="width:auto"></label>`).join('')||'<div class="row"><span class="tx"><span class="s">Autorise l’accès à Rappels pour choisir.</span></span></div>'}</div>`};
+ <p class="lab" style="margin:16px 6px 8px">Rappels affichés sur l’Accueil</p><div class="list glass">${L.map(n=>`<label class="row set"><span class="tx"><span class="t">${esc(n)}</span></span><input type="checkbox" class="rshow" value="${esc(n)}"${show.includes(n)?' checked':''} style="width:auto"></label>`).join('')||'<div class="row"><span class="tx"><span class="s">Autorise l’accès à Rappels pour choisir.</span></span></div>'}</div>`};
 const natOrga=()=>nat({type:'reglagesOrga',calendrier:SET.cal||'Langue',liste:SET.rlist||'Langue',listesAccueil:SET.rshow||['Devoirs','À faire','Programmer']});
 const widgetSnap=()=>{if(!NAT)return;const g=+SET.goal||0,n=S.act[today()]?.n||0;
  const mats=['maths','physique','chimie','info','si'].filter(k=>SUB[k]).map(k=>{const [a,b]=pct(SUB[k].ch.map(c=>c.id));return {id:k,nom:SUB[k].n,faits:a,total:b,symbole:{maths:'sum',physique:'atom',chimie:'flask',info:'chevron.left.forwardslash.chevron.right',si:'gearshape.2'}[k]}});
@@ -1521,7 +1532,7 @@ app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.clo
  if(d.tg){const w=document.getElementById(d.tg);if(w){const show=w.hidden;app.querySelectorAll('.tgw').forEach(x=>x.hidden=true);app.querySelectorAll('[data-tg]').forEach(x=>x.classList.remove('on'));w.hidden=!show;t.classList.toggle('on',show)}return}
  if(d.mdel){e.preventDefault();if(!t.classList.contains('sure')){t.classList.add('sure');t.textContent='Supprimer';setTimeout(()=>{if(t.isConnected){t.classList.remove('sure');t.textContent='×'}},3000);return}mineDel(d.mdel);render();return}
  if(t.id==='nacc'){nat({type:'acces'});return}
- if(d.rid){t.classList.add('on');nat({type:'cocher',id:d.rid});return}
+ if(d.agi!==undefined){AGI=+d.agi;render();return}if(d.rid){t.classList.add('on');nat({type:'cocher',id:d.rid});return}
  if(t.id==='sexp'){exportData();return}
  if(t.id==='pcal'){const dv=$('#pdate')?.value,tv=$('#ptime')?.value||'18:00';if(!dv)return;const [y,m,dd]=dv.split('-').map(Number),[hh,mi]=tv.split(':').map(Number);
   const st=new Date(y,m-1,dd,hh,mi),mn=+($('#pdur')?.value||60);icsSave('revision.ics',icsMake({title:'Réviser : '+d.t,start:st,min:mn,desc:d.s}),{type:'evenement',titre:'Réviser : '+d.t,notes:d.s,debut:st.getTime(),minutes:mn,lien:'prepa://'+location.hash.slice(1)});return}
