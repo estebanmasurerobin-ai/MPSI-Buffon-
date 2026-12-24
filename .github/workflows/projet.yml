@@ -14,14 +14,21 @@ jobs:
       - uses: actions/checkout@v4
       - name: XcodeGen
         run: brew install xcodegen && xcodegen
+      - name: Vérifier qu'un clone propre compile sans XcodeGen
+        run: |
+          git add -f PrepaMPSI.xcodeproj App/Info.plist App/App.entitlements Widgets/Info.plist Widgets/Widgets.entitlements
+          rm -rf /tmp/propre && mkdir /tmp/propre
+          git ls-files -z --cached | xargs -0 -I{} rsync -R "{}" /tmp/propre/
       - name: Compiler pour Mac (sans signature)
+        working-directory: /tmp/propre
         run: xcodebuild -project PrepaMPSI.xcodeproj -scheme PrepaMPSI -destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO build -quiet
       - name: Compiler pour iPhone (sans signature)
+        working-directory: /tmp/propre
         run: xcodebuild -project PrepaMPSI.xcodeproj -scheme PrepaMPSI -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build -quiet
       - name: Enregistrer le projet dans le dépôt
         if: always()
         run: |
           git config user.name "Prépa (automatique)"
           git config user.email "actions@github.com"
-          git add -f PrepaMPSI.xcodeproj
+          git add -f PrepaMPSI.xcodeproj App/Info.plist App/App.entitlements Widgets/Info.plist Widgets/Widgets.entitlements
           git diff --cached --quiet || (git commit -m "Projet Xcode à jour [skip ci]" && git push)
