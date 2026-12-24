@@ -18,6 +18,18 @@ final class Pont: NSObject, ObservableObject {
     private let groupe = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupeApp)
     private var fichierDonnees: URL? { groupe?.appendingPathComponent("donnees.json") }
 
+    // Documents ajoutés par l'utilisateur : gardés à côté de ses données, d'une version à l'autre.
+    private var dossierMesDocs: URL {
+        let base = groupe ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        let u = base.appendingPathComponent("MesDocuments", isDirectory: true)
+        try? FileManager.default.createDirectory(at: u, withIntermediateDirectories: true)
+        return u
+    }
+    private func fichierMien(_ id: String) -> URL? {
+        guard !id.isEmpty, id.allSatisfy({ $0.isLetter || $0.isNumber }) else { return nil }
+        return dossierMesDocs.appendingPathComponent(id)
+    }
+
     func creer() -> WKWebView {
         if let w = web { return w }
         let config = WKWebViewConfiguration()
@@ -132,6 +144,13 @@ extension Pont: WKScriptMessageHandler {
                 i.ecrire()
                 WidgetCenter.shared.reloadAllTimelines()
             }
+        case "fichierAjout":
+            if let id = m["id"] as? String, let b = m["data"] as? String,
+               let d = Data(base64Encoded: b), let u = fichierMien(id) {
+                try? d.write(to: u, options: .atomic)
+            }
+        case "fichierSuppr":
+            if let id = m["id"] as? String, let u = fichierMien(id) { try? FileManager.default.removeItem(at: u) }
         case "export":
             if let json = m["json"] as? String { partager(json) }
         default: break
@@ -167,6 +186,15 @@ extension Pont: WKURLSchemeHandler {
            let u = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "u" })?.value,
            let distant = URL(string: u) {
             servirDoc(distant, tache)
+            return
+        }
+        if url.path == "/mien" {
+            let id = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "id" })?.value ?? ""
+            if let u = fichierMien(id), let d = try? Data(contentsOf: u) {
+                repondre(tache, url: url, code: 200, type: "application/octet-stream", data: d)
+            } else {
+                repondre(tache, url: url, code: 404, type: "text/plain", data: Data())
+            }
             return
         }
         let chemin = url.path.isEmpty || url.path == "/" ? "index.html" : String(url.path.dropFirst())
