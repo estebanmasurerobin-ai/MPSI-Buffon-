@@ -1,5 +1,5 @@
 /* Cartes de révision : [clé, type, recto, verso]. Ne jamais changer une clé : la progression en dépend. */
-(window.CARTES=window.CARTES||{}).m05=[
+(window.CARTES=window.CARTES||{})["m05"]=[
  ["001", "def", "Quand dit-on que \\(f\\) est bornée sur \\(D\\), avec une valeur absolue ?", "\\(\\exists M\\geqslant0,\\ \\forall x\\in D,\\ |f(x)|\\leqslant M\\)"],
  ["002", "piege", "Quelle est la différence entre un majorant et un maximum de \\(f\\) ?", "Le maximum est un majorant atteint par \\(f\\)."],
  ["003", "thm", "\\(f\\) est décroissante et \\(g\\) aussi. Quelle est la monotonie de \\(g\\circ f\\) ?", "Croissante."],
@@ -36,5 +36,11 @@
  ["034", "piege", "Pour quels \\(x\\) a-t-on \\(\\arcsin(\\sin x)=x\\) ?", "Seulement pour \\(x\\in\\left[-\\frac\\pi2,\\frac\\pi2\\right]\\)."],
  ["035", "exo", "Simplifier \\(\\cos(\\arcsin x)\\) pour \\(x\\in[-1,1]\\).", "\\(\\sqrt{1-x^2}\\)"],
  ["036", "methode", "Comment met-on \\(a\\cos x+b\\sin x\\) sous la forme \\(A\\cos(x-\\varphi)\\), avec \\((a,b)\\neq(0,0)\\) ?", "On factorise par \\(A=\\sqrt{a^2+b^2}\\), puis on choisit \\(\\varphi\\) tel que \\(\\cos\\varphi=\\frac aA\\) et \\(\\sin\\varphi=\\frac bA\\)."],
- ["037", "demo", "<b>Démontrer</b><br>\\(\\arctan x+\\arctan\\dfrac1x=\\dfrac\\pi2\\) pour \\(x\\gt 0\\).", "<ol><li>On dérive la somme : la dérivée est nulle.</li><li>\\(\\mathbb R_+^*\\) est un intervalle, donc la somme est constante.</li><li>On calcule sa valeur en \\(x=1\\).</li></ol>"]
+ ["037", "demo", "<b>Démontrer</b><br>\\(\\arctan x+\\arctan\\dfrac1x=\\dfrac\\pi2\\) pour \\(x\\gt 0\\).", "<ol><li>On dérive la somme : la dérivée est nulle.</li><li>\\(\\mathbb R_+^*\\) est un intervalle, donc la somme est constante.</li><li>On calcule sa valeur en \\(x=1\\).</li></ol>"],
+ ["038", "cl", "<b>Exercice classique</b><br>Résoudre \\(\\cos x+\\sqrt3\\sin x=1\\).", "<ol><li>On factorise par \\(2\\) : \\(2\\cos\\left(x-\\frac\\pi3\\right)=1\\).</li><li>\\(\\cos\\left(x-\\frac\\pi3\\right)=\\cos\\frac\\pi3\\).</li><li>\\(x\\equiv\\frac{2\\pi}3\\) ou \\(x\\equiv0\\ [2\\pi]\\).</li></ol>"],
+ ["039", "cl", "<b>Exercice classique</b><br>Calculer \\(\\arctan\\dfrac12+\\arctan\\dfrac13\\).", "<ol><li>La somme est dans \\(\\left]0,\\frac\\pi2\\right[\\), car chaque terme est inférieur à \\(\\frac\\pi4\\).</li><li>Sa tangente vaut \\(\\frac{1/2+1/3}{1-1/6}=1\\).</li><li>Résultat : \\(\\frac\\pi4\\).</li></ol>"],
+ ["040", "cl", "<b>Exercice classique</b><br>Quelle est la limite de \\(\\left(1+\\dfrac1x\\right)^x\\) en \\(+\\infty\\) ?", "<ol><li>On écrit \\(e^{x\\ln(1+1/x)}\\).</li><li>\\(x\\ln\\left(1+\\frac1x\\right)=\\frac{\\ln(1+h)}h\\) avec \\(h=\\frac1x\\to0\\).</li><li>Ce quotient tend vers \\(1\\), donc la limite est \\(e\\).</li></ol>"],
+ ["041", "cl", "<b>Exercice classique</b><br>Comparer \\(e^\\pi\\) et \\(\\pi^e\\).", "<ol><li>On étudie \\(f(x)=\\frac{\\ln x}x\\) sur \\(\\mathbb R_+^*\\) : \\(f'(x)=\\frac{1-\\ln x}{x^2}\\).</li><li>\\(f\\) a un maximum strict en \\(e\\), donc \\(\\frac{\\ln\\pi}\\pi\\lt \\frac1e\\).</li><li>Donc \\(e\\ln\\pi\\lt \\pi\\) et \\(\\pi^e\\lt e^\\pi\\).</li></ol>"],
+ ["042", "cl", "<b>Exercice classique</b><br>Comparer les fonctions \\(\\arctan(\\operatorname{sh}x)\\) et \\(\\arcsin(\\operatorname{th}x)\\).", "<ol><li>On dérive les deux fonctions : chacune donne \\(\\frac1{\\operatorname{ch}x}\\).</li><li>\\(\\mathbb R\\) est un intervalle, donc la différence est constante.</li><li>Elle est nulle en \\(0\\) : les deux fonctions sont égales.</li></ol>"],
+ ["043", "cl", "<b>Exercice classique</b><br>Montrer que \\(x-\\dfrac{x^3}6\\leqslant\\sin x\\leqslant x\\) pour \\(x\\geqslant0\\).", "<ol><li>\\(x-\\sin x\\) a pour dérivée \\(1-\\cos x\\geqslant0\\) et s’annule en \\(0\\).</li><li>Pour l’autre inégalité, on dérive \\(\\sin x-x+\\frac{x^3}6\\) : on obtient \\(\\cos x-1+\\frac{x^2}2\\).</li><li>Sa dérivée \\(x-\\sin x\\) est positive, donc tout est positif en remontant.</li></ol>"]
 ];

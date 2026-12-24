@@ -1,5 +1,5 @@
 /* Cartes de révision : [clé, type, recto, verso]. Ne jamais changer une clé : la progression en dépend. */
-(window.CARTES=window.CARTES||{}).m02=[
+(window.CARTES=window.CARTES||{})["m02"]=[
  ["001", "thm", "Que vaut \\(\\displaystyle\\sum_{k=1}^nk\\) ?", "\\(\\dfrac{n(n+1)}2\\)"],
  ["002", "thm", "Que vaut \\(\\displaystyle\\sum_{k=1}^nk^2\\) ?", "\\(\\dfrac{n(n+1)(2n+1)}6\\)"],
  ["003", "thm", "Que vaut \\(\\displaystyle\\sum_{k=1}^nk^3\\) ?", "\\(\\left(\\dfrac{n(n+1)}2\\right)^2\\)"],
@@ -29,5 +29,12 @@
  ["027", "methode", "Comment majore-t-on un quotient de réels strictement positifs ?", "On majore le numérateur et on minore le dénominateur par un réel strictement positif."],
  ["028", "methode", "Comment simplifie-t-on \\(\\sqrt a-\\sqrt b\\) quand on veut une limite ou une majoration ?", "On multiplie et on divise par \\(\\sqrt a+\\sqrt b\\), ce qui donne \\(\\dfrac{a-b}{\\sqrt a+\\sqrt b}\\)."],
  ["029", "demo", "<b>Démontrer</b><br>\\(\\sqrt2\\) est irrationnel.", "<ol><li>On suppose \\(\\sqrt2=\\frac pq\\) avec une fraction irréductible.</li><li>\\(p^2=2q^2\\) donc \\(p\\) est pair.</li><li>On écrit \\(p=2k\\) : alors \\(q\\) est pair aussi.</li><li>C’est absurde, car la fraction était irréductible.</li></ol>"],
- ["030", "demo", "<b>Démontrer</b><br>La formule du binôme, par récurrence.", "<ol><li>On multiplie la formule au rang \\(n\\) par \\((a+b)\\).</li><li>On décale l’indice dans l’une des deux sommes.</li><li>On regroupe avec la formule de Pascal.</li></ol>"]
+ ["030", "demo", "<b>Démontrer</b><br>La formule du binôme, par récurrence.", "<ol><li>On multiplie la formule au rang \\(n\\) par \\((a+b)\\).</li><li>On décale l’indice dans l’une des deux sommes.</li><li>On regroupe avec la formule de Pascal.</li></ol>"],
+ ["031", "cl", "<b>Exercice classique</b><br>Calculer \\(\\displaystyle\\sum_{k=0}^nk\\binom nk\\).", "<ol><li>Pour \\(k\\geqslant1\\), \\(k\\binom nk=n\\binom{n-1}{k-1}\\).</li><li>On sort \\(n\\) et on décale l’indice : \\(n\\sum_{j=0}^{n-1}\\binom{n-1}j\\).</li><li>Résultat : \\(n2^{n-1}\\).</li></ol>"],
+ ["032", "cl", "<b>Exercice classique</b><br>Calculer \\(\\displaystyle\\sum_{1\\leqslant i,j\\leqslant n}\\min(i,j)\\).", "<ol><li>On compte les couples dont le minimum est au moins \\(k\\) : il y en a \\((n-k+1)^2\\).</li><li>La somme vaut donc \\(\\sum_{k=1}^n(n-k+1)^2=\\sum_{j=1}^nj^2\\).</li><li>Résultat : \\(\\frac{n(n+1)(2n+1)}6\\).</li></ol>"],
+ ["033", "cl", "<b>Exercice classique</b><br>Calculer \\(\\displaystyle\\sum_{k=1}^nk\\cdot k!\\).", "<ol><li>On écrit \\(k\\cdot k!=(k+1)!-k!\\).</li><li>La somme est télescopique.</li><li>Résultat : \\((n+1)!-1\\).</li></ol>"],
+ ["034", "cl", "<b>Exercice classique</b><br>Calculer \\(\\displaystyle\\prod_{k=2}^n\\left(1-\\frac1{k^2}\\right)\\).", "<ol><li>\\(1-\\frac1{k^2}=\\frac{k-1}k\\times\\frac{k+1}k\\).</li><li>Les deux produits sont télescopiques : \\(\\frac1n\\) et \\(\\frac{n+1}2\\).</li><li>Résultat : \\(\\frac{n+1}{2n}\\).</li></ol>"],
+ ["035", "cl", "<b>Exercice classique</b><br>Montrer que \\(\\displaystyle\\sum_{k=1}^n\\frac1{\\sqrt k}\\geqslant2\\left(\\sqrt{n+1}-1\\right)\\).", "<ol><li>\\(\\sqrt{k+1}-\\sqrt k=\\frac1{\\sqrt{k+1}+\\sqrt k}\\leqslant\\frac1{2\\sqrt k}\\).</li><li>Donc \\(\\frac1{\\sqrt k}\\geqslant2(\\sqrt{k+1}-\\sqrt k)\\).</li><li>On somme : le membre de droite est télescopique.</li></ol>"],
+ ["036", "cl", "<b>Exercice classique</b><br>Calculer \\(\\displaystyle\\sum_{k=0}^nkx^k\\) pour \\(x\\neq1\\).", "<ol><li>On pose \\(f(x)=\\sum_{k=0}^nx^k=\\frac{1-x^{n+1}}{1-x}\\).</li><li>La somme cherchée est \\(xf'(x)\\).</li><li>Résultat : \\(\\frac{x\\left(1-(n+1)x^n+nx^{n+1}\\right)}{(1-x)^2}\\).</li></ol>"],
+ ["037", "cl", "<b>Exercice classique</b><br>Montrer que \\(\\lfloor x\\rfloor+\\left\\lfloor x+\\dfrac12\\right\\rfloor=\\lfloor2x\\rfloor\\).", "<ol><li>On écrit \\(x=n+r\\) avec \\(n=\\lfloor x\\rfloor\\) et \\(0\\leqslant r\\lt 1\\).</li><li>Si \\(r\\lt \\frac12\\), les deux membres valent \\(2n\\).</li><li>Si \\(r\\geqslant\\frac12\\), ils valent \\(2n+1\\).</li></ol>"]
 ];

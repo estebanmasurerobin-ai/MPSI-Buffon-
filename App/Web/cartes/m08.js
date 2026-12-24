@@ -1,5 +1,5 @@
 /* Cartes de révision : [clé, type, recto, verso]. Ne jamais changer une clé : la progression en dépend. */
-(window.CARTES=window.CARTES||{}).m08=[
+(window.CARTES=window.CARTES||{})["m08"]=[
  ["001", "def", "Quand dit-on que \\(F\\) est une primitive de \\(f\\) sur un intervalle \\(I\\) ?", "\\(F\\) est dérivable sur \\(I\\) et \\(F'=f\\)."],
  ["002", "thm", "\\(F\\) et \\(G\\) sont deux primitives de \\(f\\) sur un intervalle.<br>Que peut-on dire de \\(F-G\\) ?", "Elle est constante."],
  ["003", "piege", "Quelle est une primitive de \\(x\\mapsto\\dfrac1x\\) sur \\(\\mathbb R_-^*\\) ?", "\\(x\\mapsto\\ln|x|\\), c’est-à-dire \\(\\ln(-x)\\)."],
@@ -30,5 +30,11 @@
  ["028", "exo", "Que vaut \\(\\displaystyle\\int_0^1\\frac{\\mathrm dx}{1+x^2}\\) ?", "\\(\\dfrac\\pi4\\)"],
  ["029", "exo", "Que vaut \\(\\displaystyle\\int_0^\\pi\\sin^2x\\,\\mathrm dx\\) ?", "\\(\\dfrac\\pi2\\)"],
  ["030", "hp", "<small>Hors programme</small><br>Quel changement de variable transforme une fonction rationnelle de \\(\\cos x\\) et \\(\\sin x\\) en fraction rationnelle de \\(t\\) ?", "\\(t=\\tan\\dfrac x2\\)<br><small>Alors \\(\\cos x=\\frac{1-t^2}{1+t^2}\\), \\(\\sin x=\\frac{2t}{1+t^2}\\) et \\(\\mathrm dx=\\frac{2\\,\\mathrm dt}{1+t^2}\\).</small>"],
- ["031", "demo", "<b>Démontrer</b><br>La formule d’intégration par parties.", "<ol><li>On dérive le produit \\(uv\\).</li><li>\\((uv)'=u'v+uv'\\) est continue, donc on peut l’intégrer.</li><li>On intègre sur \\([a,b]\\) et on isole \\(\\int_a^bu'v\\).</li></ol>"]
+ ["031", "demo", "<b>Démontrer</b><br>La formule d’intégration par parties.", "<ol><li>On dérive le produit \\(uv\\).</li><li>\\((uv)'=u'v+uv'\\) est continue, donc on peut l’intégrer.</li><li>On intègre sur \\([a,b]\\) et on isole \\(\\int_a^bu'v\\).</li></ol>"],
+ ["032", "cl", "<b>Exercice classique</b><br>Calculer \\(\\displaystyle\\int_0^{\\pi/2}\\frac{\\sin x}{\\sin x+\\cos x}\\,\\mathrm dx\\).", "<ol><li>On pose \\(x=\\frac\\pi2-t\\) : on obtient la même intégrale avec \\(\\cos\\) au numérateur.</li><li>La somme des deux vaut \\(\\frac\\pi2\\).</li><li>Résultat : \\(\\frac\\pi4\\).</li></ol>"],
+ ["033", "cl", "<b>Exercice classique</b><br>Trouver une primitive de \\(e^x\\cos x\\).", "<ol><li>C’est la partie réelle d’une primitive de \\(e^{(1+i)x}\\), soit \\(\\frac{e^{(1+i)x}}{1+i}\\).</li><li>On multiplie en haut et en bas par \\(1-i\\).</li><li>Résultat : \\(\\frac{e^x(\\cos x+\\sin x)}2\\).</li></ol>"],
+ ["034", "cl", "<b>Exercice classique</b><br>Calculer \\(\\displaystyle\\int_0^1\\frac{\\mathrm dx}{x^2+x+1}\\).", "<ol><li>Forme canonique : \\(\\left(x+\\frac12\\right)^2+\\frac34\\).</li><li>Primitive : \\(\\frac2{\\sqrt3}\\arctan\\frac{2x+1}{\\sqrt3}\\).</li><li>Entre \\(0\\) et \\(1\\) : \\(\\frac2{\\sqrt3}\\left(\\frac\\pi3-\\frac\\pi6\\right)=\\frac\\pi{3\\sqrt3}\\).</li></ol>"],
+ ["035", "cl", "<b>Exercice classique</b><br>Calculer \\(\\displaystyle\\int_0^1\\arctan x\\,\\mathrm dx\\).", "<ol><li>On intègre par parties, en intégrant \\(1\\) : \\(\\big[x\\arctan x\\big]_0^1-\\int_0^1\\frac x{1+x^2}\\,\\mathrm dx\\).</li><li>La dernière intégrale vaut \\(\\frac{\\ln2}2\\).</li><li>Résultat : \\(\\frac\\pi4-\\frac{\\ln2}2\\).</li></ol>"],
+ ["036", "cl", "<b>Exercice classique</b><br>Trouver une primitive de \\(\\dfrac1{\\operatorname{ch}x}\\).", "<ol><li>On pose \\(u=e^x\\), donc \\(\\mathrm du=u\\,\\mathrm dx\\).</li><li>\\(\\frac{\\mathrm dx}{\\operatorname{ch}x}=\\frac{2\\,\\mathrm du}{1+u^2}\\).</li><li>Résultat : \\(2\\arctan(e^x)\\).</li></ol>"],
+ ["037", "cl", "<b>Exercice classique</b><br>Trouver une primitive de \\(\\dfrac1{\\sin x}\\) sur \\(]0,\\pi[\\).", "<ol><li>\\(\\frac1{\\sin x}=\\frac{\\sin x}{1-\\cos^2x}\\) et on pose \\(u=\\cos x\\).</li><li>On décompose \\(\\frac{-1}{1-u^2}\\) en éléments simples.</li><li>Résultat : \\(\\ln\\left(\\tan\\frac x2\\right)\\).</li></ol>"]
 ];

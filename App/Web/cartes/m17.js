@@ -1,5 +1,5 @@
 /* Cartes de révision : [clé, type, recto, verso]. Ne jamais changer une clé : la progression en dépend. */
-(window.CARTES=window.CARTES||{}).m17=[
+(window.CARTES=window.CARTES||{})["m17"]=[
  ["001", "def", "Que signifie \\(f=\\underset ao(g)\\), quand \\(g\\) ne s’annule pas près de \\(a\\) ?", "\\(\\dfrac{f(x)}{g(x)}\\underset{x\\to a}\\longrightarrow0\\)"],
  ["002", "def", "Que signifie \\(f\\underset a\\sim g\\) en utilisant un petit \\(o\\) ?", "\\(f-g=\\underset ao(g)\\)"],
  ["003", "def", "Que signifie \\(u_n=O(v_n)\\), quand \\(v_n\\neq0\\) ?", "La suite \\(\\left(\\dfrac{u_n}{v_n}\\right)\\) est bornée."],
@@ -32,5 +32,11 @@
  ["030", "thm", "Énoncer la formule de Stirling.", "\\(n!\\sim\\sqrt{2\\pi n}\\left(\\dfrac ne\\right)^n\\)"],
  ["031", "thm", "Donner un équivalent de \\(\\displaystyle\\sum_{k=1}^n\\frac1k\\).", "\\(\\ln n\\)<br><small>Plus précisément : \\(\\ln n+\\gamma+o(1)\\), où \\(\\gamma\\) est la constante d’Euler.</small>"],
  ["032", "exo", "Que vaut \\(\\displaystyle\\lim_{x\\to0}\\frac{x-\\sin x}{x^3}\\) ?", "\\(\\dfrac16\\)"],
- ["033", "demo", "<b>Démontrer</b><br>Un développement limité à l’ordre \\(n\\) en \\(0\\) est unique.", "<ol><li>On suppose deux développements et on les soustrait.</li><li>On prend le premier coefficient non nul \\(c_p\\) de la différence.</li><li>On divise par \\(x^p\\) et on fait tendre \\(x\\) vers \\(0\\) : \\(c_p=0\\), absurde.</li></ol>"]
+ ["033", "demo", "<b>Démontrer</b><br>Un développement limité à l’ordre \\(n\\) en \\(0\\) est unique.", "<ol><li>On suppose deux développements et on les soustrait.</li><li>On prend le premier coefficient non nul \\(c_p\\) de la différence.</li><li>On divise par \\(x^p\\) et on fait tendre \\(x\\) vers \\(0\\) : \\(c_p=0\\), absurde.</li></ol>"],
+ ["034", "cl", "<b>Exercice classique</b><br>Calculer \\(\\displaystyle\\lim_{x\\to0}\\frac{e^x-\\cos x-x}{x^2}\\).", "<ol><li>\\(e^x=1+x+\\frac{x^2}2+o(x^2)\\) et \\(\\cos x=1-\\frac{x^2}2+o(x^2)\\).</li><li>Le numérateur est \\(x^2+o(x^2)\\).</li><li>Limite : \\(1\\).</li></ol>"],
+ ["035", "cl", "<b>Exercice classique</b><br>Donner un équivalent en \\(+\\infty\\) de \\(\\sqrt{x+1}-\\sqrt x\\).", "<ol><li>On multiplie par la quantité conjuguée : \\(\\frac1{\\sqrt{x+1}+\\sqrt x}\\).</li><li>Le dénominateur est équivalent à \\(2\\sqrt x\\).</li><li>Résultat : \\(\\frac1{2\\sqrt x}\\).</li></ol>"],
+ ["036", "cl", "<b>Exercice classique</b><br>Trouver le développement limité à l’ordre \\(3\\) en \\(0\\) de \\(\\dfrac{\\sin x}{1+x}\\).", "<ol><li>\\(\\sin x=x-\\frac{x^3}6+o(x^3)\\) et \\(\\frac1{1+x}=1-x+x^2+o(x^2)\\).</li><li>On multiplie en gardant les termes jusqu’à \\(x^3\\).</li><li>\\(x-x^2+\\frac56x^3+o(x^3)\\).</li></ol>"],
+ ["037", "cl", "<b>Exercice classique</b><br>Trouver l’asymptote de \\(f(x)=\\sqrt{x^2+x+1}\\) en \\(+\\infty\\) et la position du graphe.", "<ol><li>\\(f(x)=x\\sqrt{1+\\frac1x+\\frac1{x^2}}\\).</li><li>Avec \\(\\sqrt{1+u}=1+\\frac u2-\\frac{u^2}8+o(u^2)\\) : \\(f(x)=x+\\frac12+\\frac3{8x}+o\\left(\\frac1x\\right)\\).</li><li>Asymptote \\(y=x+\\frac12\\), graphe au-dessus.</li></ol>"],
+ ["038", "cl", "<b>Exercice classique</b><br>Donner un équivalent simple de \\(u_n=\\left(1+\\dfrac1n\\right)^n-e\\).", "<ol><li>\\(n\\ln\\left(1+\\frac1n\\right)=1-\\frac1{2n}+o\\left(\\frac1n\\right)\\).</li><li>On prend l’exponentielle : \\(e\\left(1-\\frac1{2n}+o\\left(\\frac1n\\right)\\right)\\).</li><li>\\(u_n\\sim-\\frac e{2n}\\).</li></ol>"],
+ ["039", "cl", "<b>Exercice classique</b><br>Donner un équivalent de \\(\\ln(n!)\\) sans la formule de Stirling.", "<ol><li>\\(\\ln\\) est croissante : \\(\\int_{k-1}^k\\ln t\\,\\mathrm dt\\leqslant\\ln k\\leqslant\\int_k^{k+1}\\ln t\\,\\mathrm dt\\).</li><li>On somme et on utilise la primitive \\(t\\ln t-t\\).</li><li>\\(\\ln(n!)\\sim n\\ln n\\).</li></ol>"]
 ];

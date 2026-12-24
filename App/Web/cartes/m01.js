@@ -1,5 +1,5 @@
 /* Cartes de révision : [clé, type, recto, verso]. Ne jamais changer une clé : la progression en dépend. */
-(window.CARTES=window.CARTES||{}).m01=[
+(window.CARTES=window.CARTES||{})["m01"]=[
  ["001", "def", "Quelle est la contraposée de \\(p\\Rightarrow q\\) ?", "\\(\\neg q\\Rightarrow\\neg p\\)<br><small>Elle a toujours la même valeur de vérité que \\(p\\Rightarrow q\\).</small>"],
  ["002", "def", "Quelle est la négation de \\(p\\Rightarrow q\\) ?", "\\(p\\wedge\\neg q\\)"],
  ["003", "piege", "La proposition \\(p\\) est fausse.<br>Que peut-on dire de \\(p\\Rightarrow q\\) ?", "Elle est vraie, quelle que soit \\(q\\)."],
@@ -27,5 +27,8 @@
  ["025", "def", "Quels sont les éléments de \\(E\\times F\\) ?", "Les couples \\((x,y)\\) avec \\(x\\in E\\) et \\(y\\in F\\)."],
  ["026", "piege", "Quelle est la différence entre \\(\\{a,b\\}\\) et \\((a,b)\\) ?", "Dans le couple \\((a,b)\\), l’ordre compte. Dans la paire \\(\\{a,b\\}\\), il ne compte pas."],
  ["027", "exo", "Que vaut \\(\\displaystyle\\bigcap_{n\\in\\mathbb N^*}\\left]-\\tfrac1n,\\tfrac1n\\right[\\) ?", "\\(\\{0\\}\\)"],
- ["028", "exo", "Écrire tous les éléments de \\(\\mathcal P(\\{1,2\\})\\).", "\\(\\varnothing,\\ \\{1\\},\\ \\{2\\},\\ \\{1,2\\}\\)"]
+ ["028", "exo", "Écrire tous les éléments de \\(\\mathcal P(\\{1,2\\})\\).", "\\(\\varnothing,\\ \\{1\\},\\ \\{2\\},\\ \\{1,2\\}\\)"],
+ ["029", "cl", "<b>Exercice classique</b><br>Montrer que \\(A\\cap B=A\\cup B\\iff A=B\\).", "<ol><li>Sens réciproque : évident.</li><li>Sens direct : \\(A\\subset A\\cup B=A\\cap B\\subset B\\).</li><li>Par symétrie, \\(B\\subset A\\), donc \\(A=B\\).</li></ol>"],
+ ["030", "cl", "<b>Exercice classique</b><br>Montrer que \\(\\mathcal P(A)\\cap\\mathcal P(B)=\\mathcal P(A\\cap B)\\).", "<ol><li>\\(X\\in\\mathcal P(A)\\cap\\mathcal P(B)\\) signifie \\(X\\subset A\\) et \\(X\\subset B\\).</li><li>C’est équivalent à \\(X\\subset A\\cap B\\).</li><li>Pour la réunion, on n’a en général que \\(\\mathcal P(A)\\cup\\mathcal P(B)\\subset\\mathcal P(A\\cup B)\\).</li></ol>"],
+ ["031", "cl", "<b>Exercice classique</b><br>\\(A\\cup B=A\\cup C\\) et \\(A\\cap B=A\\cap C\\). Montrer que \\(B=C\\).", "<ol><li>On prend \\(x\\in B\\).</li><li>Si \\(x\\in A\\), alors \\(x\\in A\\cap B=A\\cap C\\), donc \\(x\\in C\\).</li><li>Sinon \\(x\\in A\\cup B=A\\cup C\\) et \\(x\\notin A\\), donc \\(x\\in C\\).</li><li>On échange les rôles de \\(B\\) et \\(C\\).</li></ol>"]
 ];
