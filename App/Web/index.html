@@ -314,7 +314,7 @@ html[data-native=ipad] #sidetg{top:max(calc(env(safe-area-inset-top,0px) + 8px),
 html.sideoff #side{transform:translateX(-102%)}
 html.sideoff #content{left:0!important}
 html.sideoff #sidetg{left:14px;background:rgba(15,31,56,.85);border:1px solid rgba(142,155,180,.2)}
-html.sideoff #app{padding-top:46px}
+
 
 /* Pages centrées : la colonne de contenu est centrée, ses blocs prennent toute sa largeur */
 [data-dev=ipad] main[data-v=chapter],[data-dev=mac] main[data-v=chapter]{max-width:1040px;margin-left:auto;margin-right:auto}
@@ -339,6 +339,38 @@ button.ico.on{color:#0a1628;background:#f2c14e}
 [data-dev=mac] #side .si{font-size:17px;padding:11px 14px}
 [data-dev=ipad] #side .si svg,[data-dev=mac] #side .si svg{width:23px;height:23px}
 .dhx{display:flex;align-items:center;justify-content:space-between;gap:12px}.dhx .ico{width:34px;height:34px}
+
+/* Plus d'air sur grand écran (Mac, iPad) */
+[data-dev=mac] #app,[data-dev=ipad] #app{font-size:17px}
+[data-dev=mac] .row,[data-dev=ipad] .row{padding:18px 22px;min-height:72px;gap:16px}
+[data-dev=mac] .row .t,[data-dev=ipad] .row .t{font-size:17px}
+[data-dev=mac] .row .s,[data-dev=ipad] .row .s{font-size:14px;margin-top:3px;display:inline-block}
+[data-dev=mac] h1,[data-dev=ipad] h1{font-size:44px}
+[data-dev=mac] h2,[data-dev=ipad] h2{font-size:25px;margin:40px 4px 16px}
+[data-dev=mac] .blkgrid{gap:14px 36px}
+[data-dev=mac] .glass.card,[data-dev=ipad] .glass.card{padding:22px 24px}
+[data-dev=mac] main[data-v=chapter]{max-width:1240px}
+[data-dev=mac] main:not([data-v=accueil]):not([data-v=subject]):not([data-v=matieres]):not([data-v=chapter]):not([data-v=doc]){max-width:1240px}
+[data-dev=ipad] main[data-v=chapter]{max-width:1100px}
+[data-dev=mac] .lg-seg .mi,[data-dev=ipad] .lg-seg .mi{font-size:16px}
+
+/* Bouton de la barre latérale : languette fléchée au bord de la barre, à mi-hauteur */
+[data-dev=ipad] #sidetg,[data-dev=mac] #sidetg{top:50%!important;transform:translateY(-50%);left:calc(var(--sw) - 1px);width:22px;height:64px;border-radius:0 12px 12px 0;background:rgba(15,31,56,.92);border:1px solid rgba(142,155,180,.22);border-left:0;color:#f2c14e}
+#sidetg svg{transition:transform .3s ease}
+html.sideoff #sidetg{left:0!important;width:24px;background:rgba(15,31,56,.92)}
+html.sideoff #sidetg svg{transform:rotate(180deg)}
+html.sideoff #app{padding-top:inherit}
+
+/* Hiérarchie : matière > thème > chapitre > document */
+[data-dev=mac] main[data-v=subject] h1,[data-dev=ipad] main[data-v=subject] h1{font-size:64px;line-height:1.05}
+main[data-v=subject] h1{font-size:clamp(40px,9vw,64px)}
+[data-dev=mac] main[data-v=subject] h2.dh,[data-dev=ipad] main[data-v=subject] h2.dh{font-size:32px;margin-top:48px}
+[data-dev=mac] main[data-v=subject] .row .t,[data-dev=ipad] main[data-v=subject] .row .t{font-size:18px;font-weight:600}
+a.back{font-size:17px;font-weight:600}
+[data-dev=mac] a.back,[data-dev=ipad] a.back{font-size:20px}
+[data-dev=mac] main[data-v=chapter] .chhead h1,[data-dev=ipad] main[data-v=chapter] .chhead h1{font-size:48px}
+.scard .sn{font-size:28px}.scard.big .sn{font-size:36px}
+main[data-v=subject] .segw{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -871,7 +903,9 @@ V.subject=k=>{
  const over=multi?`<div class="tgrid">${G.map((x,i)=>{const [a,b]=pct(x.a.map(c=>c.id));return `<button class="tcard glass" data-sec="dom${i}"><span class="tn">${esc(x.g)}</span><span class="tm">${b} chapitre${b>1?'s':''}${a?' · '+a+' faits':''}</span></button>`}).join('')}</div>`:'';
  const secs=`<div class="blkgrid">`+G.map((x,i)=>{const [a,b]=pct(x.a.map(c=>c.id));return `<section class="blk">${multi?`<h2 class="dh" id="dom${i}">${esc(x.g)}<span>${a} / ${b}</span></h2>`:''}<div class="list glass">${x.a.map(row).join('')}</div></section>`}).join('')+`</div>`;
  const train=k==='maths'?`<h2 class="dh">S’entraîner</h2><div class="acts" style="margin:0 4px 10px"><a class="btn" href="#dsblanc">Faire un DS blanc</a><a class="btn g" href="#stats">Statistiques</a></div>${drawBox(act.length?act:s.ch.map(c=>c.id),act.length?'des chapitres que tu as commencés':'de toute l’année')}`:'';
- return `<a class="back" href="#matieres">‹ Matières</a><h1>${s.n}</h1><p class="sub">${n} chapitres faits sur ${t}</p><div class="bar" style="--c:${s.c[0]};margin:0 4px 6px"><i style="width:${t?100*n/t:0}%"></i></div>${over}${secs}${train}<h2 class="dh dhx">Mes documents<button class="g ico" data-tg="maddw" aria-label="Ajouter un document" title="Ajouter un document">${PLUS}</button></h2>${(a=>a.length?`<div class="list glass">${a.map(x=>mineRow(x,s.c[0])).join('')}</div>`:'')(MINE().filter(x=>x.ch===k||s.ch.some(c=>c.id===x.ch)).map(x=>({...x,mine:1})))}<div class="tgw" id="maddw" hidden>${mineAdd(k,k,'ds').replace('<details class="glass card madd">','<details class="glass card madd" open>')}</div>${juryBox(k)}${s.extra?[].concat(s.extra).map(x=>fold(x.t,x.items,s.c[0])).join(''):''}${carExtra(k).map(([t,a])=>a.length?fold(t,a,s.c[0]):'').join('')}`;
+ const stab0=R.stab||'ch',hasJ=!!(JURY[k]&&JURY[k].length),TABS=[['ch','Chapitres'],...(train?[['train','S’entraîner']]:[]),['docs','Documents'],...(hasJ?[['jury','Rapports de jury']]:[])],stab=TABS.some(x=>x[0]===stab0)?stab0:'ch';
+ const docsT=`<h2 class="dh dhx">Mes documents<button class="g ico" data-tg="maddw" aria-label="Ajouter un document" title="Ajouter un document">${PLUS}</button></h2>${(a=>a.length?`<div class="list glass">${a.map(x=>mineRow(x,s.c[0])).join('')}</div>`:'')(MINE().filter(x=>x.ch===k||s.ch.some(c=>c.id===x.ch)).map(x=>({...x,mine:1})))}<div class="tgw" id="maddw" hidden>${mineAdd(k,k,'ds').replace('<details class="glass card madd">','<details class="glass card madd" open>')}</div>${s.extra?[].concat(s.extra).map(x=>fold(x.t,x.items,s.c[0])).join(''):''}${carExtra(k).map(([t,a])=>a.length?fold(t,a,s.c[0]):'').join('')}`;
+ return `<a class="back" href="#matieres">‹ Matières</a><h1>${s.n}</h1><p class="sub">${n} chapitres faits sur ${t}</p><div class="bar" style="--c:${s.c[0]};margin:0 4px 18px"><i style="width:${t?100*n/t:0}%"></i></div>${segB('subj',TABS,stab,'data-stab')}${stab==='ch'?over+secs:stab==='train'?'<div style="height:14px"></div>'+train.replace(/<h2[^>]*>S’entraîner<\/h2>/g,''):stab==='jury'?juryBox(k,true):docsT}`;
 };
 
 
@@ -879,12 +913,12 @@ V.subject=k=>{
 /* =============== Trois mises en page : iPhone (barre du bas), iPad (barre latérale, colonnes), Mac (fenêtre de bureau) =============== */
 const DEVP=window.PREPA_PLATFORM||'';if(DEVP)document.documentElement.dataset.native=DEVP;
 const devNow=()=>{const w=innerWidth;if(w<700)return 'iphone';if(DEVP==='mac')return 'mac';if(DEVP)return w>=700?'ipad':'iphone';return w>=1100?'mac':'ipad'};
-const setDev=first=>{const d=devNow(),h=document.documentElement;h.style.setProperty('--mz',d==='mac'?String(Math.round(Math.min(1.6,Math.max(1,innerWidth/1500))*100)/100):'1');if(h.dataset.dev!==d){h.dataset.dev=d;if(!first)try{render()}catch(e){}}};
+const setDev=first=>{const d=devNow(),h=document.documentElement;h.style.setProperty('--mz',d==='mac'?String(Math.round(Math.min(1.9,Math.max(1.05,innerWidth/1250))*100)/100):'1');if(h.dataset.dev!==d){h.dataset.dev=d;if(!first)try{render()}catch(e){}}};
 setDev(true);addEventListener('resize',()=>{clearTimeout(setDev.t);setDev.t=setTimeout(setDev,120)});
 const SIC={accueil:'<path d="M3 9.2 12 4l9 5.2M5.5 10v8M10 10v8M14 10v8M18.5 10v8M3.5 20.5h17"/>',matieres:'<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/>',scan:'<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3.2"/>',erreurs:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.3"/>',stats:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',dsblanc:'<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>',reglages:'<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
 const sico=(d,sm)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sm?1.4:1.6}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 /* Barre latérale masquable (iPad, Mac) */
-(()=>{const b=document.createElement('button');b.id='sidetg';b.type='button';b.setAttribute('aria-label','Masquer ou afficher la barre latérale');b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M9 4.5v15"/></svg>';document.body.appendChild(b);
+(()=>{const b=document.createElement('button');b.id='sidetg';b.type='button';b.setAttribute('aria-label','Masquer ou afficher la barre latérale');b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>';document.body.appendChild(b);
  const set=v=>{document.documentElement.classList.toggle('sideoff',v);try{localStorage.setItem('prepa-side',v?'off':'on')}catch(e){}};
  try{if(localStorage.getItem('prepa-side')==='off')document.documentElement.classList.add('sideoff')}catch(e){}
  b.addEventListener('click',()=>set(!document.documentElement.classList.contains('sideoff')));
@@ -1052,7 +1086,7 @@ const LMETH=[{t:'Sujet d’anglais X-ENS 2024 (écrit)',u:XU+'2024%20MP-MPI-PC-P
  {t:'Rapport du jury, oral d’anglais ENS Paris-Saclay 2024',u:'https://ens-paris-saclay.fr/sites/default/files/CONCOURS/ANNALES_1C/1C_PSI/2024_Rapport%20LV%20ANGLAIS_PSI_ORAL.pdf'},
  {t:'Sujets et rapports de Centrale-Supélec (synthèse de 500 mots)',u:'http://www.concours-centrale-supelec.fr/CentraleSupelec'},
  {t:'Les épreuves par concours et comment travailler',u:'https://major-prepa.com/anglais/comment-travailler-anglais-prepa-scientifique/'}];
-/* =============== Ce que disent les jurys =============== */
+/* =============== Rapports de jury =============== */
 const JR={
  mpE:['Rapport du jury, écrits Mines-Ponts 2025','https://concoursminesponts.fr/wp-content/uploads/2025/10/Rapport-Ecrit-2025-VF.pdf'],
  mpO:['Rapport du jury, oraux Mines-Ponts 2025','https://mpi-lamartin.github.io/assets/files/2025_rapport_minesponts_oral-2db8774015a755f85761b4ee095c3989.pdf'],
@@ -1179,7 +1213,7 @@ const JURY={
  m14:[['Continuité : citer les opérations qui la conservent, pas d’argument vague.','ceO']]
 };
 const juryBox=(k,open)=>{const a=JURY[k];if(!a||!a.length)return '';const src=[...new Set(a.map(x=>x[1]))];
- return `<details class="glass card jury"${open?' open':''}><summary>Ce que disent les jurys</summary><ul>${a.map(([t,s])=>`<li>${esc(t)} <span class="jsrc">${JRN[s]}</span></li>`).join('')}</ul><div class="jdoc">${src.map(s=>`<a href="${esc(JR[s][1])}" rel="noopener">${esc(JR[s][0])} ↗</a>`).join('')}</div></details>`};
+ return `<details class="glass card jury"${open?' open':''}><summary>Rapports de jury</summary><ul>${a.map(([t,s])=>`<li>${esc(t)} <span class="jsrc">${JRN[s]}</span></li>`).join('')}</ul><div class="jdoc">${src.map(s=>`<a href="${esc(JR[s][1])}" rel="noopener">${esc(JR[s][0])} ↗</a>`).join('')}</div></details>`};
 const LFMT=`<div class="glass card"><p style="margin:0 0 8px"><b>Écrit X-ENS</b> · 4 h, sans dictionnaire : A, synthèse de documents (600 mots) ; B, texte d’opinion.</p><p style="margin:0 0 8px"><b>Oral X</b> · résumé et commentaire d’une vidéo de 4 à 6 min ; 30 min de préparation, 20 min de passage. La LV2 en option suit le même format.</p><p style="margin:0"><b>Oral ENS</b> · résumé et commentaire d’un article de presse.</p></div>`;
 const LRES={Anglais:[['Dictionnaires',[{t:'Dictionnaire anglais-français',u:'https://www.wordreference.com/enfr/'},{t:'Traductions en contexte',u:'https://www.linguee.fr/francais-anglais/'},{t:'Dictionnaire unilingue et prononciation',u:'https://dictionary.cambridge.org/dictionary/english/'}]],['Lire la presse',[{t:'Actualité internationale',u:'https://www.bbc.com/news'},{t:'Presse britannique',u:'https://www.theguardian.com/international'}]]],
  Espagnol:[['Dictionnaires',[{t:'Dictionnaire espagnol-français',u:'https://www.wordreference.com/esfr/'},{t:'Traductions en contexte',u:'https://www.linguee.fr/francais-espagnol/'},{t:'Dictionnaire de référence',u:'https://dle.rae.es/'},{t:'Conjugaison',u:'https://www.wordreference.com/conj/esverbs.aspx'}]],['Lire la presse',[{t:'Actualité internationale',u:'https://www.bbc.com/mundo'},{t:'Presse espagnole',u:'https://elpais.com/'}]]]};
@@ -1319,6 +1353,7 @@ $('#dock').addEventListener('lg-change',e=>nav(e.detail.value));
 const segAct=b=>{const d=b.dataset;
  if(d.go){nav(d.go);return}
  if(d.pref){const k=b.closest('[data-k]').dataset.k;SET[k]=d.pref;saveSet();applySet();if(k==='style')setTimeout(render,250);return}
+ if(d.stab){R.stab=d.stab;render();return}
  if(d.tab){R.tab=d.tab;EX=null;if(R.id){TABM[R.id]=d.tab;try{localStorage.setItem('prepa-tabs',JSON.stringify(TABM))}catch(e){}saveSet();}render()}
  else if(d.ltab){L.tab=d.ltab;L.shown=false;render()}
  else if(d.ftab){F.tab=d.ftab;render()}
@@ -1381,6 +1416,7 @@ app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.clo
  if(t.id==='kfs'){cardFull(!document.body.classList.contains('kfull'));return}
  if(d.kg){cardGrade(d.kg==='1');return}
  if(t.id==='kall'){cardStart(R.id,true);render();return}
+ if(d.stab){R.stab=d.stab;render();return}
  if(d.tab){R.tab=d.tab;EX=null;render()}
  else if(d.gen){genExo(+d.gen)}
  else if(d.step){EX.step=+d.step;showExo(EX.step)}
