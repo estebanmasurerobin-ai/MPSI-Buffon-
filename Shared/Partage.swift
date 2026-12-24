@@ -30,13 +30,16 @@ struct Instantane: Codable {
 
     static func lire() -> Instantane {
         guard let u = fichier, let d = try? Data(contentsOf: u),
-              let i = try? JSONDecoder().decode(Instantane.self, from: d) else { return .exemple }
+              var i = try? JSONDecoder().decode(Instantane.self, from: d) else { return .exemple }
+        if !Calendar.current.isDateInToday(i.date) { i.faitsAujourdhui = 0 }   // nouvelle journée
         return i
     }
     func ecrire() {
         guard let u = Instantane.fichier, let d = try? JSONEncoder().encode(self) else { return }
         try? d.write(to: u, options: .atomic)
     }
+    var compte: String { objectif > 0 ? "\(faitsAujourdhui)/\(objectif)" : "\(faitsAujourdhui)" }
+    var jours: String { serie > 1 ? "\(serie) jours d’affilée" : "\(serie) jour d’affilée" }
     var aFaire: Int { motsDus.count + citationsDues + erreursOuvertes + chapitresARevoir }
 
     static let exemple = Instantane(

@@ -50,6 +50,8 @@
 	</dict>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>Pour afficher tes prochains cours sur l’Accueil et y planifier tes révisions.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Pour photographier tes documents et tes copies.</string>
 	<key>NSRemindersFullAccessUsageDescription</key>
 	<string>Pour afficher tes devoirs et tes choses à faire, et y ajouter des rappels.</string>
 	<key>UIAppFonts</key>

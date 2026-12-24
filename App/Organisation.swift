@@ -27,11 +27,13 @@ final class Organisation: ObservableObject {
     @Published var acces = false
     @Published var sessions: [EKEvent] = []      // sessions Encore des 35 derniers jours
 
+    var accesRappels: Bool { EKEventStore.authorizationStatus(for: .reminder) == .fullAccess }
+
     // Demande l'accès complet (iOS 17 / macOS 14) aux deux apps.
     func demanderAcces() async {
         let cal = (try? await store.requestFullAccessToEvents()) ?? false
-        let rap = (try? await store.requestFullAccessToReminders()) ?? false
-        acces = cal && rap
+        _ = try? await store.requestFullAccessToReminders()   // refusé : le Calendrier marche quand même
+        acces = cal
         if acces { await rafraichir() }
     }
 
@@ -48,6 +50,7 @@ final class Organisation: ObservableObject {
             let d35 = Calendar.current.date(byAdding: .day, value: -35, to: debut)!
             sessions = store.events(matching: store.predicateForEvents(withStart: d35, end: .now, calendars: calsEncore))
         }
+        guard accesRappels else { rappels = []; return }
         let p = store.predicateForIncompleteReminders(withDueDateStarting: nil, ending: nil, calendars: nil)
         rappels = await withCheckedContinuation { c in store.fetchReminders(matching: p) { c.resume(returning: $0 ?? []) } }
     }

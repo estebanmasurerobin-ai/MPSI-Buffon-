@@ -14,6 +14,8 @@ final class Pont: NSObject, ObservableObject {
     static var cochesMenu: [String: [String]] = [:]   // choix en cours des menus à coches (Mac)
     let orga = Organisation()
     private(set) weak var web: WKWebView?
+    private var pagePrete = false          // la page a envoyé « pret »
+    private var lienEnAttente: URL?        // lien d'un widget reçu avant que la page soit prête
     private var taches = Set<ObjectIdentifier>()
     private var prechargement: Task<Void, Never>?
     private var prechargementBM: Task<Void, Never>?
@@ -74,6 +76,7 @@ final class Pont: NSObject, ObservableObject {
     // Liens prepa://c-p-C3, prepa://s-maths… venus des widgets.
     func ouvrir(_ url: URL) {
         guard url.scheme == "prepa" else { return }
+        guard pagePrete else { lienEnAttente = url; return }
         let route = (url.host ?? "") + url.path
         appelerJS("prepaNative.go(\(texteJS("#" + route)))")
     }
@@ -114,6 +117,8 @@ extension Pont: WKScriptMessageHandler {
             if EKEventStore.authorizationStatus(for: .event) == .fullAccess { orga.acces = true }
             await envoyerAgenda()
             envoyerReponsesWidget()
+            pagePrete = true
+            if let u = lienEnAttente { lienEnAttente = nil; ouvrir(u) }
         case "acces":
             await orga.demanderAcces()
             await envoyerAgenda()
@@ -123,13 +128,19 @@ extension Pont: WKScriptMessageHandler {
         case "evenement":
             if !orga.acces { await orga.demanderAcces() }
             let debut = Date(timeIntervalSince1970: ((m["debut"] as? Double) ?? 0) / 1000)
-            try? orga.planifier(titre: m["titre"] as? String ?? "Révision", notes: m["notes"] as? String,
-                                debut: debut, minutes: m["minutes"] as? Int ?? 60,
-                                lien: (m["lien"] as? String).flatMap(URL.init(string:)))
+            var ok = orga.acces
+            do {
+                try orga.planifier(titre: m["titre"] as? String ?? "Révision", notes: m["notes"] as? String,
+                                   debut: debut, minutes: m["minutes"] as? Int ?? 60,
+                                   lien: (m["lien"] as? String).flatMap(URL.init(string:)))
+            } catch { ok = false }
+            appelerJS("prepaNative.planifie(\(ok))")
             await envoyerAgenda()
         case "rappelQuotidien":
-            if !orga.acces { await orga.demanderAcces() }
-            try? orga.rappelQuotidien(heure: m["heure"] as? Int ?? 18, minute: m["minute"] as? Int ?? 0)
+            if !orga.accesRappels { await orga.demanderAcces() }
+            var ok = orga.accesRappels
+            do { try orga.rappelQuotidien(heure: m["heure"] as? Int ?? 18, minute: m["minute"] as? Int ?? 0) } catch { ok = false }
+            appelerJS("prepaNative.planifie(\(ok),true)")
         case "menuCoches":
             #if os(macOS)
             menuCoches(cle: m["cle"] as? String ?? "", items: m["items"] as? [String] ?? [], choisis: m["choisis"] as? [String] ?? [])
@@ -256,6 +267,12 @@ extension Pont: WKURLSchemeHandler {
         let ancien = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("docs").appendingPathComponent(nom + ".pdf")
         return try? Data(contentsOf: ancien)
     }
+    // Présence seulement : sans lire le fichier (des centaines de PDF à chaque lancement).
+    private func aDoc(_ distant: URL) -> Bool {
+        let nom = nomDoc(distant), fm = FileManager.default
+        if fm.fileExists(atPath: dossierDocs.appendingPathComponent(nom).path) { return true }
+        return fm.fileExists(atPath: fm.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("docs").appendingPathComponent(nom + ".pdf").path)
+    }
     private func estNotebook(_ u: URL) -> Bool { u.path.hasSuffix(".ipynb") }
     // Feuilles d'exercices BibMath : page HTML lue par l'appareil et mise en forme par l'interface.
     private func estBibmath(_ u: URL) -> Bool { (u.host ?? "").hasSuffix("bibmath.net") && (u.query ?? "").contains("type=fexo") }
@@ -292,7 +309,7 @@ extension Pont: WKURLSchemeHandler {
         let urls = Array(Set(liste)).compactMap(URL.init(string:))
         prechargement = Task { [weak self] in
             guard let self else { return }
-            let manquants = urls.filter { self.lireDoc($0) == nil }
+            let manquants = urls.filter { !self.aDoc($0) }
             var faits = urls.count - manquants.count
             self.signaler(faits, urls.count)
             for u in manquants {
@@ -312,7 +329,7 @@ extension Pont: WKURLSchemeHandler {
         let urls = Array(Set(liste)).compactMap(URL.init(string:)).filter { self.estBibmath($0) }
         prechargementBM = Task { [weak self] in
             guard let self else { return }
-            let manquants = urls.filter { self.lireDoc($0) == nil }
+            let manquants = urls.filter { !self.aDoc($0) }
             var faits = urls.count - manquants.count
             self.signalerBM(faits, urls.count)
             for u in manquants {
