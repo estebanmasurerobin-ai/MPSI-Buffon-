@@ -73,6 +73,13 @@ label{display:block;font-size:13px;color:var(--mute)}
 .kcard{min-height:280px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:20px;line-height:1.6;padding:26px 20px;overflow-wrap:anywhere}.kcard[role=button]{cursor:pointer}.kcard:focus:not(:focus-visible){outline:none}
 .kcard small{font-size:.8em;color:var(--mute)}.kcard .katex{font-size:1.1em;white-space:nowrap}.kcard ol{display:inline-block;text-align:left;margin:4px 0 0;padding-left:1.3em}.kch{margin-bottom:14px}.kend{min-height:180px}
 .kb{border-top:1px solid var(--gold,#f2c14e);margin-top:22px;padding-top:22px}
+.kfs{min-height:40px;min-width:40px;padding:8px;display:grid;place-items:center;flex:none}
+/* Révision en plein écran : la carte prend tout l'écran, le reste est masqué */
+body.kfull :is(#side,.lg-tabbar){display:none!important}body.kfull #content{left:0!important;width:auto!important;margin-left:0!important}
+body.kfull #app>:not(.kwrap){display:none!important}body.kfull #app{max-width:none!important;margin:0!important;padding:calc(env(safe-area-inset-top,0px) + var(--kt,14px)) calc(env(safe-area-inset-right,0px) + 18px) calc(env(safe-area-inset-bottom,0px) + 18px) calc(env(safe-area-inset-left,0px) + 18px)!important}
+body.kfull .kwrap{display:flex;flex-direction:column;min-height:calc((100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) / var(--mz,1) - var(--kt,14px) - 18px)}html[data-native=mac] body.kfull{--kt:36px}body.kfull .kprog{margin-top:0}
+body.kfull .kwrap .kcard{flex:1;font-size:23px;scroll-margin:0}html body.kfull .kact{scroll-margin-bottom:18px}
+html:is([data-dev=ipad],[data-dev=mac]) body.kfull .kcard{font-size:32px;padding:40px 8%}html:is([data-dev=ipad],[data-dev=mac]) body.kfull .kact button{min-height:60px;font-size:19px}
 .kact{margin-top:12px;scroll-margin-bottom:24px}[data-dev=iphone] .kact{scroll-margin-bottom:120px}.kact button{flex:1;min-height:50px}
 [data-dev=mac] .kcard,[data-dev=ipad] .kcard{font-size:23px;min-height:340px}
 .fb{font-weight:600;margin-top:10px}.fb.no{color:var(--red)}.fb.yes{color:var(--ok)}
@@ -855,7 +862,7 @@ addEventListener('keydown',e=>{const m=e.metaKey||e.ctrlKey,t=e.target,typing=t&
  if(m&&!e.shiftKey&&!e.altKey){const map={'1':'accueil','2':'matieres','3':'scan','4':'erreurs',',':'reglages'};if(map[e.key]){e.preventDefault();nav(map[e.key]);return}
   if(e.key==='f'){e.preventDefault();if(parse().v!=='matieres')nav('matieres');setTimeout(()=>document.getElementById('msearch')?.focus(),60);return}
   if(e.key==='['){e.preventDefault();history.back();return}}
- if(e.key==='Escape'&&!typing){if(document.body.classList.contains('imm'))return;const b=app.querySelector('a.back');if(b){e.preventDefault();b.click()}}});
+ if(e.key==='Escape'&&!typing){if(document.body.classList.contains('imm'))return;if(document.body.classList.contains('kfull')){e.preventDefault();cardFull(false);return}const b=app.querySelector('a.back');if(b){e.preventDefault();b.click()}}});
 /* Accueil et pages matière en blocs : une colonne sur iPhone, plusieurs sur iPad et Mac */
 const blocks=html=>{const parts=html.split(/(?=<h2[ >])/);return parts[0]+`<div class="blkgrid">${parts.slice(1).map(x=>`<section class="blk">${x}</section>`).join('')}</div>`};
 /* =============== App native (iPhone, iPad, Mac) : pont vers Swift =============== */
@@ -912,14 +919,17 @@ const cardLoad=chs=>Promise.all(chs.map(c=>loadJs('cartes/'+c+'.js'))).then(()=>
 const cardStart=(key,free)=>{const all=key==='tout'?[]:window.CARTES[key].map(x=>key+'-'+x[0]);
  const due=cardsDue(key==='tout'?'':key).filter(cardGet);
  Object.assign(K,{key,free:!!free,shown:false,ok:0,q:free?all:[...due,...all.filter(id=>!S.cartes[id])]});K.n=K.q.length;K.day=today()};
-const cardBox=key=>{const need=(key==='tout'?[...new Set(cardsDue().map(id=>S.cartes[id].ch))]:[key]).filter(c=>!window.CARTES?.[c]);
+const cardBox=key=>`<div class="kwrap">${cardIn(key)}</div>`;
+const cardFull=on=>{document.body.classList.toggle('kfull',on);render();$('#content').scrollTop=0};
+const cardFs=()=>{const on=document.body.classList.contains('kfull');return `<button class="g kfs" id="kfs" aria-label="${on?'Quitter le plein écran':'Plein écran'}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${on?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'}"/></svg></button>`};
+const cardIn=key=>{const need=(key==='tout'?[...new Set(cardsDue().map(id=>S.cartes[id].ch))]:[key]).filter(c=>!window.CARTES?.[c]);
  if(need.some(c=>K.fail[c]))return '<div class="glass card note">Les cartes ne sont pas disponibles ici.</div>';
  if(need.length){cardLoad(need);return '<div class="glass card note"><span class="spin"></span> Chargement des cartes…</div>'}
  if(K.key!==key||!K.q||K.day!==today())cardStart(key);
  if(!K.q.length){const nx=Object.entries(S.cartes).filter(([,v])=>v.ch===key).map(([,v])=>v.due).sort()[0];
-  return `<div class="glass card kcard kend"><div class="kf">C’est fini pour aujourd’hui.</div>${nx&&nx>today()?`<p class="note">Prochaine révision : ${new Date(nx+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}.</p>`:''}</div>${key==='tout'?'':'<div class="acts kact"><button class="g" id="kall">Revoir toutes les cartes</button></div>'}`}
+  return `${document.body.classList.contains('kfull')?`<div class="kprog"><div class="bar"><i style="width:100%"></i></div>${cardFs()}</div>`:''}<div class="glass card kcard kend"><div class="kf">C’est fini pour aujourd’hui.</div>${nx&&nx>today()?`<p class="note">Prochaine révision : ${new Date(nx+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}.</p>`:''}</div>${key==='tout'?'':'<div class="acts kact"><button class="g" id="kall">Revoir toutes les cartes</button></div>'}`}
  const c=cardGet(K.q[0]),left=K.q.length;
- return `<div class="kprog"><div class="bar"><i style="width:${100*K.ok/K.n}%"></i></div><span>${left} restante${left>1?'s':''}</span></div>
+ return `<div class="kprog"><div class="bar"><i style="width:${100*K.ok/K.n}%"></i></div><span>${left} restante${left>1?'s':''}</span>${cardFs()}</div>
  <div class="glass card kcard" id="kc"${K.shown?'':' role="button" tabindex="0" aria-label="Voir la réponse"'}>${key==='tout'?`<div class="note kch">${esc(findCh(c.ch)[1]?.t||'')}</div>`:''}<div class="kf">${c.f}</div>${K.shown?`<div class="kb">${c.b}</div>`:''}</div>
  <div class="acts kact">${K.shown?'<button class="g" data-kg="0">À revoir</button><button data-kg="1">Je savais</button>':'<button id="ks">Voir la réponse</button>'}</div>`};
 const cardShow=()=>{K.shown=true;render();app.querySelector('.kact')?.scrollIntoView({block:'nearest'})};
@@ -1251,7 +1261,7 @@ const RECENT=()=>{try{return JSON.parse(localStorage.getItem('prepa-recent')||'[
 const pushRecent=(h,t,sub)=>{try{const r=RECENT().filter(x=>x.h!==h);r.unshift({h,t,s:sub});localStorage.setItem('prepa-recent',JSON.stringify(r.slice(0,6)))}catch(e){}};
 const render=()=>{const p=parse();try{if(p.v==='doc'){const d=docGet(p.id);if(d)pushRecent(location.hash,d.t,d.s||'')}else if(p.v==='chapter'){const [k,c]=findCh(p.id);if(c)pushRecent(location.hash,c.t,SUB[k].n)}}catch(e){}if(p.v==='chapter'&&p.id!==R.id){R={...p,tab:TABM[p.id]||'cours'};EX=null}else if(p.v!==R.v||p.k!==R.k)R={...p};
  const nv=p.v+(p.id||p.k||'');try{sessionStorage.setItem('prepa-last',JSON.stringify({h:location.hash,t:Date.now()}))}catch(e){}if(p.v!=='doc'){render.back=location.hash||'#accueil';if(document.body.classList.contains('imm'))immersive(false)}if(p.v==='doc'&&render.last===nv&&$('#pdfv')){drawDock('matieres');return}keepSegs(()=>{app.innerHTML=p.v==='subject'?V.subject(p.k):p.v==='chapter'?V.chapter(p.id):p.v==='doc'?V.doc(p.id):V[p.v]()});try{const o=JSON.parse(sessionStorage.getItem('prepa-fold')||'{}');app.querySelectorAll('.fold').forEach(d=>{if(o[d.dataset.f])d.open=true})}catch(e){}if(p.v==='doc'){openPdf(p.id);try{if(sessionStorage.getItem('prepa-imm')&&!document.body.classList.contains('imm'))immersive(true)}catch(e){}if(DLS&&$('#pdl'))$('#pdl').hidden=false}if(nv!==render.last){app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');render.last=nv}
- drawDock(['subject','chapter','doc','langues','francais','dsblanc'].includes(p.v)?'matieres':['stats','erreurs','reglages','cartes'].includes(p.v)?'accueil':p.v);drawSide(p);app.dataset.v=p.v;app.querySelectorAll('.kf,.kb').forEach(renderMath);if(p.v==='dsblanc')dbTick();
+ drawDock(['subject','chapter','doc','langues','francais','dsblanc'].includes(p.v)?'matieres':['stats','erreurs','reglages','cartes'].includes(p.v)?'accueil':p.v);drawSide(p);app.dataset.v=p.v;app.querySelectorAll('.kf,.kb').forEach(renderMath);if(!app.querySelector('.kwrap'))document.body.classList.remove('kfull');if(p.v==='dsblanc')dbTick();
  if(p.v==='chapter'&&EX&&EX.ch===p.id&&$('#exo'))showExo(EX.step||0);
  if(p.v==='langues'&&L.tab==='quiz'&&!L.shown)$('#qa')?.focus({preventScroll:true});
 };
@@ -1325,6 +1335,7 @@ app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.clo
   if(!ok){const id=uid();save('errors',id,{id,ch:c.ch,err:'Exercice raté : '+KIND[c.typ].toLowerCase()+', '+c.sec+', exercice '+c.n,fix:'',tip:'Refais-le dans quelques jours : '+c.u,src:'Entraînement',date:today(),done:false})}
   DR.cur=null;render();return}
  if(t.id==='ks'){cardShow();return}
+ if(t.id==='kfs'){cardFull(!document.body.classList.contains('kfull'));return}
  if(d.kg){cardGrade(d.kg==='1');return}
  if(t.id==='kall'){cardStart(R.id,true);render();return}
  if(d.tab){R.tab=d.tab;EX=null;render()}
