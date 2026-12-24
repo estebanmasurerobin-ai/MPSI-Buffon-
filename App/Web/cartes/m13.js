@@ -22,7 +22,7 @@
  ["020", "def", "Quand dit-on que la somme \\(F+G\\) est directe ?", "Quand l’écriture \\(x=f+g\\), avec \\(f\\in F\\) et \\(g\\in G\\), est unique.<br><small>C’est équivalent à \\(F\\cap G=\\{0\\}\\).</small>"],
  ["021", "def", "Que signifie « \\(F\\) et \\(G\\) sont supplémentaires dans \\(E\\) » ?", "\\(E=F\\oplus G\\) : tout \\(x\\in E\\) s’écrit de façon unique \\(f+g\\) avec \\(f\\in F\\) et \\(g\\in G\\)."],
  ["022", "piege", "Peut-on parler « du » supplémentaire de \\(F\\) dans \\(E\\) ?", "Non. Il y en a en général une infinité.<br><small>Le complémentaire de \\(F\\), lui, n’est même pas un sous-espace vectoriel.</small>"],
- ["023", "thm", "Énoncer la formule de Grassmann.", "\\(\\dim(F+G)=\\dim F+\\dim G-\\dim(F\\cap G)\\)"],
+ ["023", "thm", "Énoncer la formule de Grassmann, pour \\(F\\) et \\(G\\) de dimension finie.", "\\(\\dim(F+G)=\\dim F+\\dim G-\\dim(F\\cap G)\\)"],
  ["024", "thm", "En dimension finie, \\(F\\cap G=\\{0\\}\\). Quelle condition sur les dimensions donne \\(E=F\\oplus G\\) ?", "\\(\\dim F+\\dim G=\\dim E\\)"],
  ["025", "piege", "\\(F\\cap G=F\\cap H=G\\cap H=\\{0\\}\\). La somme \\(F+G+H\\) est-elle directe ?", "Pas forcément.<br><small>Trois droites distinctes de \\(\\mathbb R^2\\) donnent un contre-exemple.</small>"],
  ["026", "exo", "Dans \\(\\mathbb R^3\\), \\(F\\) et \\(G\\) sont deux plans distincts. Quelle est la dimension de \\(F\\cap G\\) ?", "\\(1\\)<br><small>\\(F+G=\\mathbb R^3\\), donc \\(2+2-3=1\\).</small>"],

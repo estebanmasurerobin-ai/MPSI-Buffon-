@@ -15,7 +15,7 @@
  ["013", "piege", "\\(f'\\) n’a pas de limite en \\(a\\). \\(f\\) est-elle dérivable en \\(a\\) ?", "On ne peut pas conclure.<br><small>\\(x^2\\sin\\frac1x\\), prolongée par \\(0\\), est dérivable en \\(0\\) alors que \\(f'\\) n’y a pas de limite.</small>"],
  ["014", "methode", "\\(f\\) est dérivable sur un intervalle et s’annule en \\(n\\) points.<br>Pourquoi \\(f'\\) s’annule-t-elle au moins \\(n-1\\) fois ?", "On applique le théorème de Rolle entre deux zéros consécutifs."],
  ["015", "methode", "Comment prouve-t-on une inégalité \\(f(x)\\leqslant g(x)\\) avec une dérivée ?", "On étudie les variations de \\(g-f\\) et on trouve son minimum."],
- ["016", "methode", "\\(u_{n+1}=f(u_n)\\), \\(\\ell=f(\\ell)\\) et \\(|f'|\\leqslant K\\lt 1\\) sur un intervalle stable contenant \\(\\ell\\).<br>Que peut-on conclure ?", "\\(|u_n-\\ell|\\leqslant K^n|u_0-\\ell|\\), donc \\(u_n\\to\\ell\\)."],
+ ["016", "methode", "\\(u_{n+1}=f(u_n)\\), \\(\\ell=f(\\ell)\\) et \\(|f'|\\leqslant K\\lt 1\\) sur un intervalle stable contenant \\(\\ell\\) et \\(u_0\\).<br>Que peut-on conclure ?", "\\(|u_n-\\ell|\\leqslant K^n|u_0-\\ell|\\), donc \\(u_n\\to\\ell\\)."],
  ["017", "def", "Quand dit-on que \\(f\\) est de classe \\(\\mathcal C^1\\) sur \\(I\\) ?", "\\(f\\) est dérivable sur \\(I\\) et \\(f'\\) est continue sur \\(I\\)."],
  ["018", "def", "Écrire l’inégalité qui définit une fonction convexe \\(f\\) sur \\(I\\).", "\\(\\forall x,y\\in I,\\ \\forall\\lambda\\in[0,1],\\)<br>\\(f\\big((1-\\lambda)x+\\lambda y\\big)\\leqslant(1-\\lambda)f(x)+\\lambda f(y)\\)"],
  ["019", "def", "Que signifie la convexité de \\(f\\) pour son graphe et ses cordes ?", "Le graphe est sous toutes ses cordes."],

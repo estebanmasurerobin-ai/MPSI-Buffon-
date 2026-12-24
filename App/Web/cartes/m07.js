@@ -11,7 +11,7 @@
  ["009", "thm", "Factoriser \\(1-e^{i\\theta}\\) par l’angle moitié.", "\\(-2i\\sin\\left(\\dfrac\\theta2\\right)e^{i\\theta/2}\\)"],
  ["010", "methode", "Comment linéarise-t-on \\(\\cos^n\\theta\\) ?", "On remplace \\(\\cos\\theta\\) par sa formule d’Euler, on développe avec le binôme, puis on regroupe les termes conjugués."],
  ["011", "methode", "Comment exprime-t-on \\(\\cos(n\\theta)\\) avec des puissances de \\(\\cos\\theta\\) ?", "On prend la partie réelle de \\((\\cos\\theta+i\\sin\\theta)^n\\) développé avec le binôme, puis \\(\\sin^2=1-\\cos^2\\)."],
- ["012", "methode", "Comment calcule-t-on \\(\\displaystyle\\sum_{k=0}^n\\cos(k\\theta)\\) ?", "C’est la partie réelle de \\(\\displaystyle\\sum_{k=0}^n\\left(e^{i\\theta}\\right)^k\\), une somme géométrique. On factorise ensuite par l’angle moitié."],
+ ["012", "methode", "Comment calcule-t-on \\(\\displaystyle\\sum_{k=0}^n\\cos(k\\theta)\\) ?", "C’est la partie réelle de \\(\\displaystyle\\sum_{k=0}^n\\left(e^{i\\theta}\\right)^k\\), une somme géométrique. On factorise ensuite par l’angle moitié.<br><small>Si \\(\\theta\\in2\\pi\\mathbb Z\\), la somme vaut \\(n+1\\).</small>"],
  ["013", "exo", "Linéariser \\(\\sin^3\\theta\\).", "\\(\\dfrac{3\\sin\\theta-\\sin(3\\theta)}4\\)"],
  ["014", "methode", "Comment cherche-t-on les racines carrées de \\(a+ib\\) sous forme algébrique ?", "On pose \\(\\delta=x+iy\\) et on résout \\(x^2-y^2=a\\), \\(2xy=b\\), avec en plus \\(x^2+y^2=|a+ib|\\)."],
  ["015", "thm", "\\(\\delta\\) est une racine carrée du discriminant de \\(az^2+bz+c\\) avec \\(a\\neq0\\).<br>Quelles sont les racines ?", "\\(\\dfrac{-b-\\delta}{2a}\\) et \\(\\dfrac{-b+\\delta}{2a}\\)"],

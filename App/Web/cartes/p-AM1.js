@@ -3,7 +3,7 @@
  ["001", "def", "Que sont le numéro atomique \\(Z\\) et le nombre de masse \\(A\\) ?", "\\(Z\\) : nombre de protons. \\(A\\) : nombre de protons et de neutrons."],
  ["002", "def", "Que sont des isotopes ?", "Des atomes du même élément (\\(Z\\) identique) avec des nombres de neutrons différents."],
  ["003", "def", "Que sont les électrons de valence d’un atome ?", "Les électrons de sa couche externe, qui forment les liaisons."],
- ["004", "methode", "Comment trouve-t-on le nombre d’électrons de valence d’un élément des blocs \\(s\\) et \\(p\\) ?", "Avec sa colonne : colonnes \\(1\\) et \\(2\\) : le numéro de la colonne. Colonnes \\(13\\) à \\(18\\) : le numéro moins \\(10\\)."],
+ ["004", "methode", "Comment trouve-t-on le nombre d’électrons de valence d’un élément des blocs \\(s\\) et \\(p\\) ?", "Avec sa colonne : colonnes \\(1\\) et \\(2\\) : le numéro de la colonne. Colonnes \\(13\\) à \\(18\\) : le numéro moins \\(10\\).<br><small>Exception : l’hélium, colonne \\(18\\), n’en a que \\(2\\).</small>"],
  ["005", "exo", "Combien d’électrons de valence ont \\(\\mathrm C\\), \\(\\mathrm N\\), \\(\\mathrm O\\) et \\(\\mathrm{Cl}\\) ?", "\\(4\\), \\(5\\), \\(6\\) et \\(7\\)."],
  ["006", "exo", "Comment s’appellent les colonnes \\(1\\), \\(17\\) et \\(18\\) ?", "Alcalins, halogènes et gaz nobles.<br><small>L’hydrogène est dans la colonne \\(1\\) mais n’est pas un alcalin.</small>"],
  ["007", "def", "Qu’est-ce qu’une liaison covalente ?", "La mise en commun d’un doublet d’électrons entre deux atomes."],
