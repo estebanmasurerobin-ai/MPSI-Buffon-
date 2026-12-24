@@ -128,10 +128,13 @@ extension Pont: WKScriptMessageHandler {
         case "rappelQuotidien":
             if !orga.acces { await orga.demanderAcces() }
             try? orga.rappelQuotidien(heure: m["heure"] as? Int ?? 18, minute: m["minute"] as? Int ?? 0)
+        case "ouvrirEncore":
+            ouvrirEncore()
         case "reglagesOrga":
             if let c = m["calendrier"] as? String { reglagesOrga.set(c, forKey: CleOrga.calendrier) }
             if let l = m["liste"] as? String { reglagesOrga.set(l, forKey: CleOrga.listeRappels) }
             if let a = m["listesAccueil"] as? [String] { reglagesOrga.set(a, forKey: CleOrga.listesAccueil) }
+            if let e = m["encore"] as? String { reglagesOrga.set(e, forKey: CleOrga.encore) }
             await envoyerAgenda()
         case "sauver":
             if let o = m["data"], let u = fichierDonnees, let d = try? JSONSerialization.data(withJSONObject: o) {
@@ -313,6 +316,21 @@ extension Pont: WKNavigationDelegate, WKUIDelegate {
                  for action: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
         if let u = action.request.url { ouvrirDehors(u) }
         return nil
+    }
+
+    // Minuteur Encore (Thomas Dockwiller, com.thomasd.encore) : sur Mac on lance l'app ; sur iPhone et iPad elle ne publie
+    // aucun lien d'ouverture, on passe par sa fiche App Store (bouton « Ouvrir »).
+    private func ouvrirEncore() {
+        let fiche = URL(string: "itms-apps://apps.apple.com/app/id6834788040")!
+        #if os(macOS)
+        if let app = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.thomasd.encore") {
+            NSWorkspace.shared.openApplication(at: app, configuration: NSWorkspace.OpenConfiguration())
+        } else {
+            NSWorkspace.shared.open(URL(string: "macappstore://apps.apple.com/app/id6834788040")!)
+        }
+        #else
+        UIApplication.shared.open(fiche)
+        #endif
     }
 
     private func ouvrirDehors(_ u: URL) {
