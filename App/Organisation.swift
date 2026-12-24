@@ -33,10 +33,10 @@ final class Organisation: ObservableObject {
         if acces { await rafraichir() }
     }
 
-    // Les 7 prochains jours, tous calendriers confondus, plus les rappels à faire.
+    // Les 21 prochains jours (pour retrouver le prochain jour de cours pendant les vacances), plus les rappels à faire.
     func rafraichir() async {
         let debut = Calendar.current.startOfDay(for: .now)
-        let fin = Calendar.current.date(byAdding: .day, value: 7, to: debut)!
+        let fin = Calendar.current.date(byAdding: .day, value: 21, to: debut)!
         evenements = store.events(matching: store.predicateForEvents(withStart: debut, end: fin, calendars: nil))
             .sorted { $0.startDate < $1.startDate }
         let p = store.predicateForIncompleteReminders(withDueDateStarting: nil, ending: nil, calendars: nil)
@@ -120,7 +120,7 @@ final class Organisation: ObservableObject {
             return String(format: "#%02x%02x%02x", Int(comps[0] * 255), Int(comps[1] * 255), Int(comps[2] * 255))
         }
         let ms: (Date) -> Double = { $0.timeIntervalSince1970 * 1000 }
-        let ev = prochains.map { e -> [String: Any] in
+        let ev = evenements.filter { $0.endDate > .now }.prefix(60).map { e -> [String: Any] in
             ["t": e.title ?? "", "d": ms(e.startDate), "f": ms(e.endDate), "j": e.isAllDay, "lieu": e.location ?? "", "c": hex(e.calendar.cgColor)]
         }
         var listes: [String: Any] = [:]
