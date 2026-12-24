@@ -24,6 +24,9 @@ Dans l'appli Claude : Réglages > Données > **Exporter**. Dans l'app : Réglage
 
 Remplace `App/Web/index.html` par la dernière version, puis relance. Tes données sont conservées.
 
+## Cartes de révision
+Un fichier par chapitre dans `App/Web/cartes/` (texte original, rien de recopié), et le nombre de cartes dans `CARTN` (`index.html`). Ne jamais changer la clé d'une carte : la progression en dépend.
+
 ## Ce qui attend une prochaine version
 
 - Scanner IA : il utilise Claude dans l'appli web. Dans l'app native il faudra Apple Intelligence (Foundation Models) ou une clé d'API (voir le plan `ARCHITECTURE`).
@@ -31,4 +34,4 @@ Remplace `App/Web/index.html` par la dernière version, puis relance. Tes donné
 
 ## Licences
 
-Police Fraunces : SIL Open Font License (`Shared/Fonts/OFL.txt`). Les documents de cours restent ceux de leurs auteurs : l'app ne les contient pas, elle les télécharge depuis leurs sites.
+KaTeX (formules) : licence MIT (`App/Web/katex/LICENSE`). Police Fraunces : SIL Open Font License (`Shared/Fonts/OFL.txt`). Les documents de cours restent ceux de leurs auteurs : l'app ne les contient pas, elle les télécharge depuis leurs sites.
