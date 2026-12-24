@@ -1,0 +1,27 @@
+/* Cartes de révision : [clé, type, recto, verso]. Ne jamais changer une clé : la progression en dépend. */
+(window.CARTES=window.CARTES||{})["s11"]=[
+ ["001", "def", "Qu’est-ce qu’un système à événements discrets ?", "Un système dont l’évolution dépend d’événements qui arrivent à certains instants, et non du temps qui passe de façon continue."],
+ ["002", "def", "Quelle est la différence entre un système combinatoire et un système séquentiel ?", "Combinatoire : la sortie dépend seulement des entrées présentes. Séquentiel : elle dépend aussi du passé, donc de l’état du système."],
+ ["003", "def", "Qu’est-ce qu’un état dans un diagramme d’états ?", "Une situation du système qui dure, pendant laquelle il fait une activité ou attend un événement."],
+ ["004", "def", "Qu’est-ce qu’une transition dans un diagramme d’états ?", "Le passage, supposé instantané, d’un état à un autre."],
+ ["005", "def", "Comment lit-on « événement [condition] / action » sur une transition ?", "Si l’événement arrive et que la condition de garde est vraie, la transition est franchie et l’action est faite."],
+ ["006", "def", "Quelle est la différence entre une activité et une action ?", "Une activité dure et peut être interrompue. Une action est instantanée et ne peut pas être interrompue."],
+ ["007", "def", "Que signifient « entry », « do » et « exit » dans un état ?", "Entry : action à l’entrée dans l’état. Do : activité tant que l’état est actif. Exit : action à la sortie."],
+ ["008", "def", "Que représentent le rond noir et le rond noir entouré d’un cercle ?", "L’état initial et l’état final."],
+ ["009", "def", "Que signifie l’événement « after 5 s » sur une transition ?", "La transition est franchie \\(5\\) secondes après l’entrée dans l’état."],
+ ["010", "def", "Quelle est la différence entre les événements « when » et « after » ?", "When : une condition devient vraie. After : une durée s’est écoulée depuis l’entrée dans l’état."],
+ ["011", "def", "Qu’est-ce qu’un état composite ?", "Un état qui contient lui-même un diagramme d’états."],
+ ["012", "def", "Que sont des états orthogonaux ?", "Des états actifs en même temps, dans des régions séparées par un trait pointillé d’un même état composite."],
+ ["013", "piege", "Combien d’états peuvent être actifs en même temps dans une même région ?", "Un seul."],
+ ["014", "def", "Qu’est-ce qu’un chronogramme ?", "Un graphique qui montre l’évolution des entrées, des états et des sorties au cours du temps."],
+ ["015", "def", "Qu’est-ce qu’un front montant et un front descendant ?", "Le passage d’une variable logique de \\(0\\) à \\(1\\), et de \\(1\\) à \\(0\\)."],
+ ["016", "methode", "Comment complète-t-on un chronogramme à partir d’un diagramme d’états ?", "<ol><li>On repère l’état initial.</li><li>À chaque événement, on regarde les transitions qui partent de l’état actif.</li><li>Si la garde est vraie, on change d’état, puis on met à jour les sorties.</li></ol>"],
+ ["017", "piege", "Un événement arrive, mais aucune transition de l’état actif ne l’utilise. Que se passe-t-il ?", "Rien : l’événement est perdu."],
+ ["018", "def", "Que valent les opérateurs logiques \\(a\\cdot b\\), \\(a+b\\) et \\(\\overline a\\) ?", "ET : vrai si \\(a\\) et \\(b\\) sont vrais. OU : vrai si au moins un est vrai. NON : l’inverse de \\(a\\)."],
+ ["019", "formule", "Énoncer les lois de De Morgan.", "\\(\\overline{a+b}=\\overline a\\cdot\\overline b\\)<br>\\(\\overline{a\\cdot b}=\\overline a+\\overline b\\)"],
+ ["020", "def", "Quand le OU exclusif \\(a\\oplus b\\) est-il vrai ?", "Quand \\(a\\) et \\(b\\) sont différents."],
+ ["021", "exo", "Simplifier \\(a+\\overline a\\cdot b\\).", "\\(a+b\\)"],
+ ["022", "cl", "<b>Exercice classique</b><br>Une lampe s’allume et s’éteint à chaque appui sur un bouton \\(b\\). Décrire son diagramme d’états.", "<ol><li>Deux états : « Éteinte » (initial) et « Allumée ».</li><li>Une transition dans chaque sens, sur l’événement « appui sur \\(b\\) ».</li><li>Une simple équation logique ne suffit pas : il faut mémoriser l’état.</li></ol>"],
+ ["023", "cl", "<b>Exercice classique</b><br>Un portail s’ouvre sur commande, attend \\(10\\ \\mathrm s\\) ouvert, se ferme, et se rouvre si un obstacle est détecté. Décrire ses états et ses transitions.", "<ol><li>États : Fermé (initial), Ouverture, Ouvert, Fermeture.</li><li>Fermé vers Ouverture : télécommande. Ouverture vers Ouvert : capteur ouvert.</li><li>Ouvert vers Fermeture : après \\(10\\ \\mathrm s\\). Fermeture vers Fermé : capteur fermé.</li><li>Fermeture vers Ouverture : obstacle.</li></ol>"],
+ ["024", "cl", "<b>Exercice classique</b><br>Un compteur doit arrêter un convoyeur après \\(6\\) pièces. Comment utilise-t-on une variable dans le diagramme d’états ?", "<ol><li>Dans l’état initial, on met \\(n=0\\).</li><li>À chaque pièce détectée : action \\(n:=n+1\\).</li><li>Transition vers Arrêt avec la garde \\([n=6]\\), sinon on reste en marche.</li></ol>"]
+];
