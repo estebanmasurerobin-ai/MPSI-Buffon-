@@ -16,12 +16,11 @@
  ["014", "exo", "Quel est le développement limité de \\(\\ln(\\cos x)\\) en \\(0\\) à l’ordre \\(2\\) ?", "\\(-\\dfrac{x^2}2+o(x^2)\\)"],
  ["015", "exo", "Que vaut \\(\\displaystyle\\lim_{x\\to0}\\left(\\frac1{\\sin x}-\\frac1x\\right)\\) ?", "\\(0\\)<br><small>La différence est équivalente à \\(\\frac x6\\).</small>"],
  ["016", "exo", "Que vaut \\(\\displaystyle\\lim_{x\\to0}(\\cos x)^{1/x^2}\\) ?", "\\(\\dfrac1{\\sqrt e}\\)<br><small>\\(\\dfrac{\\ln(\\cos x)}{x^2}\\to-\\dfrac12\\).</small>"],
- ["017", "exo", "Que vaut \\(\\displaystyle\\lim_{n\\to+\\infty}\\left(1+\\frac an\\right)^n\\) pour \\(a\\in\\mathbb R\\) ?", "\\(e^a\\)"],
- ["018", "methode", "Comment trouve-t-on un équivalent de \\(f-g\\) quand \\(f\\sim g\\) ?", "On pousse les développements de \\(f\\) et de \\(g\\) jusqu’au premier ordre où ils diffèrent."],
- ["019", "methode", "\\(x_n\\) est solution d’une équation \\(f(x_n)=n\\) et \\(x_n\\to+\\infty\\).<br>Comment obtient-on un développement asymptotique de \\(x_n\\) ?", "On trouve un équivalent, on pose \\(x_n=\\text{équivalent}+y_n\\), on réinjecte dans l’équation, puis on recommence."],
- ["020", "exo", "\\(x_n\\gt 0\\) est la solution de \\(x+\\ln x=n\\). Quel est un équivalent de \\(x_n\\) ?", "\\(x_n\\sim n\\)<br><small>Puis \\(x_n=n-\\ln n+o(1)\\).</small>"],
- ["021", "thm", "\\(\\sum v_n\\) diverge, \\(v_n\\gt 0\\) et \\(u_n\\sim v_n\\).<br>Quel équivalent obtient-on pour les sommes partielles ?", "\\(\\displaystyle\\sum_{k=0}^nu_k\\sim\\sum_{k=0}^nv_k\\)"],
- ["022", "thm", "\\(\\sum v_n\\) converge, \\(v_n\\gt 0\\) et \\(u_n\\sim v_n\\).<br>Quel équivalent obtient-on pour les restes ?", "\\(\\displaystyle\\sum_{k=n+1}^{+\\infty}u_k\\sim\\sum_{k=n+1}^{+\\infty}v_k\\)"],
- ["023", "methode", "\\(u_{n+1}-u_n\\to\\ell\\neq0\\). Quel est un équivalent de \\(u_n\\) ?", "\\(u_n\\sim n\\ell\\)<br><small>On somme les différences.</small>"],
- ["024", "methode", "\\(u_{n+1}=\\sin u_n\\) avec \\(u_0\\in\\,]0,\\pi[\\), donc \\(u_n\\to0\\).<br>Quelle suite étudie-t-on pour trouver un équivalent de \\(u_n\\) ?", "\\(\\dfrac1{u_{n+1}^2}-\\dfrac1{u_n^2}\\), qui tend vers \\(\\dfrac13\\). Donc \\(u_n\\sim\\sqrt{\\dfrac3n}\\)."]
+ ["017", "methode", "Comment trouve-t-on un équivalent de \\(f-g\\) quand \\(f\\sim g\\) ?", "On pousse les développements de \\(f\\) et de \\(g\\) jusqu’au premier ordre où ils diffèrent."],
+ ["018", "methode", "\\(x_n\\) est solution d’une équation \\(f(x_n)=n\\) et \\(x_n\\to+\\infty\\).<br>Comment obtient-on un développement asymptotique de \\(x_n\\) ?", "On trouve un équivalent, on pose \\(x_n=\\text{équivalent}+y_n\\), on réinjecte dans l’équation, puis on recommence."],
+ ["019", "exo", "\\(x_n\\gt 0\\) est la solution de \\(x+\\ln x=n\\). Quel est un équivalent de \\(x_n\\) ?", "\\(x_n\\sim n\\)<br><small>Puis \\(x_n=n-\\ln n+o(1)\\).</small>"],
+ ["020", "hp", "<small>Hors programme</small><br>\\(\\sum v_n\\) diverge, \\(v_n\\gt 0\\) et \\(u_n\\sim v_n\\).<br>Quel équivalent obtient-on pour les sommes partielles ?", "\\(\\displaystyle\\sum_{k=0}^nu_k\\sim\\sum_{k=0}^nv_k\\)"],
+ ["021", "hp", "<small>Hors programme</small><br>\\(\\sum v_n\\) converge, \\(v_n\\gt 0\\) et \\(u_n\\sim v_n\\).<br>Quel équivalent obtient-on pour les restes ?", "\\(\\displaystyle\\sum_{k=n+1}^{+\\infty}u_k\\sim\\sum_{k=n+1}^{+\\infty}v_k\\)"],
+ ["022", "methode", "\\(u_{n+1}-u_n\\to\\ell\\neq0\\). Quel est un équivalent de \\(u_n\\) ?", "\\(u_n\\sim n\\ell\\)<br><small>On somme les différences.</small>"],
+ ["023", "methode", "\\(u_{n+1}=\\sin u_n\\) avec \\(u_0\\in\\,]0,\\pi[\\), donc \\(u_n\\to0\\).<br>Quelle suite étudie-t-on pour trouver un équivalent de \\(u_n\\) ?", "\\(\\dfrac1{u_{n+1}^2}-\\dfrac1{u_n^2}\\), qui tend vers \\(\\dfrac13\\). Donc \\(u_n\\sim\\sqrt{\\dfrac3n}\\)."]
 ];
