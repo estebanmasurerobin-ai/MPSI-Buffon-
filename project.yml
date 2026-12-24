@@ -28,8 +28,8 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: Prépa
-        CFBundleName: Prépa
+        CFBundleDisplayName: Prépa Buffon
+        CFBundleName: Prépa Buffon
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
@@ -71,7 +71,7 @@ targets:
     info:
       path: Widgets/Info.plist
       properties:
-        CFBundleDisplayName: Prépa
+        CFBundleDisplayName: Prépa Buffon
         UIAppFonts: [Fraunces.ttf]
         ATSApplicationFontsPath: "."
         NSExtension:

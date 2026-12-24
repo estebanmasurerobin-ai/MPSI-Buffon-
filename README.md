@@ -1,4 +1,4 @@
-# Prépa — app iPhone, iPad et Mac
+# Prépa Buffon — app iPhone, iPad et Mac
 
 L'appli de révision MPSI en vraie app Apple. L'interface est la même que dans Claude (`App/Web/index.html`) ; Swift lui ajoute ce qu'une page web ne peut pas faire :
 
