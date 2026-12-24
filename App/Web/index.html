@@ -820,9 +820,10 @@ const drawSide=p=>{const el=document.getElementById('side');if(!el||document.doc
  const on=x=>x===h||(x==='#s-'+k)||(x==='#matieres'&&p.v==='matieres')?' on':'';
  const it=(href,ic,t,sm)=>`<a class="si${on(href)}" href="${href}">${sico(ic,sm)}<span>${t}</span></a>`;
  const subs=['maths','physique','chimie','info','si'].filter(x=>SUB[x]).map(x=>it('#s-'+x,DOTI[x],SUB[x].n,1)).join('')+it('#francais',DOTI.francais,'Français-philo',1)+LANGS().map(x=>it('#l-'+encodeURIComponent(x.toLowerCase()),DOTI[x.toLowerCase()]||DOTI.lang,esc(x),1)).join('');
- const html=`<div class="sh-top"></div><nav class="sgrp">${it('#accueil',SIC.accueil,'Accueil')}${it('#matieres',SIC.matieres,'Matières')}${it('#scan',SIC.scan,'Scanner')}</nav>
+ const mac=document.documentElement.dataset.dev==='mac';
+ const html=`<div class="sh-top"></div><nav class="sgrp">${it('#accueil',SIC.accueil,'Accueil')}${it('#matieres',SIC.matieres,'Matières')}${mac?'':it('#scan',SIC.scan,'Scanner')}</nav>
  <p class="slab">Matières</p><nav class="sgrp">${subs}</nav>
- <p class="slab">Travail</p><nav class="sgrp">${it('#erreurs',SIC.erreurs,'Erreurs')}${it('#dsblanc',SIC.dsblanc,'DS blanc')}${it('#stats',SIC.stats,'Statistiques')}</nav>
+ <p class="slab">Travail</p><nav class="sgrp">${it('#erreurs',SIC.erreurs,'Erreurs')}${it('#dsblanc',SIC.dsblanc,'DS blanc')}${it('#stats',SIC.stats,'Statistiques')}${mac?it('#scan',SIC.scan,'Importer une photo',1):''}</nav>
  <div style="flex:1"></div><nav class="sgrp">${it('#reglages',SIC.reglages,'Réglages')}</nav>`;
  if(el.innerHTML!==html)el.innerHTML=html};
 /* Raccourcis clavier (Mac, et iPad avec clavier) */
@@ -928,7 +929,7 @@ V.erreurs=()=>{
  setSky(SPECIAL.erreurs);
  const all=Object.values(S.errors).filter(e=>!e.done);const by={};all.forEach(e=>{const [k]=findCh(e.ch);(by[e.ch==='langue'?'langue':k||'autre']??=[]).push(e)});
  return `<a class="back" href="#accueil">‹ Accueil</a><h1>Mes erreurs</h1><p class="sub">Les erreurs relevées dans tes DS scannés, tes exercices ratés et celles que tu ajoutes. Chaque chapitre concerné les affiche aussi.</p>
- <div class="acts" style="margin:0 4px 6px"><a class="btn" href="#scan">Scanner une erreur</a><button class="g" id="eadd">Ajouter une erreur</button></div><div id="eform"></div>
+ <div class="acts" style="margin:0 4px 6px">${document.documentElement.dataset.dev==='mac'?`<button id="eadd">Ajouter une erreur</button><a class="btn g" href="#scan">Importer une photo</a>`:`<a class="btn" href="#scan">Scanner une erreur</a><button class="g" id="eadd">Ajouter une erreur</button>`}</div><div id="eform"></div>
  ${all.length?Object.entries(by).map(([k,a])=>`<h2>${k==='autre'?'Autres':k==='langue'?'Langues':SUB[k].n}</h2><div class="list glass">${a.map(e=>{const c=findCh(e.ch)[1];return errRow({...e,src:(c?c.t+' · ':e.lang?e.lang+' · ':'')+(e.src||'')})}).join('')}</div>`).join(''):'<div class="glass card note">Aucune erreur enregistrée. Scanne ta prochaine copie corrigée pour les relever automatiquement.</div>'}
  <h2>Vocabulaire</h2><p class="note" style="margin:0 4px">Tes erreurs de vocabulaire sont dans <a href="#langues">Langues</a>, onglet « Mes erreurs ».</p>`;
 };

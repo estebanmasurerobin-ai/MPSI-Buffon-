@@ -25,7 +25,7 @@ struct PrepaApp: App {
             CommandMenu("Aller") {
                 Button("Accueil") { pont.ouvrir(URL(string: "prepa://accueil")!) }.keyboardShortcut("1")
                 Button("Matières") { pont.ouvrir(URL(string: "prepa://matieres")!) }.keyboardShortcut("2")
-                Button("Scanner") { pont.ouvrir(URL(string: "prepa://scan")!) }.keyboardShortcut("3")
+                Button("Importer une photo") { pont.ouvrir(URL(string: "prepa://scan")!) }.keyboardShortcut("3")
                 Button("Erreurs") { pont.ouvrir(URL(string: "prepa://erreurs")!) }.keyboardShortcut("4")
                 Divider()
                 Button("DS blanc") { pont.ouvrir(URL(string: "prepa://dsblanc")!) }
