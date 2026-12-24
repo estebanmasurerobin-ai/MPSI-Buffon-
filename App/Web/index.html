@@ -338,6 +338,7 @@ button.ico.on{color:#0a1628;background:#f2c14e}
 [data-dev=ipad] #side .si{font-size:18px;padding:12px 14px}
 [data-dev=mac] #side .si{font-size:17px;padding:11px 14px}
 [data-dev=ipad] #side .si svg,[data-dev=mac] #side .si svg{width:23px;height:23px}
+.dhx{display:flex;align-items:center;justify-content:space-between;gap:12px}.dhx .ico{width:34px;height:34px}
 </style>
 </head>
 <body>
@@ -702,13 +703,13 @@ const drawBox=(ids,label)=>{const p=exPool(ids);if(!p.length)return '';
  const sel=(id,v,o)=>`<select id="${id}" style="width:auto">${o.map(([k,l])=>`<option value="${k}"${k===v?' selected':''}>${l}</option>`).join('')}</select>`;
  const chT=c?maths.find(x=>x.id===c.ch).t:'';
  return `<h2>S’entraîner</h2><div class="glass card draw">
- <p class="note" style="margin-top:0">Un exercice tiré au hasard parmi les ${p.length} exercices corrigés ${label}. Tu en as réussi ${done}. Ceux que tu as ratés reviennent plus souvent.</p>
+ <p class="note" style="margin-top:0">${done} / ${p.length} réussis</p>
  <div class="acts">${sel('dlv',DR.lv,[['all','Tous niveaux'],['f','Facile (★–★★)'],['m','Moyen (★★★)'],['d','Difficile (★★★★+)']])}${sel('dkd',DR.kind,[['all','Tous types'],['feuillesexo','Feuilles d’exercices'],['colles','Exercices de colle'],['oraux','Oraux de concours']])}<button id="dgo">${c?'Un autre':'Tirer un exercice'}</button></div>
  ${c?`<div class="pick"><div class="note">${ids.length>1?esc(chT)+' · ':''}${KIND[c.typ]} · ${esc(c.sec)}</div>
  <div class="q" style="margin:6px 0 2px">Exercice ${c.n} <span class="stars" title="Difficulté ${c.st}/5">${STARS(c.st)}</span></div>
  ${S.exos[c.key]?`<p class="note">Déjà tenté le ${esc(S.exos[c.key].at)} : ${S.exos[c.key].ok?'réussi':'raté'}.</p>`:''}
  <div class="acts" style="margin-top:10px"><a class="btn" href="${esc(c.u)}" rel="noopener" id="dopen">Ouvrir l’énoncé et le corrigé ↗</a></div>
- <div class="acts" style="margin-top:6px"><span class="note">Chrono :</span>${[10,20,30].map(m=>`<button class="g" style="min-height:36px;padding:6px 12px;font-size:14px" data-chrono="${m}">${m} min</button>`).join('')}<b id="chrono" style="font-size:22px;font-variant-numeric:tabular-nums"></b></div><p class="note">Cherche-le d’abord sans regarder le corrigé, puis dis comment ça s’est passé.</p>
+ <div class="acts" style="margin-top:6px"><span class="note">Chrono :</span>${[10,20,30].map(m=>`<button class="g" style="min-height:36px;padding:6px 12px;font-size:14px" data-chrono="${m}">${m} min</button>`).join('')}<b id="chrono" style="font-size:22px;font-variant-numeric:tabular-nums"></b></div>
  <div class="acts"><button data-dres="1">Réussi</button><button class="r" data-dres="0">Raté</button></div></div>`:''}</div>`};
 
 /* =============== DS blanc =============== */
@@ -718,12 +719,12 @@ function makeDB(){const a=maths.filter(c=>S.progress[c.id]?.s).map(c=>c.id);cons
  DB.items=DUR[DB.dur].map(st=>{let c=pool.filter(x=>Math.abs(x.st-st)<=(st>=4?1:0)&&!used.has(x.key)&&!chs.has(x.ch));if(!c.length)c=pool.filter(x=>!used.has(x.key));const x=c[Math.floor(Math.random()*c.length)];used.add(x.key);chs.add(x.ch);return x});
  DB.end=Date.now()+DB.dur*60000;DB.res={}}
 const vDS=()=>{setSky(SUB.maths.c);const it=DB.items;
- const head=`<a class="back" href="#s-maths">‹ Maths</a><h1>DS blanc</h1><p class="sub">Des exercices tirés au hasard sur les chapitres que tu as commencés, du plus simple au plus dur, avec un chrono comme en vrai.</p>`;
+ const head=`<a class="back" href="#s-maths">‹ Maths</a><h1>DS blanc</h1>`;
  if(!it)return head+`<div class="glass card"><label>Durée<select id="dbdur" style="width:auto">${[[60,'1 h · 3 exercices'],[120,'2 h · 4 exercices'],[240,'4 h · 5 exercices']].map(([v,l])=>`<option value="${v}"${DB.dur==v?' selected':''}>${l}</option>`).join('')}</select></label><div class="acts" style="margin-top:12px"><button id="dbgo">Commencer</button></div></div>`;
  const done=Object.keys(DB.res).length,ok=Object.values(DB.res).filter(Boolean).length;
  return head+`<div class="glass card" style="text-align:center"><div class="note">Temps restant</div><b id="dbchrono" style="font-size:44px;font-variant-numeric:tabular-nums">--:--</b></div>
  <div class="list glass" style="margin-top:14px">${it.map((x,i)=>`<div class="row" style="align-items:flex-start"><span class="ic">${i+1}</span><span class="tx"><span class="t">${esc(maths.find(c=>c.id===x.ch).t)} · exercice ${x.n}</span> <span class="stars">${STARS(x.st)}</span><br><span class="s">${esc(x.sec)}</span><div class="acts" style="margin-top:8px"><a class="btn g" style="min-height:36px;padding:6px 12px;font-size:14px" href="${esc(x.u)}" rel="noopener">Énoncé et corrigé ↗</a>${x.key in DB.res?`<span class="pill">${DB.res[x.key]?'Réussi':'Raté'}</span>`:`<button style="min-height:36px;padding:6px 12px;font-size:14px" data-dbr="${i}:1">Réussi</button><button class="r" style="min-height:36px;padding:6px 12px;font-size:14px" data-dbr="${i}:0">Raté</button>`}</div></span></div>`).join('')}</div>
- ${done===it.length?`<div class="glass card" style="margin-top:14px"><div class="q">${ok} / ${it.length} exercices réussis</div><p class="note">Les exercices ratés sont dans tes erreurs et reviendront dans le tirage.</p><button id="dbnew">Nouveau DS blanc</button></div>`:`<div class="acts" style="margin-top:12px"><button class="g" id="dbnew">Abandonner et recommencer</button></div>`}`};
+ ${done===it.length?`<div class="glass card" style="margin-top:14px"><div class="q">${ok} / ${it.length} exercices réussis</div><button id="dbnew">Nouveau DS blanc</button></div>`:`<div class="acts" style="margin-top:12px"><button class="g" id="dbnew">Abandonner et recommencer</button></div>`}`};
 const dbTick=()=>{const el=$('#dbchrono');if(!el||!DB.end)return;const s=Math.max(0,Math.round((DB.end-Date.now())/1000));el.textContent=s?String(Math.floor(s/3600))+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0'):'Posez les stylos';};
 setInterval(dbTick,1000);
 
@@ -738,9 +739,9 @@ const vST=()=>{setSky(SPECIAL.home);
  const vl=LANGS().map(l=>{const a=Object.values(S.vocab).filter(v=>v.lang===l);return [l,a.filter(v=>(v.box||0)>=3).length,a.length,a.filter(v=>v.err>0).length]}).filter(x=>x[2]);
  const er=Object.values(S.errors);const erOpen=er.filter(e=>!e.done).length;
  const subjProg=Object.entries(SUB).map(([k,s])=>{const [n,t]=pct(s.ch.map(c=>c.id));return bar(s.n,n,t,s.c[0],n+' / '+t+' chapitres faits')}).join('');
- return `<a class="back" href="#accueil">‹ Accueil</a><h1>Statistiques</h1><p class="sub">Ta régularité et ce que tu maîtrises.</p>
+ return `<a class="back" href="#accueil">‹ Accueil</a><h1>Statistiques</h1>
  <div class="tiles">${[['Jours d’affilée',streak(),'#ff9f45'],['Record',best,'#8a6bff'],['Exercices réussis',okN,'#2b5bd7'],['Taux de réussite',tried?Math.round(100*okN/tried)+' %':'–','#10a37f']].map(([l,n,c])=>`<div class="tile glass"><div style="font-size:40px;font-weight:700;color:${c};line-height:1">${n}</div><h3>${l}</h3></div>`).join('')}</div>
- <h2>Les 5 dernières semaines</h2><div class="glass card"><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px">${last.map(([k,n])=>`<div title="${k} : ${n} action${n>1?'s':''}" style="aspect-ratio:1;border-radius:6px;background:${n?`color-mix(in srgb,#ff9f45 ${Math.min(100,25+n*8)}%,transparent)`:'var(--hair)'}"></div>`).join('')}</div><p class="note">Chaque case est un jour, plus elle est foncée plus tu as révisé.</p></div>
+ <h2>Les 5 dernières semaines</h2><div class="glass card"><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px">${last.map(([k,n])=>`<div title="${k} : ${n} action${n>1?'s':''}" style="aspect-ratio:1;border-radius:6px;background:${n?`color-mix(in srgb,#ff9f45 ${Math.min(100,25+n*8)}%,transparent)`:'var(--hair)'}"></div>`).join('')}</div></div>
  <h2>Avancement du programme</h2><div class="list glass">${subjProg}</div>
  ${grp.length?`<h2>Exercices de maths par thème</h2><div class="list glass">${grp.map(([g,o,n])=>bar(g,o,n,'#2b5bd7',o+' réussis sur '+n)).join('')}</div>`:''}
  ${weak.length?`<h2>Chapitres à retravailler</h2><div class="list glass">${weak.map(([c,o,n])=>`<a class="row" href="#c-${c.id}"><span class="tx"><span class="t">${esc(c.t)}</span><br><span class="s">${o} réussis sur ${n}</span></span><span class="chev">›</span></a>`).join('')}</div>`:''}
@@ -757,11 +758,11 @@ V.accueil=()=>{
  ${agendaHTML()}
  ${(()=>{const r=RECENT().slice(0,3);return r.length?`<h2>Reprendre</h2><div class="list glass">${r.map(x=>`<a class="row" href="${esc(x.h)}"><span class="tx"><span class="t">${esc(x.t)}</span>${x.s?`<br><span class="s">${esc(x.s)}</span>`:''}</span><span class="chev">›</span></a>`).join('')}</div>`:''})()}
  ${(()=>{const it=[];if(vd)it.push(['#langues',vd+' mot'+(vd>1?'s':'')+' de vocabulaire','à réviser']);if(qd)it.push(['#francais',qd+' citation'+(qd>1?'s':''),'à revoir']);{const n=cardsDue().length;if(n)it.push(['#cartes',n+' carte'+(n>1?'s':''),'à revoir'])}if(er)it.push(['#erreurs',er+' erreur'+(er>1?'s':''),'à retravailler']);rv.forEach(([k,c])=>it.push(['#c-'+c.id,c.t,SUB[k].n+' · à revoir']));
-  return `<h2>À réviser</h2><div class="list glass">${it.length?it.map(([h,t,sub])=>`<a class="row" href="${h}"><span class="tx"><span class="t">${esc(t)}</span><br><span class="s">${esc(sub)}</span></span><span class="chev">›</span></a>`).join(''):`<div class="row"><span class="tx"><span class="t">Rien en retard</span><br><span class="s">Profites-en pour t’entraîner.</span></span></div>`}</div>`})()}
+  return `<h2>À réviser</h2><div class="list glass">${it.length?it.map(([h,t,sub])=>`<a class="row" href="${h}"><span class="tx"><span class="t">${esc(t)}</span><br><span class="s">${esc(sub)}</span></span><span class="chev">›</span></a>`).join(''):`<div class="row"><span class="tx"><span class="t">Rien en retard</span></span></div>`}</div>`})()}
  <h2>S’entraîner</h2><div class="list glass">
- <a class="row" href="#s-maths"><span class="tx"><span class="t">Exercice au hasard</span><br><span class="s">Maths, sur tes chapitres</span></span><span class="chev">›</span></a>
- <a class="row" href="#dsblanc"><span class="tx"><span class="t">DS blanc</span><br><span class="s">1 h, 2 h ou 4 h, chronométré</span></span><span class="chev">›</span></a>
- <a class="row" href="#stats"><span class="tx"><span class="t">Statistiques</span><br><span class="s">Ta progression</span></span><span class="chev">›</span></a>
+ <a class="row" href="#s-maths"><span class="tx"><span class="t">Exercice au hasard</span></span><span class="chev">›</span></a>
+ <a class="row" href="#dsblanc"><span class="tx"><span class="t">DS blanc</span></span><span class="chev">›</span></a>
+ <a class="row" href="#stats"><span class="tx"><span class="t">Statistiques</span></span><span class="chev">›</span></a>
  </div>`);
 };
 /* Icônes des catégories : même trait blanc, même carré arrondi, dégradé doux de la couleur de la matière */
@@ -782,15 +783,15 @@ V.reglages=()=>{setSky(SPECIAL.home);
  ${line('Ouvrir l’appli sur','',opt('shome',[['accueil','Accueil'],['matieres','Matières'],['erreurs','Erreurs'],['scan','Scanner']],SET.home))}
  ${line('Objectif du jour','',opt('sgoal',[[0,'Aucun'],[3,'3'],[5,'5'],[10,'10'],[20,'20'],[30,'30']],SET.goal))}
  ${line('Rappel quotidien','',`<input id="srem" type="time" value="${esc(SET.remind||'18:00')}" style="width:auto">`)}
- <div class="row set"><span class="tx"><span class="t">Ajouter le rappel à Calendrier</span><br><span class="s">Tous les jours, avec une alerte</span></span><button id="srcal" class="g" style="width:auto;margin:0">Ajouter</button></div>
+ <div class="row set"><span class="tx"><span class="t">Ajouter le rappel à Calendrier</span></span><button id="srcal" class="g" style="width:auto;margin:0">Ajouter</button></div>
  </div>
  <h2>IA</h2><div class="list glass">
  ${line('Assistant','',opt('sai',AI,SET.ai,v=>v!=='claude'))}
  ${line('Précision du scanner','',opt('stier',[['auto','Automatique'],['default','Rapide'],['complex','Maximale']],SET.tier))}
- </div><p class="note" style="margin:8px 6px 0">Les autres IA arriveront avec l’application iPhone.</p>
+ </div>
  ${orgaReglages()}
  <h2>Données</h2><div class="list glass">
- <div class="row set"><span class="tx"><span class="t">Sauvegarder mes données</span><br><span class="s">Erreurs, vocabulaire, citations, progression</span></span><button id="sexp" class="g" style="width:auto;margin:0">Exporter</button></div>
+ <div class="row set"><span class="tx"><span class="t">Sauvegarder mes données</span></span><button id="sexp" class="g" style="width:auto;margin:0">Exporter</button></div>
  <label class="row set"><span class="tx"><span class="t">Restaurer une sauvegarde</span></span><span class="btn g" style="width:auto;margin:0">Importer</span><input id="simp" type="file" accept="application/json,.json" hidden></label>
  ${line('Synchronisation',mode==='db'?'Activée sur tous tes appareils':'Sur cet appareil seulement','')}
  ${line('Version','4.0 · décembre 2026','')}
@@ -870,7 +871,7 @@ V.subject=k=>{
  const over=multi?`<div class="tgrid">${G.map((x,i)=>{const [a,b]=pct(x.a.map(c=>c.id));return `<button class="tcard glass" data-sec="dom${i}"><span class="tn">${esc(x.g)}</span><span class="tm">${b} chapitre${b>1?'s':''}${a?' · '+a+' faits':''}</span></button>`}).join('')}</div>`:'';
  const secs=`<div class="blkgrid">`+G.map((x,i)=>{const [a,b]=pct(x.a.map(c=>c.id));return `<section class="blk">${multi?`<h2 class="dh" id="dom${i}">${esc(x.g)}<span>${a} / ${b}</span></h2>`:''}<div class="list glass">${x.a.map(row).join('')}</div></section>`}).join('')+`</div>`;
  const train=k==='maths'?`<h2 class="dh">S’entraîner</h2><div class="acts" style="margin:0 4px 10px"><a class="btn" href="#dsblanc">Faire un DS blanc</a><a class="btn g" href="#stats">Statistiques</a></div>${drawBox(act.length?act:s.ch.map(c=>c.id),act.length?'des chapitres que tu as commencés':'de toute l’année')}`:'';
- return `<a class="back" href="#matieres">‹ Matières</a><h1>${s.n}</h1><p class="sub">${n} chapitres faits sur ${t}</p><div class="bar" style="--c:${s.c[0]};margin:0 4px 6px"><i style="width:${t?100*n/t:0}%"></i></div>${over}${secs}${train}<h2 class="dh">Mes documents</h2>${(a=>a.length?`<div class="list glass">${a.map(x=>mineRow(x,s.c[0])).join('')}</div>`:'<p class="sub" style="margin:0 4px 8px">Tes cours, TD, DM, DS et corrigés à toi. Ceux d’un chapitre apparaissent aussi sur sa page.</p>')(MINE().filter(x=>x.ch===k||s.ch.some(c=>c.id===x.ch)).map(x=>({...x,mine:1})))}${mineAdd(k,k,'ds')}${juryBox(k)}${s.extra?[].concat(s.extra).map(x=>fold(x.t,x.items,s.c[0])).join(''):''}${carExtra(k).map(([t,a])=>a.length?fold(t,a,s.c[0]):'').join('')}`;
+ return `<a class="back" href="#matieres">‹ Matières</a><h1>${s.n}</h1><p class="sub">${n} chapitres faits sur ${t}</p><div class="bar" style="--c:${s.c[0]};margin:0 4px 6px"><i style="width:${t?100*n/t:0}%"></i></div>${over}${secs}${train}<h2 class="dh dhx">Mes documents<button class="g ico" data-tg="maddw" aria-label="Ajouter un document" title="Ajouter un document">${PLUS}</button></h2>${(a=>a.length?`<div class="list glass">${a.map(x=>mineRow(x,s.c[0])).join('')}</div>`:'')(MINE().filter(x=>x.ch===k||s.ch.some(c=>c.id===x.ch)).map(x=>({...x,mine:1})))}<div class="tgw" id="maddw" hidden>${mineAdd(k,k,'ds').replace('<details class="glass card madd">','<details class="glass card madd" open>')}</div>${juryBox(k)}${s.extra?[].concat(s.extra).map(x=>fold(x.t,x.items,s.c[0])).join(''):''}${carExtra(k).map(([t,a])=>a.length?fold(t,a,s.c[0]):'').join('')}`;
 };
 
 
@@ -1036,10 +1037,9 @@ const errRow=e=>`<div class="row" style="align-items:flex-start"><span class="ic
 V.erreurs=()=>{
  setSky(SPECIAL.erreurs);
  const all=Object.values(S.errors).filter(e=>!e.done);const by={};all.forEach(e=>{const [k]=findCh(e.ch);(by[e.ch==='langue'?'langue':k||'autre']??=[]).push(e)});
- return `<a class="back" href="#accueil">‹ Accueil</a><h1>Mes erreurs</h1><p class="sub">Les erreurs relevées dans tes DS scannés, tes exercices ratés et celles que tu ajoutes. Chaque chapitre concerné les affiche aussi.</p>
+ return `<a class="back" href="#accueil">‹ Accueil</a><h1>Mes erreurs</h1>
  <div class="acts" style="margin:0 4px 6px">${document.documentElement.dataset.dev==='mac'?`<button id="eadd">Ajouter une erreur</button><a class="btn g" href="#scan">Importer une photo</a>`:`<a class="btn" href="#scan">Scanner une erreur</a><button class="g" id="eadd">Ajouter une erreur</button>`}</div><div id="eform"></div>
- ${all.length?Object.entries(by).map(([k,a])=>`<h2>${k==='autre'?'Autres':k==='langue'?'Langues':SUB[k].n}</h2><div class="list glass">${a.map(e=>{const c=findCh(e.ch)[1];return errRow({...e,src:(c?c.t+' · ':e.lang?e.lang+' · ':'')+(e.src||'')})}).join('')}</div>`).join(''):'<div class="glass card note">Aucune erreur enregistrée. Scanne ta prochaine copie corrigée pour les relever automatiquement.</div>'}
- <h2>Vocabulaire</h2><p class="note" style="margin:0 4px">Tes erreurs de vocabulaire sont dans <a href="#langues">Langues</a>, onglet « Mes erreurs ».</p>`;
+ ${all.length?Object.entries(by).map(([k,a])=>`<h2>${k==='autre'?'Autres':k==='langue'?'Langues':SUB[k].n}</h2><div class="list glass">${a.map(e=>{const c=findCh(e.ch)[1];return errRow({...e,src:(c?c.t+' · ':e.lang?e.lang+' · ':'')+(e.src||'')})}).join('')}</div>`).join(''):'<div class="glass card note">Aucune erreur.</div>'}`;
 };
 const chOptions=(sel)=>Object.entries(SUB).map(([k,s])=>`<optgroup label="${esc(s.n)}">${s.ch.map(c=>`<option value="${c.id}"${c.id===sel?' selected':''}>${esc(c.t)}</option>`).join('')}</optgroup>`).join('');
 
@@ -1192,7 +1192,7 @@ const pick=()=>{const p=pool();if(!p.length)return null;p.sort((a,b)=>(b.err||0)
 const opts=(a,v,all)=>`<option value="">${all}</option>`+a.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');
 V.langues=()=>{
  setSky(SPECIAL.langues);
- const head=`<h1>${esc(L.lang)}</h1><p class="sub">Répétition espacée. Chaque erreur est notée avec ta réponse, et les mots ratés reviennent en priorité.</p>
+ const head=`<h1>${esc(L.lang)}</h1>
  ${segB('langs',LANGS().map(x=>['l-'+encodeURIComponent(x.toLowerCase()),x]),'l-'+encodeURIComponent(L.lang.toLowerCase()),'data-go')}
  ${segB('ltab',[['quiz','Réviser'],['err','Erreurs'],['add','Ajouter'],['list','Liste'],['res','Liens']],L.tab,'data-ltab')}`;
  if(L.tab==='add'||(!Object.values(S.vocab).some(v=>v.lang===L.lang)&&!['list','res'].includes(L.tab)))return head+addForm();
@@ -1211,7 +1211,7 @@ const quizBox=()=>{
  ${L.shown?`<div class="fb ${L.last.ok?'yes':'no'}">${L.last.ok?'Juste':'Faux'} : ${esc(ans)}${L.last.ok&&L.last.acc?' (attention aux accents)':''}</div>${!L.last.ok?`<p class="note">Tu as répondu : ${esc(L.last.a||'(rien)')}</p>`:''}${c.note?`<p class="note">${esc(c.note)}</p>`:''}<div class="acts" style="margin-top:10px"><button id="qn">Mot suivant</button>${!L.last.ok?'<button class="g" id="qok">En fait, j’avais bon</button>':''}</div>`:''}</div>`;
 };
 const grade=(c,ok,a)=>{const v={...c};if(ok){v.box=Math.min((v.box||0)+1,GAP.length-1);v.due=addDays(GAP[v.box])}else{v.box=0;v.due=today();v.err=(v.err||0)+1;v.lastErr=today();v.wrong=[a,...(v.wrong||[])].filter(Boolean).slice(0,3)}v.seen=(v.seen||0)+1;save('vocab',v.id,v);return v};
-const addForm=()=>`<div class="glass form"><h3 style="margin:0">Coller une liste</h3><p class="note" style="margin:0">Une ligne par mot : <b>mot en langue ; traduction</b>, et une note après un second point-virgule si besoin. Plusieurs réponses : sépare-les par « / ». Tu peux aussi <a href="#scan">scanner une page</a>.</p>
+const addForm=()=>`<div class="glass form"><h3 style="margin:0">Coller une liste</h3>
  <form id="af" class="form" style="padding:0"><div class="two"><label>Langue<input id="al" list="ll" value="${esc(L.lang)}" required><datalist id="ll">${['Anglais','Espagnol','Allemand','Italien',...langs()].map(x=>`<option value="${esc(x)}">`).join('')}</datalist></label><label>Thème ou chapitre<input id="at" placeholder="ex. Environnement" value="${esc(L.theme)}"></label></div>
  <label>Liste<textarea id="ax" placeholder="to thrive ; prospérer&#10;a shortage ; une pénurie ; faux ami&#10;to cope with ; faire face à / se débrouiller avec"></textarea></label>
  <div class="acts"><button>Ajouter</button><span id="am" class="note"></span></div></form></div>`;
@@ -1233,7 +1233,7 @@ V.francais=()=>{
  setSky(SPECIAL.francais);
  const head=`<h1>Français-philo</h1><p class="sub">Thème de l’année : <b>${THEME.t}</b>.</p>
  ${segB('ftab',[['rev','Réviser'],['add','Ajouter'],['list','Citations'],['oeuvres','Œuvres']],F.tab,'data-ftab')}`;
- if(F.tab==='oeuvres')return head+`<div class="list glass">${THEME.w.map(([a,t,tr])=>`<div class="row"><span class="ic" style="background:#8a6bff">«»</span><span class="tx"><span class="t">${esc(t)}</span><br><span class="s">${esc(a)}${tr?', '+esc(tr):''}</span></span></div>`).join('')}</div><h2>Analyses et ressources</h2>${docList(THEME.l,'#8a6bff')}<h2>Erreurs relevées par les jurys</h2>${juryBox('francais',true)}<p class="note" style="margin:10px 4px">Rien ne remplace la lecture des œuvres dans les éditions prescrites.</p>`;
+ if(F.tab==='oeuvres')return head+`<div class="list glass">${THEME.w.map(([a,t,tr])=>`<div class="row"><span class="ic" style="background:#8a6bff">«»</span><span class="tx"><span class="t">${esc(t)}</span><br><span class="s">${esc(a)}${tr?', '+esc(tr):''}</span></span></div>`).join('')}</div><h2>Analyses et ressources</h2>${docList(THEME.l,'#8a6bff')}<h2>Erreurs relevées par les jurys</h2>${juryBox('francais',true)}`;
  if(F.tab==='add'||(!Object.keys(S.quotes).length&&F.tab!=='list'))return head+`<div class="glass form"><form id="qfm" class="form" style="padding:0"><label>Citation<textarea id="qt" required style="min-height:100px"></textarea></label><div class="two"><label>Auteur<input id="qau" list="qal" required><datalist id="qal">${THEME.w.map(([a])=>`<option value="${esc(a)}">`).join('')}</datalist></label><label>Œuvre<input id="qw" list="qwl"><datalist id="qwl">${THEME.w.map(([,t])=>`<option value="${esc(t)}">`).join('')}</datalist></label><label>Idée, axe du thème<input id="qth" placeholder="ex. l’inspiration, l’échec de l’artiste"></label><label>Page ou passage<input id="qp"></label></div><div class="acts"><button>Ajouter</button><a class="btn g" href="#scan">Scanner une citation</a><span id="qm" class="note"></span></div></form></div>`;
  if(F.tab==='list'){const a=Object.values(S.quotes).sort((x,y)=>(x.au+x.w).localeCompare(y.au+y.w));return head+(a.length?a.map(q=>`<div class="glass card" style="margin-bottom:10px"><blockquote>${esc(q.t)}</blockquote><p class="note">${esc(q.au)}${q.w?', '+esc(q.w):''}${q.p?', '+esc(q.p):''}${q.th?' · '+esc(q.th):''}${q.err?` · <span class="pill">${q.err} oubli${q.err>1?'s':''}</span>`:''}</p><button class="g" style="min-height:36px;padding:6px 12px;font-size:14px" data-qdel="${q.id}">Supprimer</button></div>`).join(''):'<div class="glass card note">Aucune citation.</div>')}
  if(!F.cur||!S.quotes[F.cur.id]){const p=qpool().sort((a,b)=>(b.err||0)-(a.err||0)||Math.random()-.5);F.cur=p[0]||null;F.shown=false}
@@ -1249,17 +1249,17 @@ let SC={kind:'vocab',busy:false,res:null,lang:'Anglais',theme:'',ch:''};
 const KINDS={vocab:'Vocab',quote:'Citations',err:'Erreur',ds:'Copie DS'};
 V.scan=()=>{
  setSky(SPECIAL.scan);
- return `<h1>Scanner</h1><p class="sub">Prends en photo une page, Claude en tire exactement ce qu’il faut : les paires de mots, les citations avec leur auteur, ou les erreurs annotées sur ta copie.</p>
+ return `<h1>Scanner</h1>
  ${segB('sk',Object.entries(KINDS),SC.kind,'data-sk')}
  ${(n=>`<div class="list glass" style="margin:0 0 14px"><a class="row" href="#erreurs"><span class="tx"><span class="t">Mes erreurs</span><br><span class="s">${n?n+' à retravailler':'Aucune pour le moment'}</span></span><span class="chev">›</span></a></div>`)(Object.values(S.errors).filter(e=>!e.done).length)}
  <div class="glass form">
  ${SC.kind==='vocab'?`<div class="two"><label>Langue<input id="sl" value="${esc(SC.lang)}"></label><label>Thème<input id="sth" value="${esc(SC.theme)}" placeholder="ex. Environnement"></label></div>`:''}
- ${SC.kind==='err'?`<p class="note" style="margin:0">Photo d’un exercice raté, d’une correction ou d’une faute soulignée, dans n’importe quelle matière, langues comprises. Une faute de vocabulaire va directement dans tes mots à retravailler.</p>`:''}
+ 
  ${SC.kind==='ds'?`<label>Chapitre principal du DS (facultatif, Claude le devine sinon)<select id="sch"><option value="">Laisser Claude choisir</option>${chOptions(SC.ch)}</select></label>`:''}
  <label class="drop">Choisis ou prends une photo (plusieurs pages possibles)<input id="sf" type="file" accept="image/*" capture="environment" multiple style="margin-top:10px"></label>
  <div class="acts"><button id="sgo" ${SC.busy?'disabled':''}>${SC.busy?'<span class="spin"></span> Lecture en cours…':'Analyser'}</button><span id="smsg" class="note"></span></div></div>
  <div id="sres">${scanResult()}</div>
- <p class="note" style="margin:18px 4px">${ai?(aiImg?'':'La lecture d’images n’est pas disponible pour ce compte ici.'):'L’IA se connecte…'} Dans la future version iPhone, la lecture se fera d’abord sur l’appareil avec Apple Intelligence.</p>`;
+ <p class="note" style="margin:18px 4px">${ai?(aiImg?'':'La lecture d’images n’est pas disponible pour ce compte ici.'):'L’IA se connecte…'}</p>`;
 };
 const scanResult=()=>{const r=SC.res;if(!r)return '';
  if(r.kind==='vocab')return `<h2>${r.items.length} mots trouvés</h2><div class="glass scroll"><table><thead><tr><th></th><th>Mot</th><th>Traduction</th><th>Note</th></tr></thead><tbody>${r.items.map((x,i)=>`<tr><td><input type="checkbox" data-pick="${i}" checked style="width:auto"></td><td>${esc(x.mot)}</td><td>${esc(x.traduction)}</td><td>${esc(x.note||'')}</td></tr>`).join('')}</tbody></table></div><div class="acts" style="margin-top:12px"><button id="ssave">Ajouter à mon vocabulaire</button></div>`;
