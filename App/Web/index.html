@@ -72,6 +72,7 @@ label{display:block;font-size:13px;color:var(--mute)}
 .kprog{display:flex;align-items:center;gap:12px;margin:14px 4px 10px;font-size:14px;color:var(--mute)}.kprog .bar{flex:1;margin:0}
 .kcard{min-height:280px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:20px;line-height:1.6;padding:26px 20px;overflow-wrap:anywhere}.kcard[role=button]{cursor:pointer}.kcard:focus:not(:focus-visible){outline:none}
 .kcard small{font-size:.8em;color:var(--mute)}.kcard .katex{font-size:1.1em;white-space:nowrap}.kcard ol{display:inline-block;box-sizing:border-box;max-width:100%;text-align:left;margin:4px 0 0;padding-left:1.3em}.kch{margin-bottom:14px}.kend{min-height:180px}
+.kcard li+li{margin-top:.4em}
 .kb{border-top:1px solid var(--gold,#f2c14e);margin-top:22px;padding-top:22px}
 .kfs{min-height:40px;padding:8px 14px;display:flex;align-items:center;gap:8px;flex:none;font-size:14px;color:var(--gold,#f2c14e)!important}
 /* Révision en plein écran : la carte prend tout l'écran, le reste est masqué */
@@ -1139,7 +1140,7 @@ const planBox=(t,sub)=>{const d=new Date(Date.now()+86400000),v=d.toISOString().
  return `<details class="glass card plan"><summary>Planifier une révision</summary><div class="planf"><label>Jour<input id="pdate" type="date" value="${v}"></label><label>Heure<input id="ptime" type="time" value="18:00"></label><label>Durée<select id="pdur"><option value="30">30 min</option><option value="60" selected>1 h</option><option value="90">1 h 30</option><option value="120">2 h</option></select></label></div><button id="pcal" data-t="${esc(t)}" data-s="${esc(sub)}">Ajouter au Calendrier</button></details>`};
 /* =============== Cartes de révision =============== */
 /* Nombre de cartes par chapitre ; le contenu est dans cartes/<chapitre>.js. Progression : S.cartes['m01-001']={ch,box,due,err,at} */
-const CARTN={m00:21,m01:28,m02:30,m03:30,m04:32,m05:37,m06:31,m07:31,m08:31,m09:31,m10:33,m11:31,m12:30,m13:31,m14:21,m15:26,m16:30,m17:33,m18:27,m19:33,m20:31,m21:35,m22:28,m23:23,m24:23,m25:28,m26:29,m27:31,m28:26,m29:25};
+const CARTN={m00:25,m01:31,m02:37,m03:35,m04:38,m05:43,m06:38,m07:37,m08:37,m09:37,m10:40,m11:37,m12:37,m13:37,m14:26,m15:32,m16:36,m17:39,m18:32,m19:39,m20:37,m21:41,m22:34,m23:28,m24:29,m25:33,m26:34,m27:37,m28:31,m29:30,'p-AM1':36,'p-AM2':37,'p-C1':34,'p-C2':31,'p-C3':29,'p-C4':23,'p-C5':24,'p-C6':34,'p-C7':24,'p-CIN':38,'p-E1':51,'p-E2':36,'p-E5':43,'p-E6':19,'p-I1':30,'p-I2':27,'p-I3':18,'p-INC':30,'p-M1':35,'p-M2':43,'p-M3':21,'p-M4':34,'p-M5':41,'p-M6':25,'p-M7':28,'p-M8':35,'p-M9':31,'p-O3':38,'p-O4':31,'p-OPT':73,'p-T1':33,'p-T2':38,'p-T3':27,'p-T4':26,'p-T5':24};
 const K={key:'',q:null,n:0,ok:0,shown:false,free:false,fail:{}};
 const cardsDue=ch=>Object.entries(S.cartes).filter(([,v])=>v&&v.due<=today()&&CARTN[v.ch]&&(!ch||v.ch===ch)).map(([id])=>id);
 const cardGet=id=>{const ch=id.slice(0,id.lastIndexOf('-')),c=(window.CARTES?.[ch]||[]).find(x=>ch+'-'+x[0]===id);return c&&{ch,f:c[2],b:c[3]}};
