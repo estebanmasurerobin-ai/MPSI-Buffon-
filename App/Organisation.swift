@@ -1,0 +1,151 @@
+// Calendrier et Rappels d'Apple dans l'app (iPhone, iPad, Mac) avec EventKit.
+// Info.plist : NSCalendarsFullAccessUsageDescription, NSRemindersFullAccessUsageDescription
+// (« Pour afficher tes cours et tes révisions dans l'appli et en planifier de nouvelles. »)
+import EventKit
+import SwiftUI
+
+func dateDe(_ r: EKReminder) -> Date? {
+    guard let c = r.dueDateComponents else { return nil }
+    return (c.calendar ?? Calendar.current).date(from: c)
+}
+
+// Réglages (partagés avec les widgets par l'App Group)
+enum CleOrga {
+    static let calendrier = "orga.calendrier"        // où vont les révisions planifiées
+    static let listeRappels = "orga.listeRappels"    // où vont les rappels ajoutés par l'appli
+    static let listesAccueil = "orga.listesAccueil"  // listes de Rappels montrées sur l'Accueil
+    static let defaut = "Langue"                     // choix d'Estéban (24/12)
+}
+let reglagesOrga = UserDefaults(suiteName: "group.fr.prepa-mpsi") ?? .standard
+
+@MainActor
+final class Organisation: ObservableObject {
+    let store = EKEventStore()
+    @Published var evenements: [EKEvent] = []     // emploi du temps, colles, DS…
+    @Published var rappels: [EKReminder] = []     // rappels non terminés
+    @Published var acces = false
+
+    // Demande l'accès complet (iOS 17 / macOS 14) aux deux apps.
+    func demanderAcces() async {
+        let cal = (try? await store.requestFullAccessToEvents()) ?? false
+        let rap = (try? await store.requestFullAccessToReminders()) ?? false
+        acces = cal && rap
+        if acces { await rafraichir() }
+    }
+
+    // Les 7 prochains jours, tous calendriers confondus, plus les rappels à faire.
+    func rafraichir() async {
+        let debut = Calendar.current.startOfDay(for: .now)
+        let fin = Calendar.current.date(byAdding: .day, value: 7, to: debut)!
+        evenements = store.events(matching: store.predicateForEvents(withStart: debut, end: fin, calendars: nil))
+            .sorted { $0.startDate < $1.startDate }
+        let p = store.predicateForIncompleteReminders(withDueDateStarting: nil, ending: nil, calendars: nil)
+        rappels = await withCheckedContinuation { c in store.fetchReminders(matching: p) { c.resume(returning: $0 ?? []) } }
+    }
+
+    // Créneau libre : premier trou d'au moins `minutes` entre 8 h et 22 h ce jour-là.
+    func creneauLibre(le jour: Date, minutes: Int) -> Date? {
+        let cal = Calendar.current
+        var t = cal.date(bySettingHour: 8, minute: 0, second: 0, of: jour)!
+        let fin = cal.date(bySettingHour: 22, minute: 0, second: 0, of: jour)!
+        let occupes = store.events(matching: store.predicateForEvents(withStart: t, end: fin, calendars: nil))
+            .filter { !$0.isAllDay }.sorted { $0.startDate < $1.startDate }
+        for e in occupes {
+            if e.startDate.timeIntervalSince(t) >= Double(minutes * 60) { return t }
+            t = max(t, e.endDate)
+        }
+        return fin.timeIntervalSince(t) >= Double(minutes * 60) ? t : nil
+    }
+
+    // Planifie une séance de révision d'un chapitre dans le calendrier « Révisions ».
+    func planifier(titre: String, notes: String?, debut: Date, minutes: Int, lien: URL?) throws {
+        let e = EKEvent(eventStore: store)
+        e.title = titre
+        e.notes = notes
+        e.url = lien                                   // prepa://c-<id> rouvre le chapitre
+        e.startDate = debut
+        e.endDate = debut.addingTimeInterval(Double(minutes * 60))
+        e.calendar = try calendrier(nom: reglagesOrga.string(forKey: CleOrga.calendrier) ?? CleOrga.defaut)
+        // Pas d'alerte (demande d'Estéban).
+        try store.save(e, span: .thisEvent)
+    }
+
+    // Ajoute un rappel dans la liste « Prépa » (erreur à revoir, DM à rendre…).
+    func rappel(_ titre: String, pour date: Date?, note: String? = nil) throws {
+        let r = EKReminder(eventStore: store)
+        r.title = titre
+        r.notes = note
+        r.calendar = try liste(nom: reglagesOrga.string(forKey: CleOrga.listeRappels) ?? CleOrga.defaut)
+        if let date {
+            r.dueDateComponents = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: date)
+            r.addAlarm(EKAlarm(absoluteDate: date))
+        }
+        try store.save(r, commit: true)
+    }
+
+    // Rappel quotidien (Réglages > Rappel quotidien), répété chaque jour.
+    func rappelQuotidien(heure: Int, minute: Int) throws {
+        let r = EKReminder(eventStore: store)
+        r.title = "Réviser"
+        r.calendar = try liste(nom: reglagesOrga.string(forKey: CleOrga.listeRappels) ?? CleOrga.defaut)
+        var c = DateComponents(); c.hour = heure; c.minute = minute
+        let jour = Calendar.current.nextDate(after: .now, matching: c, matchingPolicy: .nextTime)!
+        r.dueDateComponents = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: jour)
+        r.addAlarm(EKAlarm(absoluteDate: jour))
+        r.addRecurrenceRule(EKRecurrenceRule(recurrenceWith: .daily, interval: 1, end: nil))
+        try store.save(r, commit: true)
+    }
+
+    // Prochains événements (aperçu de l'Accueil) et rappels des listes choisies, groupés par liste.
+    var prochains: [EKEvent] { Array(evenements.filter { $0.endDate > .now }.prefix(4)) }
+    var rappelsParListe: [(String, [EKReminder])] {
+        let choisies = reglagesOrga.stringArray(forKey: CleOrga.listesAccueil) ?? ["Devoirs", "À faire", "Programmer"]
+        return choisies.compactMap { nom in
+            let l = rappels.filter { $0.calendar.title == nom }
+            return l.isEmpty ? nil : (nom, l.sorted { (dateDe($0) ?? .distantFuture) < (dateDe($1) ?? .distantFuture) })
+        }
+    }
+    var nomsCalendriers: [String] { store.calendars(for: .event).filter { $0.allowsContentModifications }.map(\.title).sorted() }
+    var nomsListes: [String] { store.calendars(for: .reminder).map(\.title).sorted() }
+
+    func cocher(_ r: EKReminder) throws { r.isCompleted = true; try store.save(r, commit: true) }
+    func cocher(id: String) throws {
+        if let r = store.calendarItem(withIdentifier: id) as? EKReminder { try cocher(r) }
+    }
+
+    // Ce que l'interface (index.html) affiche : prochains événements, rappels des listes choisies, noms.
+    func pourInterface() -> [String: Any] {
+        func hex(_ c: CGColor?) -> String {
+            guard let c, let comps = c.converted(to: CGColorSpace(name: CGColorSpace.sRGB)!, intent: .defaultIntent, options: nil)?.components, comps.count >= 3 else { return "#f2c14e" }
+            return String(format: "#%02x%02x%02x", Int(comps[0] * 255), Int(comps[1] * 255), Int(comps[2] * 255))
+        }
+        let ms: (Date) -> Double = { $0.timeIntervalSince1970 * 1000 }
+        let ev = prochains.map { e -> [String: Any] in
+            ["t": e.title ?? "", "d": ms(e.startDate), "f": ms(e.endDate), "j": e.isAllDay, "lieu": e.location ?? "", "c": hex(e.calendar.cgColor)]
+        }
+        var listes: [String: Any] = [:]
+        for (nom, l) in rappelsParListe {
+            listes[nom] = l.map { r -> [String: Any] in
+                var o: [String: Any] = ["id": r.calendarItemIdentifier, "t": r.title ?? ""]
+                if let d = dateDe(r) { o["d"] = ms(d) }
+                return o
+            }
+        }
+        return ["evenements": ev, "listes": listes, "calendriers": nomsCalendriers, "listesRappels": nomsListes]
+    }
+
+    // Crée au besoin le calendrier « Révisions » et la liste « Prépa » (iCloud de préférence).
+    private func calendrier(nom: String) throws -> EKCalendar { try trouverOuCreer(nom, type: .event) }
+    private func liste(nom: String) throws -> EKCalendar { try trouverOuCreer(nom, type: .reminder) }
+    private func trouverOuCreer(_ nom: String, type: EKEntityType) throws -> EKCalendar {
+        if let c = store.calendars(for: type).first(where: { $0.title == nom }) { return c }
+        let c = EKCalendar(for: type, eventStore: store)
+        c.title = nom
+        c.cgColor = CGColor(red: 0.949, green: 0.757, blue: 0.306, alpha: 1)   // or de la charte
+        let defaut = type == .event ? store.defaultCalendarForNewEvents?.source : store.defaultCalendarForNewReminders()?.source
+        c.source = store.sources.first { $0.sourceType == .calDAV && $0.title == "iCloud" } ?? defaut
+        try store.saveCalendar(c, commit: true)
+        return c
+    }
+}
+

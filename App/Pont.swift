@@ -1,0 +1,263 @@
+import SwiftUI
+import WebKit
+import EventKit
+import WidgetKit
+import CryptoKit
+import UniformTypeIdentifiers
+
+/// Le pont entre l'interface web et l'appareil.
+/// - schéma prepa-app://app/… : sert les fichiers de Web/ et, sur /doc?u=…, les PDF des sites
+///   (téléchargés une fois puis gardés dans Caches/docs, donc lisibles hors ligne) ;
+/// - messages « prepa » envoyés par la page (voir NAT dans index.html).
+@MainActor
+final class Pont: NSObject, ObservableObject {
+    let orga = Organisation()
+    private(set) weak var web: WKWebView?
+    private var taches = Set<ObjectIdentifier>()
+
+    private let groupe = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupeApp)
+    private var fichierDonnees: URL? { groupe?.appendingPathComponent("donnees.json") }
+
+    func creer() -> WKWebView {
+        if let w = web { return w }
+        let config = WKWebViewConfiguration()
+        config.setURLSchemeHandler(self, forURLScheme: "prepa-app")
+        config.websiteDataStore = .default()
+        let ucc = config.userContentController
+        ucc.add(self, name: "prepa")
+        // Données gardées par Swift (en plus du stockage de la page) : rendues à la page avant tout.
+        if let u = fichierDonnees, let d = try? Data(contentsOf: u), let json = String(data: d, encoding: .utf8) {
+            ucc.addUserScript(WKUserScript(source: "window.PREPA_RESTORE=\(json);", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
+        #if os(iOS)
+        config.allowsInlineMediaPlayback = true
+        #endif
+        let w = WKWebView(frame: .zero, configuration: config)
+        w.navigationDelegate = self
+        w.uiDelegate = self
+        #if os(iOS)
+        w.isOpaque = false
+        w.backgroundColor = UIColor(red: 0.039, green: 0.086, blue: 0.157, alpha: 1)
+        w.scrollView.backgroundColor = w.backgroundColor
+        w.scrollView.contentInsetAdjustmentBehavior = .never
+        #else
+        w.setValue(false, forKey: "drawsBackground")
+        #endif
+        if #available(iOS 16.4, macOS 13.3, *) { w.isInspectable = true }
+        w.load(URLRequest(url: URL(string: "prepa-app://app/index.html")!))
+        web = w
+        return w
+    }
+
+    // Liens prepa://c-p-C3, prepa://s-maths… venus des widgets.
+    func ouvrir(_ url: URL) {
+        guard url.scheme == "prepa" else { return }
+        let route = (url.host ?? "") + url.path
+        appelerJS("prepaNative.go(\(texteJS("#" + route)))")
+    }
+
+    // MARK: Vers la page
+    private func appelerJS(_ code: String) { web?.evaluateJavaScript(code, completionHandler: nil) }
+    private func texteJS(_ s: String) -> String {
+        let d = try? JSONSerialization.data(withJSONObject: [s])
+        let t = d.flatMap { String(data: $0, encoding: .utf8) } ?? "[\"\"]"
+        return String(t.dropFirst().dropLast())
+    }
+    private func envoyerAgenda() async {
+        guard orga.acces else { return }
+        await orga.rafraichir()
+        guard let d = try? JSONSerialization.data(withJSONObject: orga.pourInterface()),
+              let json = String(data: d, encoding: .utf8) else { return }
+        appelerJS("prepaNative.agenda(\(json))")
+    }
+    // Réponses données depuis le widget Vocabulaire (« Je savais » / « À revoir »).
+    private func envoyerReponsesWidget() {
+        guard let u = groupe?.appendingPathComponent("reponses.json"), let d = try? Data(contentsOf: u),
+              let json = String(data: d, encoding: .utf8) else { return }
+        appelerJS("prepaNative.reponses(\(json))")
+        try? FileManager.default.removeItem(at: u)
+    }
+}
+
+// MARK: - Messages de la page
+extension Pont: WKScriptMessageHandler {
+    func userContentController(_ ucc: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard let m = message.body as? [String: Any], let type = m["type"] as? String else { return }
+        Task { await self.traiter(type, m) }
+    }
+
+    private func traiter(_ type: String, _ m: [String: Any]) async {
+        switch type {
+        case "pret":
+            if EKEventStore.authorizationStatus(for: .event) == .fullAccess { orga.acces = true }
+            await envoyerAgenda()
+            envoyerReponsesWidget()
+        case "acces":
+            await orga.demanderAcces()
+            await envoyerAgenda()
+        case "cocher":
+            if let id = m["id"] as? String { try? orga.cocher(id: id) }
+            await envoyerAgenda()
+        case "evenement":
+            if !orga.acces { await orga.demanderAcces() }
+            let debut = Date(timeIntervalSince1970: ((m["debut"] as? Double) ?? 0) / 1000)
+            try? orga.planifier(titre: m["titre"] as? String ?? "Révision", notes: m["notes"] as? String,
+                                debut: debut, minutes: m["minutes"] as? Int ?? 60,
+                                lien: (m["lien"] as? String).flatMap(URL.init(string:)))
+            await envoyerAgenda()
+        case "rappelQuotidien":
+            if !orga.acces { await orga.demanderAcces() }
+            try? orga.rappelQuotidien(heure: m["heure"] as? Int ?? 18, minute: m["minute"] as? Int ?? 0)
+        case "reglagesOrga":
+            if let c = m["calendrier"] as? String { reglagesOrga.set(c, forKey: CleOrga.calendrier) }
+            if let l = m["liste"] as? String { reglagesOrga.set(l, forKey: CleOrga.listeRappels) }
+            if let a = m["listesAccueil"] as? [String] { reglagesOrga.set(a, forKey: CleOrga.listesAccueil) }
+            await envoyerAgenda()
+        case "sauver":
+            if let o = m["data"], let u = fichierDonnees, let d = try? JSONSerialization.data(withJSONObject: o) {
+                try? d.write(to: u, options: .atomic)
+            }
+        case "widgets":
+            guard var o = m["data"] as? [String: Any] else { return }
+            o["date"] = Date().timeIntervalSinceReferenceDate
+            if let d = try? JSONSerialization.data(withJSONObject: o),
+               let i = try? JSONDecoder().decode(Instantane.self, from: d) {
+                i.ecrire()
+                WidgetCenter.shared.reloadAllTimelines()
+            }
+        case "export":
+            if let json = m["json"] as? String { partager(json) }
+        default: break
+        }
+    }
+
+    // Sauvegarde : feuille de partage (iPhone, iPad) ou fenêtre Enregistrer (Mac).
+    private func partager(_ json: String) {
+        let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"
+        let u = FileManager.default.temporaryDirectory.appendingPathComponent("prepa-sauvegarde-\(f.string(from: .now)).json")
+        try? json.data(using: .utf8)?.write(to: u)
+        #if os(iOS)
+        guard let w = web, let vc = w.window?.rootViewController else { return }
+        let a = UIActivityViewController(activityItems: [u], applicationActivities: nil)
+        a.popoverPresentationController?.sourceView = w
+        a.popoverPresentationController?.sourceRect = CGRect(x: w.bounds.midX, y: w.bounds.midY, width: 1, height: 1)
+        vc.present(a, animated: true)
+        #else
+        let p = NSSavePanel()
+        p.nameFieldStringValue = u.lastPathComponent
+        p.allowedContentTypes = [.json]
+        if p.runModal() == .OK, let dest = p.url { try? FileManager.default.removeItem(at: dest); try? FileManager.default.copyItem(at: u, to: dest) }
+        #endif
+    }
+}
+
+// MARK: - Fichiers de l'appli et PDF des sites
+extension Pont: WKURLSchemeHandler {
+    func webView(_ webView: WKWebView, start tache: WKURLSchemeTask) {
+        taches.insert(ObjectIdentifier(tache))
+        guard let url = tache.request.url else { return }
+        if url.path == "/doc",
+           let u = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "u" })?.value,
+           let distant = URL(string: u) {
+            servirDoc(distant, tache)
+            return
+        }
+        let chemin = url.path.isEmpty || url.path == "/" ? "index.html" : String(url.path.dropFirst())
+        guard let base = Bundle.main.resourceURL?.appendingPathComponent("Web"),
+              let d = try? Data(contentsOf: base.appendingPathComponent(chemin)) else {
+            repondre(tache, url: url, code: 404, type: "text/plain", data: Data())
+            return
+        }
+        let type = UTType(filenameExtension: (chemin as NSString).pathExtension)?.preferredMIMEType ?? "application/octet-stream"
+        repondre(tache, url: url, code: 200, type: type, data: d)
+    }
+
+    func webView(_ webView: WKWebView, stop tache: WKURLSchemeTask) {
+        taches.remove(ObjectIdentifier(tache))
+    }
+
+    private func repondre(_ tache: WKURLSchemeTask, url: URL, code: Int, type: String, data: Data) {
+        let id = ObjectIdentifier(tache)
+        guard taches.contains(id) else { return }   // la page a pu annuler entre-temps
+        let r = HTTPURLResponse(url: url, statusCode: code, httpVersion: "HTTP/1.1",
+                                headerFields: ["Content-Type": type, "Content-Length": "\(data.count)", "Access-Control-Allow-Origin": "*"])!
+        tache.didReceive(r)
+        tache.didReceive(data)
+        tache.didFinish()
+        taches.remove(id)
+    }
+
+    // PDF : copie locale dans Caches/docs (téléchargée une fois, puis hors ligne).
+    private func servirDoc(_ distant: URL, _ tache: WKURLSchemeTask) {
+        let url = tache.request.url!
+        let dossier = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("docs")
+        try? FileManager.default.createDirectory(at: dossier, withIntermediateDirectories: true)
+        let nom = SHA256.hash(data: Data(distant.absoluteString.utf8)).map { String(format: "%02x", $0) }.joined()
+        let local = dossier.appendingPathComponent(nom + ".pdf")
+        if let d = try? Data(contentsOf: local) {
+            repondre(tache, url: url, code: 200, type: "application/pdf", data: d)
+            return
+        }
+        Task {
+            let res = try? await URLSession.shared.data(from: distant)
+            guard let (d, r) = res, ((r as? HTTPURLResponse)?.statusCode ?? 200) < 400, d.starts(with: Array("%PDF".utf8)) else {
+                repondre(tache, url: url, code: 502, type: "text/plain", data: Data())
+                return
+            }
+            try? d.write(to: local, options: .atomic)
+            repondre(tache, url: url, code: 200, type: "application/pdf", data: d)
+        }
+    }
+}
+
+// MARK: - Liens externes (boussole « Ouvrir sur le web ») et sélection de fichiers sur Mac
+extension Pont: WKNavigationDelegate, WKUIDelegate {
+    func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
+                 decisionHandler: @escaping @MainActor @Sendable (WKNavigationActionPolicy) -> Void) {
+        if let u = action.request.url, ["http", "https", "mailto"].contains(u.scheme ?? "") {
+            ouvrirDehors(u)
+            decisionHandler(.cancel)
+            return
+        }
+        decisionHandler(.allow)
+    }
+
+    func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
+                 for action: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+        if let u = action.request.url { ouvrirDehors(u) }
+        return nil
+    }
+
+    private func ouvrirDehors(_ u: URL) {
+        #if os(iOS)
+        UIApplication.shared.open(u)
+        #else
+        NSWorkspace.shared.open(u)
+        #endif
+    }
+
+    #if os(macOS)
+    func webView(_ webView: WKWebView, runOpenPanelWith parameters: WKOpenPanelParameters,
+                 initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping @MainActor @Sendable ([URL]?) -> Void) {
+        let p = NSOpenPanel()
+        p.allowsMultipleSelection = parameters.allowsMultipleSelection
+        p.canChooseDirectories = false
+        completionHandler(p.runModal() == .OK ? p.urls : nil)
+    }
+    #endif
+}
+
+// MARK: - La vue
+#if os(iOS)
+struct VueWeb: UIViewRepresentable {
+    let pont: Pont
+    func makeUIView(context: Context) -> WKWebView { pont.creer() }
+    func updateUIView(_ v: WKWebView, context: Context) {}
+}
+#else
+struct VueWeb: NSViewRepresentable {
+    let pont: Pont
+    func makeNSView(context: Context) -> WKWebView { pont.creer() }
+    func updateNSView(_ v: WKWebView, context: Context) {}
+}
+#endif
