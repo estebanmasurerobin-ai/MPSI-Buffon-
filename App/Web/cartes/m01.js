@@ -22,7 +22,7 @@
  ["020", "piege", "La proposition « \\(\\forall x\\in\\varnothing,\\ P(x)\\) » est-elle vraie ou fausse ?", "Vraie, quelle que soit \\(P\\).<br><small>Sa négation demanderait un élément de \\(\\varnothing\\).</small>"],
  ["021", "exo", "Quelle est la négation de<br>\\(\\forall\\varepsilon\\gt 0,\\ \\exists N\\in\\mathbb N,\\ \\forall n\\geqslant N,\\)<br>\\(|u_n|\\leqslant\\varepsilon\\) ?", "\\(\\exists\\varepsilon\\gt 0,\\ \\forall N\\in\\mathbb N,\\ \\exists n\\geqslant N,\\)<br>\\(|u_n|\\gt \\varepsilon\\)"],
  ["022", "methode", "Comment montre-t-on que deux ensembles \\(A\\) et \\(B\\) sont égaux ?", "Par double inclusion : \\(A\\subset B\\) et \\(B\\subset A\\)."],
- ["023", "def", "Que valent \\(A\\cap(B\\cup C)\\) et \\(A\\cup(B\\cap C)\\) après distribution ?", "\\(A\\cap(B\\cup C)=(A\\cap B)\\cup(A\\cap C)\\)<br>\\(A\\cup(B\\cap C)=(A\\cup B)\\cap(A\\cup C)\\)"],
+ ["023", "def", "Distribuer l’intersection dans \\(A\\cap(B\\cup C)\\).", "\\((A\\cap B)\\cup(A\\cap C)\\)"],
  ["024", "def", "Que signifie \\(x\\in\\displaystyle\\bigcup_{i\\in I}A_i\\) avec un quantificateur ?", "\\(\\exists i\\in I,\\ x\\in A_i\\)"],
  ["025", "def", "Quels sont les éléments de \\(E\\times F\\) ?", "Les couples \\((x,y)\\) avec \\(x\\in E\\) et \\(y\\in F\\)."],
  ["026", "piege", "Quelle est la différence entre \\(\\{a,b\\}\\) et \\((a,b)\\) ?", "Dans le couple \\((a,b)\\), l’ordre compte. Dans la paire \\(\\{a,b\\}\\), il ne compte pas."],
