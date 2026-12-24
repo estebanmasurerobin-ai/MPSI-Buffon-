@@ -128,6 +128,10 @@ extension Pont: WKScriptMessageHandler {
         case "rappelQuotidien":
             if !orga.acces { await orga.demanderAcces() }
             try? orga.rappelQuotidien(heure: m["heure"] as? Int ?? 18, minute: m["minute"] as? Int ?? 0)
+        case "menuCoches":
+            #if os(macOS)
+            menuCoches(cle: m["cle"] as? String ?? "", items: m["items"] as? [String] ?? [], choisis: m["choisis"] as? [String] ?? [])
+            #endif
         case "ouvrirEncore":
             ouvrirEncore()
         case "reglagesOrga":
@@ -317,6 +321,32 @@ extension Pont: WKNavigationDelegate, WKUIDelegate {
         if let u = action.request.url { ouvrirDehors(u) }
         return nil
     }
+
+    #if os(macOS)
+    // Menu système à coches (Réglages : listes de Rappels et calendriers affichés sur l'Accueil).
+    private var coches: [String: [String]] = [:]
+    private func menuCoches(cle: String, items: [String], choisis: [String]) {
+        coches[cle] = choisis
+        let menu = NSMenu()
+        for it in items {
+            let mi = NSMenuItem(title: it, action: #selector(basculerCoche(_:)), keyEquivalent: "")
+            mi.target = self
+            mi.state = choisis.contains(it) ? .on : .off
+            mi.representedObject = cle
+            menu.addItem(mi)
+        }
+        menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
+    }
+    @objc private func basculerCoche(_ mi: NSMenuItem) {
+        guard let cle = mi.representedObject as? String else { return }
+        var l = coches[cle] ?? []
+        if let i = l.firstIndex(of: mi.title) { l.remove(at: i) } else { l.append(mi.title) }
+        coches[cle] = l
+        guard let d = try? JSONSerialization.data(withJSONObject: ["cle": cle, "choisis": l]),
+              let json = String(data: d, encoding: .utf8) else { return }
+        appelerJS("prepaNative.coches&&prepaNative.coches(\(json))")
+    }
+    #endif
 
     // Minuteur Encore (Thomas Dockwiller, com.thomasd.encore) : sur Mac on lance l'app ; sur iPhone et iPad elle ne publie
     // aucun lien d'ouverture, on passe par sa fiche App Store (bouton « Ouvrir »).
