@@ -1,0 +1,27 @@
+# Génère PrepaMPSI.xcodeproj (XcodeGen) et vérifie que l'app compile pour Mac et iPhone.
+name: Projet Xcode
+on:
+  push:
+    branches: [main]
+    paths: ["project.yml", "App/**", "Shared/**", "Widgets/**", ".github/workflows/projet.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  projet:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: XcodeGen
+        run: brew install xcodegen && xcodegen
+      - name: Compiler pour Mac (sans signature)
+        run: xcodebuild -project PrepaMPSI.xcodeproj -scheme PrepaMPSI -destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO build -quiet
+      - name: Compiler pour iPhone (sans signature)
+        run: xcodebuild -project PrepaMPSI.xcodeproj -scheme PrepaMPSI -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build -quiet
+      - name: Enregistrer le projet dans le dépôt
+        if: always()
+        run: |
+          git config user.name "Prépa (automatique)"
+          git config user.email "actions@github.com"
+          git add -f PrepaMPSI.xcodeproj
+          git diff --cached --quiet || (git commit -m "Projet Xcode à jour [skip ci]" && git push)
