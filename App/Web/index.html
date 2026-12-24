@@ -415,6 +415,21 @@ main[data-v=subject] .segw{margin-bottom:8px}
 [data-v=accueil] .blk .agd{margin:4px 12px 12px}
 .agb{display:flex;flex-direction:column;gap:3px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.04);border-left:3px solid var(--c)}
 .agb b{color:var(--c);font-size:13px;font-weight:600}.agb .t{font-weight:600;font-size:15px;line-height:1.25}.agb .s{color:var(--mute);font-size:12.5px}
+
+.ldash{margin:6px 0 22px}
+[data-v=langues] .ldash{background:var(--card,#0f1f38);border:1px solid rgba(242,193,78,.14);border-radius:22px;padding:6px 8px 10px}
+[data-v=langues] .ldash h2{margin:14px 14px 6px;font-size:22px}
+[data-v=langues] .ldash .list{background:none;border:0;box-shadow:none;margin:0}
+[data-v=langues] .ldash .row{align-items:center}
+[data-v=langues] .go,[data-v=langues] .rub{font:inherit;cursor:pointer}
+[data-v=langues] .ldash button.go{display:inline-block;flex:none;width:auto;height:auto;min-height:0;margin:0 0 0 12px;padding:7px 15px!important;border-radius:999px;border:0;box-shadow:none;background:rgba(242,193,78,.14)!important;color:var(--acc)!important;font-size:14px;font-weight:600}
+[data-v=langues] .ldash button.go:hover{background:var(--acc)!important;color:#0a1628!important}
+.rubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:30px}
+button.rub{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:auto;height:auto;margin:0;text-align:left;padding:22px!important;border-radius:22px;box-shadow:none;background:var(--card,#0f1f38)!important;border:1px solid rgba(242,193,78,.14);color:var(--fg,#eef2f8)!important;font-weight:400}
+button.rub:hover{border-color:var(--acc)}
+.rub .sic{width:46px;height:46px;border-radius:50%;border:1px solid var(--acc);display:grid;place-items:center;color:var(--acc);margin-bottom:6px}
+.rub .sic svg{width:22px;height:22px}
+.rub b{font:500 23px var(--serif)}.rub span:last-child{color:var(--mute);font-size:14px}
 </style>
 </head>
 <body>
@@ -877,7 +892,7 @@ V.reglages=()=>{setSky(SPECIAL.home);
  <label class="row set"><span class="tx"><span class="t">Restaurer une sauvegarde</span></span><span class="btn g" style="width:auto;margin:0">Importer</span><input id="simp" type="file" accept="application/json,.json" hidden></label>
  ${line('Synchronisation',mode==='db'?'Activée sur tous tes appareils':'Sur cet appareil seulement','')}
  ${NAT?`<div class="row set"><span class="tx"><span class="t">Documents sur l’appareil</span></span><span id="dlst" class="note">${DLST?DLST[0]+' / '+DLST[1]:'…'}</span></div>`:''}
- ${line('Version','4.0 · décembre 2026','')}
+ ${line('Version','4.0 · '+APPV,'')}
  </div>`};
 const SETX={clear:false};
 V.matieres=()=>{setSky(SPECIAL.home);return `<h1>Matières</h1><input id="msearch" class="search" type="search" placeholder="Rechercher" aria-label="Rechercher un chapitre" autocomplete="off"><div id="mres"></div>${subjTiles()}`};
@@ -1034,7 +1049,7 @@ const nat=m=>{try{window.webkit.messageHandlers.prepa.postMessage(m)}catch(e){}}
 let AG=null; // {evenements:[{t,d,f,j,lieu,c}], listes:{nom:[{id,t,d}]}, calendriers:[], listesRappels:[]}
 window.prepaNative={dl(n,t){DLST=[n,t];const e=document.getElementById('dlst');if(e)e.textContent=n+' / '+t},agenda(a){AG=a;if(['accueil','reglages'].includes(parse().v))render()},go(h){location.hash=h},reponses(l){for(const r of l||[]){const v=S.vocab[r.id];if(v)grade(v,r.su==='1','')}render()}};
 /* Tous les documents à garder sur l'appareil (app native) : PDF des sites et notebooks, sauf Bertault et BibMath */
-let DLST=null;
+let DLST=null;const APPV='24 déc. 16 h 05';
 const allDocs=()=>{const out=new Set(),add=x=>{if(!x)return;if(x.nb){out.add(nbSrc(x.nb));return}for(const u of [x.u,x.u2]){if(!u||!/^https?:/.test(u)||/bertault|bibmath/i.test(u))continue;const m=u.match(/drive\.google\.com\/file\/d\/([^/]+)/);if(m)out.add('https://drive.usercontent.google.com/download?id='+m[1]+'&export=download');else if(/\.pdf($|\?)/i.test(u))out.add(u)}};
  for(const k in SUB){const s=SUB[k];for(const c of s.ch){for(const t of ['cours','exos','dm'])(c[t]||[]).forEach(add);for(const t of ['cours','exos'])carFor(c.id,t).forEach(add)}[].concat(s.extra||[]).forEach(e=>(e.items||[]).forEach(add));carExtra(k).forEach(([t,a])=>a.forEach(add))}
  try{(THEME.l||[]).forEach(add);LMETH.forEach(add)}catch(e){}return [...out]};
@@ -1333,7 +1348,16 @@ V.langues=()=>{
  if(L.tab==='err')return head+errView();
  if(L.tab==='list')return head+listView();
  if(L.tab==='res'){const R=LRES[L.lang];return head+`<h2>Les épreuves</h2>${LFMT}<h2>Erreurs relevées par les jurys</h2>${juryBox(L.lang.toLowerCase(),true)}<h2>Méthode : sujets et rapports du jury</h2>${docList(LMETH,'#ff4f8b','')}`+(R?R.map(([g,a])=>`<h2>${g}</h2>`+docList(a,'#ff4f8b','')).join(''):'')}
- return head+`<div class="two" style="margin-bottom:12px"><label>Thème<select id="ft">${opts(themes(L.lang),L.theme,'Tous')}</select></label><label>Sens<select id="fd"><option value="fr"${L.dir==='fr'?' selected':''}>Français → langue</option><option value="lv"${L.dir==='lv'?' selected':''}>Langue → français</option></select></label><label>Mots<select id="fo"><option value="due"${L.only==='due'?' selected':''}>À réviser aujourd’hui</option><option value="err"${L.only==='err'?' selected':''}>Seulement mes erreurs</option><option value="all"${L.only==='all'?' selected':''}>Tous</option></select></label></div>`+quizBox();
+ const wide=document.documentElement.dataset.dev!=='iphone',mv=Object.values(S.vocab).filter(v=>v.lang===L.lang),due=mv.filter(v=>v.due<=today()).length,er=mv.filter(v=>v.err>0).length;
+ const LI={add:'<path d="M12 5v14M5 12h14"/>',list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',res:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/>'};
+ const dash=wide?`<p class="sub lsub">${due?due+' mot'+(due>1?'s':'')+' à revoir aujourd’hui':'Rien à revoir aujourd’hui'}</p>
+ <section class="blk ldash"><h2>Par où commencer</h2><div class="list glass">
+ <div class="row"><span class="tx"><span class="t">Vocabulaire</span><br><span class="s">${due?due+' mot'+(due>1?'s':'')+' · '+Math.max(5,Math.round(due/3))+' min':'À jour'}</span></span><button class="go" data-lfocus>Commencer</button></div>
+ ${er?`<div class="row"><span class="tx"><span class="t">Mes erreurs</span><br><span class="s">${er} mot${er>1?'s':''} raté${er>1?'s':''}</span></span><button class="go" data-ltab="err">Retravailler</button></div>`:''}
+ <div class="row"><span class="tx"><span class="t">Méthode de l’épreuve</span><br><span class="s">Sujets et rapports de jury</span></span><button class="go" data-ltab="res">Voir</button></div>
+ </div></section>`:'';
+ const rub=wide?`<h2 class="sh">Toutes les rubriques</h2><div class="rubs">${[['add','Ajouter','Coller une liste de mots'],['list','Ma liste',mv.length+' mots'],['res','Épreuves et méthode','Format, jury, sujets']].map(([k,t,x])=>`<button class="rub" data-ltab="${k}"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${LI[k]}</svg></span><b>${t}</b><span>${x}</span></button>`).join('')}</div>`:'';
+ return (wide?head.replace(/<div[^>]*data-lg-seg[^>]*data-k="ltab"[\s\S]*$/,''):head)+dash+`<div class="two" style="margin-bottom:12px"><label>Thème<select id="ft">${opts(themes(L.lang),L.theme,'Tous')}</select></label><label>Sens<select id="fd"><option value="fr"${L.dir==='fr'?' selected':''}>Français → langue</option><option value="lv"${L.dir==='lv'?' selected':''}>Langue → français</option></select></label><label>Mots<select id="fo"><option value="due"${L.only==='due'?' selected':''}>À réviser aujourd’hui</option><option value="err"${L.only==='err'?' selected':''}>Seulement mes erreurs</option><option value="all"${L.only==='all'?' selected':''}>Tous</option></select></label></div>`+quizBox()+rub;
 };
 const quizBox=()=>{
  if(!L.cur||!S.vocab[L.cur.id])L.cur=pick(),L.shown=false;
@@ -1538,7 +1562,7 @@ app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.clo
 });
 try{const l=JSON.parse(sessionStorage.getItem('prepa-last')||'null');if(!location.hash&&l&&l.h&&Date.now()-l.t<30*60e3)history.replaceState(null,'',l.h)}catch(e){}
 render();
-if(NAT){nat({type:'pret'});setTimeout(()=>{try{nat({type:'telechargerTout',urls:allDocs()})}catch(e){}},4000);natOrga();setInterval(widgetSnap,60000);setTimeout(widgetSnap,1500)}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-lfocus]')){const q=document.getElementById('qa');if(q){q.scrollIntoView({behavior:'smooth',block:'center'});q.focus()}}});if(NAT){nat({type:'pret'});setTimeout(()=>{try{nat({type:'telechargerTout',urls:allDocs()})}catch(e){}},4000);natOrga();setInterval(widgetSnap,60000);setTimeout(widgetSnap,1500)}
 
 /* =============== Connexions : base et IA =============== */
 (async()=>{try{ai=await window.claude?.use?.('sample');if(ai){try{aiImg=!!(await ai.limits?.())?.images}catch(e){aiImg=false}}if(parse().v==='scan')render()}catch(e){}})();
