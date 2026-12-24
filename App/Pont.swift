@@ -11,6 +11,7 @@ import UniformTypeIdentifiers
 /// - messages « prepa » envoyés par la page (voir NAT dans index.html).
 @MainActor
 final class Pont: NSObject, ObservableObject {
+    static var cochesMenu: [String: [String]] = [:]   // choix en cours des menus à coches (Mac)
     let orga = Organisation()
     private(set) weak var web: WKWebView?
     private var taches = Set<ObjectIdentifier>()
@@ -324,9 +325,8 @@ extension Pont: WKNavigationDelegate, WKUIDelegate {
 
     #if os(macOS)
     // Menu système à coches (Réglages : listes de Rappels et calendriers affichés sur l'Accueil).
-    private var coches: [String: [String]] = [:]
     private func menuCoches(cle: String, items: [String], choisis: [String]) {
-        coches[cle] = choisis
+        Pont.cochesMenu[cle] = choisis
         let menu = NSMenu()
         for it in items {
             let mi = NSMenuItem(title: it, action: #selector(basculerCoche(_:)), keyEquivalent: "")
@@ -339,9 +339,9 @@ extension Pont: WKNavigationDelegate, WKUIDelegate {
     }
     @objc private func basculerCoche(_ mi: NSMenuItem) {
         guard let cle = mi.representedObject as? String else { return }
-        var l = coches[cle] ?? []
+        var l = Pont.cochesMenu[cle] ?? []
         if let i = l.firstIndex(of: mi.title) { l.remove(at: i) } else { l.append(mi.title) }
-        coches[cle] = l
+        Pont.cochesMenu[cle] = l
         guard let d = try? JSONSerialization.data(withJSONObject: ["cle": cle, "choisis": l]),
               let json = String(data: d, encoding: .utf8) else { return }
         appelerJS("prepaNative.coches&&prepaNative.coches(\(json))")
