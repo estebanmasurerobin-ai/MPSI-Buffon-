@@ -236,6 +236,35 @@ button.tcard.tcard.tcard{align-items:flex-start;text-align:left;justify-content:
 [data-dev=ipad] .segw,[data-dev=mac] .segw{max-width:560px}
 [data-dev=ipad] .plan,[data-dev=mac] .plan{max-width:640px}
 [data-dev=ipad] #pdfv{max-width:980px;margin:0 auto}
+
+/* ===== Mac v2 : pleine largeur, échelle selon l'écran, barre latérale lisible ===== */
+[data-dev=mac]{--sw:calc(280px * var(--mz,1))}
+[data-dev=mac] #side{padding:calc(20px * var(--mz,1)) calc(16px * var(--mz,1))}
+[data-dev=mac] #side .sgrp,[data-dev=mac] #side .slab,[data-dev=mac] #side .sh-top{zoom:var(--mz,1)}
+[data-dev=mac] .si{padding:10px 14px;font-size:16px;gap:14px;border-radius:10px}
+[data-dev=mac] .si svg{width:21px;height:21px}
+[data-dev=mac] .slab{font-size:12px;margin:24px 14px 8px;letter-spacing:.14em}
+[data-dev=mac] main{max-width:none;padding:44px 56px 70px;zoom:var(--mz,1)}
+[data-dev=mac] #app{font-size:16px}
+[data-dev=mac] h1{font-size:44px}
+[data-dev=mac] h2.dh,[data-dev=mac] h2.sh{font-size:28px}
+[data-dev=ipad] [data-v=subject] .tgrid,[data-dev=mac] [data-v=subject] .tgrid{display:none}
+/* Pages matière : chaque thème sur toute la largeur, chapitres en grille de cartes égales */
+[data-dev=ipad] [data-v=subject] .blkgrid,[data-dev=mac] [data-v=subject] .blkgrid{display:block}
+[data-dev=ipad] [data-v=subject] .blk>.list,[data-dev=mac] [data-v=subject] .blk>.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;background:none!important;border:0!important;box-shadow:none!important;padding:0;overflow:visible}
+[data-dev=ipad] [data-v=subject] .blk>.list>.row,[data-dev=mac] [data-v=subject] .blk>.list>.row{border:1px solid rgba(142,155,180,.16)!important;border-radius:16px;background:var(--glass);padding:16px 18px;min-height:76px;box-sizing:border-box}
+[data-dev=ipad] [data-v=subject] .blk>h2.dh,[data-dev=mac] [data-v=subject] .blk>h2.dh{justify-content:flex-start;gap:14px;margin-top:34px}
+/* Accueil : blocs alignés, même hauteur par rangée */
+[data-dev=mac] [data-v=accueil] .blkgrid{grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:8px 26px;align-items:stretch}
+[data-dev=ipad] [data-v=accueil] .blkgrid{align-items:stretch}
+[data-dev=ipad] .blk,[data-dev=mac] .blk{display:flex;flex-direction:column}
+[data-dev=ipad] [data-v=accueil] .blk>.list,[data-dev=mac] [data-v=accueil] .blk>.list{flex:1}
+[data-dev=mac] [data-v=accueil] .today{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-dev=mac] .sgrid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+[data-dev=mac] .search{max-width:640px}
+[data-dev=mac] .segw{max-width:640px}
+/* iPad : un peu plus grand aussi */
+[data-dev=ipad] .slab{font-size:12px}
 /* Verre liquide (liquid-glass-complet.js) : seules la largeur, la hauteur et les couleurs --c-1…--c-4 sont adaptées */
 :root:root:root{--c-1:light-dark(#2b7bff,#4a90ff);--c-2:light-dark(#ff8a3d,#ff9f5a);--c-3:light-dark(#ff3b5c,#ff6b81);--c-4:light-dark(#14b8a6,#2dd4bf)}
 .lg-tabbar{bottom:34px} /* 34 points au-dessus du bas de l'écran (demande d'Estéban) */
@@ -782,7 +811,7 @@ V.subject=k=>{
 /* =============== Trois mises en page : iPhone (barre du bas), iPad (barre latérale, colonnes), Mac (fenêtre de bureau) =============== */
 const DEVP=window.PREPA_PLATFORM||'';if(DEVP)document.documentElement.dataset.native=DEVP;
 const devNow=()=>{const w=innerWidth;if(w<700)return 'iphone';if(DEVP==='mac')return 'mac';if(DEVP)return w>=700?'ipad':'iphone';return w>=1100?'mac':'ipad'};
-const setDev=first=>{const d=devNow(),h=document.documentElement;if(h.dataset.dev!==d){h.dataset.dev=d;if(!first)try{render()}catch(e){}}};
+const setDev=first=>{const d=devNow(),h=document.documentElement;h.style.setProperty('--mz',d==='mac'?String(Math.round(Math.min(1.6,Math.max(1,innerWidth/1500))*100)/100):'1');if(h.dataset.dev!==d){h.dataset.dev=d;if(!first)try{render()}catch(e){}}};
 setDev(true);addEventListener('resize',()=>{clearTimeout(setDev.t);setDev.t=setTimeout(setDev,120)});
 const SIC={accueil:'<path d="M3 9.2 12 4l9 5.2M5.5 10v8M10 10v8M14 10v8M18.5 10v8M3.5 20.5h17"/>',matieres:'<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/>',scan:'<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3.2"/>',erreurs:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.3"/>',stats:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',dsblanc:'<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>',reglages:'<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
 const sico=(d,sm)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sm?1.4:1.6}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
