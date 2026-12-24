@@ -527,6 +527,33 @@ html.etroit #app[data-v=accueil] h1{font-size:clamp(40px,7vw,60px)}
 html.etroit #app[data-v=subject] h1{font-size:52px}
 html.etroit #app[data-v=accueil] .dhead{flex-wrap:wrap}
 @media(max-width:860px){html.etroit #app[data-v=accueil] .blkgrid>.blk{grid-column:1/-1!important}}
+
+/* Méthode */
+.mcle{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:8px 0 22px}
+.mcle>div{border-left:2px solid var(--acc);padding:2px 0 2px 16px;display:flex;flex-direction:column;gap:4px}
+.mcle b{font:500 32px/1.1 var(--serif);color:var(--acc);white-space:nowrap}.mcle span{color:var(--mute);font-size:15px;line-height:1.35}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.mbox{background:var(--card,#0f1f38);border:1px solid rgba(242,193,78,.14);border-radius:22px;padding:22px 22px 18px;min-width:0}
+#app .mbox h2{margin:0 0 14px;font-size:25px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.mbox h2 em{font:500 14px var(--ui,system-ui);color:var(--mute);font-style:normal;flex:none}
+.mtab{width:100%;border-collapse:collapse;font-size:17px}
+.mtab td{padding:11px 0;border:0;border-top:1px solid rgba(142,155,180,.13);vertical-align:middle;text-align:left}.mtab tr:first-child td{border-top:0}
+.mtab b{font-weight:600;display:block;line-height:1.35}.mtab td span{color:var(--mute);font-size:15px}
+.mtab .mc{width:26%;padding:0 14px}.mc i{display:block;height:5px;border-radius:5px;background:var(--acc)}
+.mtab .mk{width:1%;text-align:right;font-weight:600;color:var(--acc);white-space:nowrap;padding-left:12px}
+.mtl{list-style:none;margin:0;padding:0}.mtl li{position:relative;padding:0 0 18px 24px;display:flex;flex-direction:column;gap:3px;font-size:17px;line-height:1.45}
+.mtl li::before{content:'';position:absolute;left:0;top:7px;width:9px;height:9px;border-radius:50%;background:var(--acc)}
+.mtl li:not(:last-child)::after{content:'';position:absolute;left:4px;top:22px;bottom:-3px;width:1px;background:rgba(242,193,78,.35)}
+.mtl b{color:var(--acc);font-weight:600}
+.mfo{margin:0;font-size:17px;line-height:1.45}.mfo dt{color:var(--acc);font-weight:600}.mfo dd{margin:2px 0 16px}
+.met{list-style:none;counter-reset:e;margin:0;padding:0;display:grid;gap:22px 36px}
+.met li{counter-increment:e;position:relative;padding-left:46px}.met li::before{content:counter(e);position:absolute;left:0;top:-3px;font:500 32px/1 var(--serif);color:var(--acc)}
+.met b{font-size:18px}.met p{margin:5px 0 0;font-size:17px;line-height:1.5;color:var(--ink);opacity:.86}
+.mno{list-style:none;margin:0;padding:0;display:grid;gap:12px 36px;font-size:17px;line-height:1.45}.mno li{padding-left:22px;position:relative}.mno li::before{content:'';position:absolute;left:0;top:.68em;width:11px;height:2px;border-radius:2px;background:var(--acc)}
+.msrc{display:flex;flex-wrap:wrap;gap:8px 20px;margin:22px 4px 0}.msrc a{color:var(--mute);font-size:14px;text-underline-offset:3px}
+.mco .sn{font-size:26px;margin-top:0}#app .mco{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}[data-dev=iphone] #app .mco{grid-template-columns:1fr 1fr}#app .mco .scard{min-height:0;justify-content:center;gap:8px}.mco .sm{font-size:15px}
+@media(min-width:900px){[data-dev=mac] .mgrid,[data-dev=ipad] .mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.mgrid>.w{grid-column:1/-1}.mgrid .met,.mgrid .mno{grid-template-columns:repeat(2,minmax(0,1fr))}[data-dev] .mbox{padding:28px 30px 22px}}
+[data-dev=mac] main[data-v=methode][data-v]{max-width:1240px}
 </style>
 </head>
 <body>
@@ -997,6 +1024,7 @@ ${(()=>{const ex=Object.entries(S.exos||{});const w=maths.map(c=>{const e=ex.fil
  <a class="row" href="#s-maths"><span class="tx"><span class="t">Exercice au hasard</span></span><span class="chev">›</span><span class="go">Lancer</span></a>
  <a class="row" href="#dsblanc"><span class="tx"><span class="t">DS blanc</span></span><span class="chev">›</span><span class="go">Lancer</span></a>
  <a class="row" href="#stats"><span class="tx"><span class="t">Statistiques</span></span><span class="chev">›</span><span class="go">Voir</span></a>
+ <a class="row" href="#methode"><span class="tx"><span class="t">Méthode</span></span><span class="chev">›</span><span class="go">Ouvrir</span></a>
  </div>${agendaHTML()}`);
 };
 /* Icônes des catégories : même trait blanc, même carré arrondi, dégradé doux de la couleur de la matière */
@@ -1150,7 +1178,7 @@ const DEVP=window.PREPA_PLATFORM||'';if(DEVP)document.documentElement.dataset.na
 const devNow=()=>{const w=innerWidth;if(w<700)return 'iphone';if(DEVP==='mac')return 'mac';if(DEVP)return w>=700?'ipad':'iphone';return w>=1100?'mac':'ipad'};
 const setDev=first=>{const d=devNow(),h=document.documentElement;h.classList.toggle('etroit',d!=='iphone'&&innerWidth<1040);h.style.setProperty('--mz',d==='mac'?String(Math.round((1+0.2*Math.min(1,Math.max(0,(innerWidth-1280)/1280)))*100)/100):'1');if(h.dataset.dev!==d){h.dataset.dev=d;if(!first)try{render()}catch(e){}}};
 setDev(true);addEventListener('resize',()=>{clearTimeout(setDev.t);setDev.t=setTimeout(setDev,120)});
-const SIC={accueil:'<path d="M3 9.2 12 4l9 5.2M5.5 10v8M10 10v8M14 10v8M18.5 10v8M3.5 20.5h17"/>',matieres:'<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/>',scan:'<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3.2"/>',erreurs:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.3"/>',stats:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',dsblanc:'<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>',reglages:'<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
+const SIC={methode:'<path d="M9 18h6M10.2 21h3.6M12 3a6 6 0 0 0-3.8 10.6c.7.6 1 1.3 1 2.1h5.6c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 3z"/>',accueil:'<path d="M3 9.2 12 4l9 5.2M5.5 10v8M10 10v8M14 10v8M18.5 10v8M3.5 20.5h17"/>',matieres:'<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/>',scan:'<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3.2"/>',erreurs:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.3"/>',stats:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',dsblanc:'<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>',reglages:'<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
 const sico=(d,sm)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sm?1.4:1.6}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 /* Barre latérale masquable (iPad, Mac) */
 (()=>{const b=document.createElement('button');b.id='sidetg';b.type='button';b.setAttribute('aria-label','Masquer ou afficher la barre latérale');b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg>';document.body.appendChild(b);
@@ -1160,13 +1188,13 @@ const sico=(d,sm)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
  document.addEventListener('keydown',e=>{if(e.metaKey&&e.ctrlKey&&e.key.toLowerCase()==='s'||(e.metaKey&&e.key==='\\')){e.preventDefault();set(!document.documentElement.classList.contains('sideoff'))}});})();
 const drawSide=p=>{const el=document.getElementById('side');if(!el||document.documentElement.dataset.dev==='iphone'){if(el&&el.innerHTML)el.innerHTML='';return}
  const h=location.hash||'#accueil',k=p.v==='subject'?p.k:p.v==='chapter'||p.v==='doc'?(findCh(p.id||'')[0]||(p.v==='doc'?findCh(docGet(p.id)?.ch||'')[0]:'')):'';
- const on=x=>x===h||(x==='#s-'+k)||(x==='#matieres'&&p.v==='matieres')?' on':'';
+ const on=x=>x===h||(x==='#methode'&&p.v==='methode')||(x==='#s-'+k)||(x==='#matieres'&&p.v==='matieres')?' on':'';
  const it=(href,ic,t,sm)=>`<a class="si${on(href)}" href="${href}" title="${t}">${sico(ic,sm)}<span>${t}</span></a>`;
  const subs=['maths','physique','chimie','info','si'].filter(x=>SUB[x]).map(x=>it('#s-'+x,DOTI[x],SUB[x].n,1)).join('')+it('#francais',DOTI.francais,'Français-philo',1)+LANGS().map(x=>it('#l-'+encodeURIComponent(x.toLowerCase()),DOTI[x.toLowerCase()]||DOTI.lang,esc(x),1)).join('');
  const mac=document.documentElement.dataset.dev==='mac';
  const html=`<div class="sh-top"></div><nav class="sgrp">${it('#accueil',SIC.accueil,'Accueil')}${it('#matieres',SIC.matieres,'Matières')}${mac?'':it('#scan',SIC.scan,'Scanner')}</nav>
  <p class="slab">Matières</p><nav class="sgrp">${subs}</nav>
- <p class="slab">Travail</p><nav class="sgrp">${it('#erreurs',SIC.erreurs,'Erreurs')}${it('#dsblanc',SIC.dsblanc,'DS blanc')}${it('#stats',SIC.stats,'Statistiques')}${mac?it('#scan',SIC.scan,'Importer une photo',1):''}</nav>
+ <p class="slab">Travail</p><nav class="sgrp">${it('#erreurs',SIC.erreurs,'Erreurs')}${it('#dsblanc',SIC.dsblanc,'DS blanc')}${it('#stats',SIC.stats,'Statistiques')}${it('#methode',SIC.methode,'Méthode')}${mac?it('#scan',SIC.scan,'Importer une photo',1):''}</nav>
  <div style="flex:1"></div><nav class="sgrp">${it('#reglages',SIC.reglages,'Réglages')}</nav>`;
  if(el.innerHTML!==html)el.innerHTML=html};
 /* Raccourcis clavier (Mac, et iPad avec clavier) */
@@ -1597,13 +1625,42 @@ function saveScan(){
  SC.res=null;render();const m=$('#smsg');if(m)m.textContent=n+' élément'+(n>1?'s':'')+' enregistré'+(n>1?'s':'')+'.';
 }
 
+/* =============== Méthode : les concours et les fiches (contenu dans methode/methode.js) =============== */
+V.methode=()=>{
+ setSky(SPECIAL.home);const M=window.METHODE;
+ if(!M){loadJs('methode/methode.js').then(()=>render()).catch(()=>{});return '<a class="back" href="#accueil">‹ Accueil</a><h1>Méthode</h1>'}
+ const id=parse().id,c=M.concours.find(x=>x.id===id),f=M.fiches.find(x=>x.id===id);
+ const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${DOTI[k]||TIC[k]||SIC.methode}</svg>`;
+ const src=a=>`<div class="msrc">${a.map(k=>`<a href="${esc(M.S[k][1])}">${esc(M.S[k][0])}</a>`).join('')}</div>`;
+ const tl=a=>`<ol class="mtl">${a.map(([d,t])=>`<li><b>${esc(d)}</b><span>${esc(t)}</span></li>`).join('')}</ol>`;
+ const ul=a=>`<ul class="mno">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ const box=(t,h,w)=>`<section class="mbox${w?' w':''}"><h2>${t}</h2>${h}</section>`;
+ if(c){
+  const tab=a=>{const m=Math.max(...a.map(x=>+x[2]||0));return `<table class="mtab"><tbody>${a.map(([n,d,k])=>`<tr><td><b>${esc(n)}</b>${d?`<span>${esc(d)}</span>`:''}</td><td class="mc">${typeof k==='number'?`<i style="width:${Math.round(100*k/m)}%"></i>`:''}</td><td class="mk">${esc(k)}</td></tr>`).join('')}</tbody></table>`};
+  return `<a class="back" href="#methode">‹ Méthode</a><h1>${esc(c.n)}</h1><p class="sub">Session 2027 · MP</p>
+  <div class="mcle">${c.cle.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>
+  <div class="mgrid">${box((c.et||'Écrits')+'<em>coef</em>',tab(c.ecrits))}${box((c.ot||'Oraux')+'<em>coef</em>',tab(c.oraux))}
+  ${c.plus?box(c.plus.t,`<table class="mtab"><tbody>${c.plus.r.map(([n,d,e])=>`<tr><td><b>${esc(n)}</b>${d?`<span>${esc(d)}</span>`:''}</td><td class="mk">${esc(e)}</td></tr>`).join('')}</tbody></table>`,1):''}
+  ${box('Dates',tl(c.dates))}${box(c.et2||'Écoles<em>places</em>',`<table class="mtab"><tbody>${c.ecoles.map(([n,p])=>`<tr><td><b>${esc(n)}</b></td><td class="mk">${p??''}</td></tr>`).join('')}</tbody></table>`)}
+  ${box('À savoir',ul(c.regles),1)}</div>${src(c.src)}`}
+ if(f)return `<a class="back" href="#methode">‹ Méthode</a><h1>${esc(f.t)}</h1><p class="sub">À l’${f.g==='ecrit'?'écrit':'oral'}</p>
+  <div class="mgrid">${box('L’épreuve',`<dl class="mfo">${f.formats.map(([n,t])=>`<dt>${esc(n)}</dt><dd>${esc(t)}</dd>`).join('')}</dl>`)}${box('Ton temps'+(f.note?`<em>${esc(f.note.replace(/^Répartition pour |\.$/g,''))}</em>`:''),tl(f.temps))}
+  ${f.cal?box('Calendrier<em>session 2027</em>',tl(f.cal),1):''}
+  ${box('Étape par étape',`<ol class="met">${f.etapes.map(([t,x])=>`<li><b>${esc(t)}</b><p>${esc(x)}</p></li>`).join('')}</ol>`,1)}
+  ${box('Ce qui coûte des points',ul(f.pieges),1)}</div>${src(f.src)}`;
+ const card=x=>`<a class="scard glass" href="#methode-${x.id}"><span class="sic">${ico(x.ic)}</span><span class="sn">${esc(x.t)}</span></a>`;
+ return `<a class="back" href="#accueil">‹ Accueil</a><h1>Méthode</h1>
+ <h2 class="sh">Les concours</h2><div class="sgrid mco">${M.concours.map(x=>`<a class="scard glass" href="#methode-${x.id}"><span class="sn">${esc(x.n)}</span><span class="sm">${esc(x.q)}</span></a>`).join('')}</div>
+ <h2 class="sh">À l’écrit</h2><div class="sgrid">${M.fiches.filter(x=>x.g==='ecrit').map(card).join('')}</div>
+ <h2 class="sh">À l’oral</h2><div class="sgrid">${M.fiches.filter(x=>x.g==='oral').map(card).join('')}</div>`;
+};
 /* =============== Routeur et événements =============== */
-const parse=()=>{const h=(location.hash||'#'+(SET.home||'accueil')).slice(1);if(h.startsWith('s-')&&SUB[h.slice(2)])return {v:'subject',k:h.slice(2)};if(h.startsWith('c-'))return {v:'chapter',id:h.slice(2)};if(h.startsWith('doc-'))return {v:'doc',id:h.slice(4)};if(h.startsWith('nb-'))return {v:'nb',id:decodeURIComponent(h.slice(3))};if(h.startsWith('bm-')&&NAT)return {v:'bm',id:decodeURIComponent(h.slice(3))};if(h.startsWith('l-')){const n=decodeURIComponent(h.slice(2));const m=LANGS().find(x=>x.toLowerCase()===n);if(m&&m!==L.lang){L.lang=m;L.theme='';L.cur=null;L.shown=false}return {v:'langues'}}return {v:V[h]&&!['subject','chapter'].includes(h)?h:'accueil'}};
+const parse=()=>{const h=(location.hash||'#'+(SET.home||'accueil')).slice(1);if(h.startsWith('s-')&&SUB[h.slice(2)])return {v:'subject',k:h.slice(2)};if(h.startsWith('c-'))return {v:'chapter',id:h.slice(2)};if(h.startsWith('doc-'))return {v:'doc',id:h.slice(4)};if(h.startsWith('methode-'))return {v:'methode',id:h.slice(8)};if(h.startsWith('nb-'))return {v:'nb',id:decodeURIComponent(h.slice(3))};if(h.startsWith('bm-')&&NAT)return {v:'bm',id:decodeURIComponent(h.slice(3))};if(h.startsWith('l-')){const n=decodeURIComponent(h.slice(2));const m=LANGS().find(x=>x.toLowerCase()===n);if(m&&m!==L.lang){L.lang=m;L.theme='';L.cur=null;L.shown=false}return {v:'langues'}}return {v:V[h]&&!['subject','chapter'].includes(h)?h:'accueil'}};
 const RECENT=()=>{try{return JSON.parse(localStorage.getItem('prepa-recent')||'[]')}catch(e){return []}};
 const pushRecent=(h,t,sub)=>{try{const r=RECENT().filter(x=>x.h!==h);r.unshift({h,t,s:sub});localStorage.setItem('prepa-recent',JSON.stringify(r.slice(0,6)))}catch(e){}};
 const render=()=>{const p=parse();try{if(p.v==='doc'){const d=docGet(p.id);if(d)pushRecent(location.hash,d.t,d.s||'')}else if(p.v==='chapter'){const [k,c]=findCh(p.id);if(c)pushRecent(location.hash,c.t,SUB[k].n)}}catch(e){}if(p.v==='chapter'&&p.id!==R.id){R={...p,tab:TABM[p.id]||'cours'};EX=null}else if(p.v!==R.v||p.k!==R.k)R={...p};
  const nv=p.v+(p.id||p.k||'');try{sessionStorage.setItem('prepa-last',JSON.stringify({h:location.hash,t:Date.now()}))}catch(e){}if(p.v!=='doc'&&p.v!=='nb'&&p.v!=='bm'){render.back=location.hash||'#accueil';if(document.body.classList.contains('imm'))immersive(false)}if(p.v==='doc'&&render.last===nv&&$('#pdfv')){drawDock('matieres');return}keepSegs(()=>{app.innerHTML=p.v==='subject'?V.subject(p.k):p.v==='chapter'?V.chapter(p.id):p.v==='doc'?V.doc(p.id):V[p.v]()});try{const o=JSON.parse(sessionStorage.getItem('prepa-fold')||'{}');app.querySelectorAll('.fold').forEach(d=>{if(o[d.dataset.f])d.open=true})}catch(e){}if(p.v==='doc'){openPdf(p.id);try{if(sessionStorage.getItem('prepa-imm')&&!document.body.classList.contains('imm'))immersive(true)}catch(e){}if(DLS&&$('#pdl'))$('#pdl').hidden=false}if(nv!==render.last){app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');render.last=nv}
- drawDock(['subject','chapter','doc','langues','francais','dsblanc'].includes(p.v)?'matieres':['stats','erreurs','reglages','cartes'].includes(p.v)?'accueil':p.v);drawSide(p);app.dataset.v=p.v;app.querySelectorAll('.kf,.kb').forEach(e=>{renderMath(e);cardFit(e)});if(!app.querySelector('.kwrap'))document.body.classList.remove('kfull');if(p.v==='dsblanc')dbTick();
+ drawDock(['subject','chapter','doc','langues','francais','dsblanc'].includes(p.v)?'matieres':['stats','erreurs','reglages','cartes','methode'].includes(p.v)?'accueil':p.v);drawSide(p);app.dataset.v=p.v;app.querySelectorAll('.kf,.kb').forEach(e=>{renderMath(e);cardFit(e)});if(!app.querySelector('.kwrap'))document.body.classList.remove('kfull');if(p.v==='dsblanc')dbTick();
  if(p.v==='chapter'&&EX&&EX.ch===p.id&&$('#exo'))showExo(EX.step||0);
  if(p.v==='langues'&&L.tab==='quiz'&&!L.shown)$('#qa')?.focus({preventScroll:true});
 };
