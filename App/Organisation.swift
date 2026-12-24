@@ -132,7 +132,7 @@ final class Organisation: ObservableObject {
         let nomEncore = reglagesOrga.string(forKey: CleOrga.encore) ?? "Encore"
         let travail = sessions.filter { !$0.isAllDay }.map { e -> [String: Any] in ["d": ms(e.startDate), "f": ms(min(e.endDate, .now))] }
         let ev = evenements.filter { $0.endDate > .now && $0.calendar.title != nomEncore }.prefix(60).map { e -> [String: Any] in
-            ["t": e.title ?? "", "d": ms(e.startDate), "f": ms(e.endDate), "j": e.isAllDay, "lieu": e.location ?? "", "c": hex(e.calendar.cgColor)]
+            ["t": e.title ?? "", "d": ms(e.startDate), "f": ms(e.endDate), "j": e.isAllDay, "lieu": e.location ?? "", "c": hex(e.calendar.cgColor), "cal": e.calendar.title]
         }
         var listes: [String: Any] = [:]
         for (nom, l) in rappelsParListe {
