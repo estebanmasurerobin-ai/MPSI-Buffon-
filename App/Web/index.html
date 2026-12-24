@@ -551,7 +551,7 @@ html.etroit #app[data-v=accueil] .dhead{flex-wrap:wrap}
 .met b{font-size:18px}.met p{margin:5px 0 0;font-size:17px;line-height:1.5;color:var(--ink);opacity:.86}
 .mno{list-style:none;margin:0;padding:0;display:grid;gap:12px 36px;font-size:17px;line-height:1.45}.mno li{padding-left:22px;position:relative}.mno li::before{content:'';position:absolute;left:0;top:.68em;width:11px;height:2px;border-radius:2px;background:var(--acc)}
 .msrc{display:flex;flex-wrap:wrap;gap:8px 20px;margin:22px 4px 0}.msrc a{color:var(--mute);font-size:14px;text-underline-offset:3px}
-.mco .sn{font-size:26px;margin-top:0}#app .mco{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}[data-dev=iphone] #app .mco{grid-template-columns:1fr 1fr}#app .mco .scard{min-height:0;justify-content:center;gap:8px}.mco .sm{font-size:15px}
+.mco .sn{font-size:26px;margin-top:0}#app .mco{grid-template-columns:1fr 1fr}@media(min-width:1280px){#app .mco{grid-template-columns:repeat(4,minmax(0,1fr))}}#app .mco .scard{min-height:0;justify-content:center;gap:8px}.mco .sm{font-size:15px}
 @media(min-width:900px){[data-dev=mac] .mgrid,[data-dev=ipad] .mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.mgrid>.w{grid-column:1/-1}.mgrid .met,.mgrid .mno{grid-template-columns:repeat(2,minmax(0,1fr))}[data-dev] .mbox{padding:28px 30px 22px}}
 [data-dev=mac] main[data-v=methode][data-v]{max-width:1240px}
 /* iPhone (app) : rien sous la barre d'état, codes iOS */
@@ -561,6 +561,18 @@ html[data-native=iphone] body:not(.kfull):not(.imm)::after{content:'';position:f
 html[data-native=iphone] .lg-capsule.gear{position:absolute!important;float:none!important;top:calc(var(--st) + 8px);right:16px;margin:0!important}
 html[data-native=iphone] #app>.back{position:absolute;top:calc(var(--st) + 14px);left:20px}
 [data-dev=iphone] .scard .sn{font-size:21px!important;overflow-wrap:anywhere;hyphens:manual;max-width:100%}[data-dev=iphone] .sgrid>.scard.big .sn{font-size:30px!important}
+/* iPhone : tailles iOS (texte 17, grands titres 34, zones à toucher 44) */
+[data-dev=iphone] #app{font-size:17px}
+[data-dev=iphone] #app h1{font-size:34px!important;line-height:1.15}
+[data-dev=iphone] [data-v=chapter] h1,[data-dev=iphone] #app h1[style]{font-size:30px!important}
+[data-dev=iphone] #app h2{font-size:22px!important}
+[data-dev=iphone] #app .sub{font-size:17px}
+[data-dev=iphone] #app .row{min-height:52px;font-size:17px}[data-dev=iphone] #app .row .t{font-size:17px}[data-dev=iphone] #app .row .s{font-size:15px}
+[data-dev=iphone] #app .note,[data-dev=iphone] #app .scard .sm{font-size:15px}
+[data-dev=iphone] #app button,[data-dev=iphone] #app .btn{min-height:44px;font-size:17px}
+[data-dev=iphone] #app .lg-seg .mi{min-height:40px;font-size:16px}
+[data-dev=iphone] #app .back{font-size:17px;min-height:44px;display:inline-flex;align-items:center}
+[data-dev=iphone] #app .bma button{min-height:44px!important}
 </style>
 </head>
 <body>
