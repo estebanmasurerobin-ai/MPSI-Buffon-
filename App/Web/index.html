@@ -8,7 +8,8 @@
 <meta name="claude:search" content="Application de révision pour la prépa MPSI, dans un style Apple en verre dépoli coloré par matière. Chaque chapitre de maths, physique-chimie, sciences de l'ingénieur et informatique a ses rubriques Cours, Exercices et DM, avec des exercices interactifs générés par l'IA. On y révise son vocabulaire et ses citations en répétition espacée, et on scanne des pages de vocabulaire, des citations ou des copies de DS pour en tirer ses erreurs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script>/* Formules : copie locale dans l'app (hors ligne), CDN dans l'appli web */
+window.KTX=window.PREPA_PLATFORM?'katex/':'https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/';document.write('<link rel="stylesheet" href="'+KTX+'katex.min.css">')</script>
 <style>
 :root{color-scheme:light dark;
 --ink:light-dark(#0b0d12,#f4f5f8);--mute:light-dark(#5c6273,#9aa0ad);
@@ -68,6 +69,12 @@ label{display:block;font-size:13px;color:var(--mute)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .card{padding:18px}
 .q{font-size:clamp(24px,5vw,34px);font-weight:700;line-height:1.15;margin:8px 0 14px}
+.kprog{display:flex;align-items:center;gap:12px;margin:14px 4px 10px;font-size:14px;color:var(--mute)}.kprog .bar{flex:1;margin:0}
+.kcard{min-height:280px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:20px;line-height:1.6;padding:26px 20px;overflow-wrap:anywhere}.kcard[role=button]{cursor:pointer}.kcard:focus:not(:focus-visible){outline:none}
+.kcard small{font-size:.8em;color:var(--mute)}.kcard .katex{font-size:1.1em;white-space:nowrap}.kcard ol{display:inline-block;text-align:left;margin:4px 0 0;padding-left:1.3em}.kch{margin-bottom:14px}.kend{min-height:180px}
+.kb{border-top:1px solid var(--gold,#f2c14e);margin-top:22px;padding-top:22px}
+.kact{margin-top:12px;scroll-margin-bottom:24px}[data-dev=iphone] .kact{scroll-margin-bottom:120px}.kact button{flex:1;min-height:50px}
+[data-dev=mac] .kcard,[data-dev=ipad] .kcard{font-size:23px;min-height:340px}
 .fb{font-weight:600;margin-top:10px}.fb.no{color:var(--red)}.fb.yes{color:var(--ok)}
 .pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red);font-weight:600}
 .note{font-size:14px;color:var(--mute)}
@@ -299,8 +306,7 @@ button.tcard.tcard.tcard{align-items:flex-start;text-align:left;justify-content:
   <button class="mi" data-value="matieres" data-c="2"><svg class="tab-ic tab-s" viewBox="0 0 24 24"><path d="M3 5.6c3-1.4 6-1.3 9 .6v13.2c-3-1.9-6-2-9-.6zM21 5.6c-3-1.4-6-1.3-9 .6v13.2c3-1.9 6-2 9-.6z"/></svg><span class="tab-l">Matières</span></button>
   <button class="mi" data-value="scan" data-c="3"><svg class="tab-ic tab-s" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3m8 0h3a1 1 0 0 1 1 1v3m0 8v3a1 1 0 0 1-1 1h-3m-8 0H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3.4"/></svg><span class="tab-l">Scanner</span></button>
 </nav>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>document.write('<script src="'+KTX+'katex.min.js"><\/script><script src="'+KTX+(window.PREPA_PLATFORM?'':'contrib/')+'auto-render.min.js"><\/script>')</script>
 <script>
 try{const R=window.PREPA_RESTORE;if(R)for(const k in R){const cur=localStorage.getItem(k);if(cur==null||cur==='{}'||cur==='[]')localStorage.setItem(k,R[k])}}catch(e){}
 {
@@ -581,7 +587,7 @@ const SUB={
 const SPECIAL={home:['#2b5bd7','#b18cff','#ff8fb1'],langues:['#ff4f8b','#ffb347','#b18cff'],francais:['#8a6bff','#ff8fb1','#5ec8ff'],erreurs:['#d1344f','#ff9f45','#8a6bff'],scan:['#14b8c4','#8a6bff','#ff8fb1']};
 
 /* =============== Stockage =============== */
-const S={vocab:{},quotes:{},progress:{},errors:{},exos:{},act:{}};let db=null,ai=null,aiImg=false,mode='local';
+const S={vocab:{},quotes:{},progress:{},errors:{},exos:{},act:{},cartes:{}};let db=null,ai=null,aiImg=false,mode='local';
 const LK='prepa-mpsi-v1';
 const SET=Object.assign({style:'nuit',ai:'claude',tier:'auto',theme:'auto',text:'m',motion:'auto',home:'accueil',goal:5,remind:''},(()=>{try{return JSON.parse(localStorage.getItem('prepa-mpsi-set')||'{}')}catch(e){return {}}})());
 const TABM=(()=>{try{return JSON.parse(localStorage.getItem('prepa-tabs')||'{}')}catch(e){return {}}})();
@@ -594,7 +600,7 @@ const tier=d=>SET.tier==='auto'?d:SET.tier;
 try{const x=JSON.parse(localStorage.getItem(LK)||'null');if(x)for(const k in S)Object.assign(S[k],x[k]||{})}catch(e){}
 const cache=()=>{try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}if(window.webkit?.messageHandlers?.prepa){clearTimeout(cache.w);cache.w=setTimeout(()=>{natSave();widgetSnap()},800)}};
 const natSave=()=>{try{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('prepa'))o[k]=localStorage.getItem(k)}window.webkit.messageHandlers.prepa.postMessage({type:'sauver',data:o})}catch(e){}};
-const save=(col,id,obj)=>{if(obj&&['vocab','quotes','exos'].includes(col))touch();if(obj)S[col][id]=obj;else delete S[col][id];cache();if(db){const d=db.doc(col+'/'+id);(obj?d.set(obj):d.delete()).catch(e=>console.log('db',e))}};
+const save=(col,id,obj)=>{if(obj&&['vocab','quotes','exos','cartes'].includes(col))touch();if(obj)S[col][id]=obj;else delete S[col][id];cache();if(db){const d=db.doc(col+'/'+id);(obj?d.set(obj):d.delete()).catch(e=>console.log('db',e))}};
 const touch=()=>{const d=today();const a=S.act[d]||{n:0};const v={n:a.n+1};S.act[d]=v;cache();if(db)db.doc('act/'+d).set(v).catch(()=>{})};
 const streak=()=>{let n=0;const d=new Date();if(!S.act[ymd(d)])d.setDate(d.getDate()-1);while(S.act[ymd(d)]){n++;d.setDate(d.getDate()-1)}return n};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -707,7 +713,7 @@ V.accueil=()=>{
  <div class="glass card today"><div><div class="big">${g?Math.min(n,g)+'<span>/'+g+'</span>':n}</div><div class="cap">${g?'objectif du jour':'activités aujourd’hui'}</div></div><div><div class="big">${st}</div><div class="cap">jour${st>1?'s':''} d’affilée</div></div>${g?`<div class="bar" style="grid-column:1/-1"><i style="width:${100*Math.min(n,g)/g}%"></i></div>`:''}</div>`})()}
  ${agendaHTML()}
  ${(()=>{const r=RECENT().slice(0,3);return r.length?`<h2>Reprendre</h2><div class="list glass">${r.map(x=>`<a class="row" href="${esc(x.h)}"><span class="tx"><span class="t">${esc(x.t)}</span>${x.s?`<br><span class="s">${esc(x.s)}</span>`:''}</span><span class="chev">›</span></a>`).join('')}</div>`:''})()}
- ${(()=>{const it=[];if(vd)it.push(['#langues',vd+' mot'+(vd>1?'s':'')+' de vocabulaire','à réviser']);if(qd)it.push(['#francais',qd+' citation'+(qd>1?'s':''),'à revoir']);if(er)it.push(['#erreurs',er+' erreur'+(er>1?'s':''),'à retravailler']);rv.forEach(([k,c])=>it.push(['#c-'+c.id,c.t,SUB[k].n+' · à revoir']));
+ ${(()=>{const it=[];if(vd)it.push(['#langues',vd+' mot'+(vd>1?'s':'')+' de vocabulaire','à réviser']);if(qd)it.push(['#francais',qd+' citation'+(qd>1?'s':''),'à revoir']);{const n=cardsDue().length;if(n)it.push(['#cartes',n+' carte'+(n>1?'s':''),'à revoir'])}if(er)it.push(['#erreurs',er+' erreur'+(er>1?'s':''),'à retravailler']);rv.forEach(([k,c])=>it.push(['#c-'+c.id,c.t,SUB[k].n+' · à revoir']));
   return `<h2>À réviser</h2><div class="list glass">${it.length?it.map(([h,t,sub])=>`<a class="row" href="${h}"><span class="tx"><span class="t">${esc(t)}</span><br><span class="s">${esc(sub)}</span></span><span class="chev">›</span></a>`).join(''):`<div class="row"><span class="tx"><span class="t">Rien en retard</span><br><span class="s">Profites-en pour t’entraîner.</span></span></div>`}</div>`})()}
  <h2>S’entraîner</h2><div class="list glass">
  <a class="row" href="#s-maths"><span class="tx"><span class="t">Exercice au hasard</span><br><span class="s">Maths, sur tes chapitres</span></span><span class="chev">›</span></a>
@@ -896,21 +902,52 @@ const icsSave=async(name,txt,ev)=>{const show=calMsg;if(NAT&&ev){nat(ev);show(ev
  try{await DLS.save({filename:name,data:new Blob([txt],{type:'text/calendar'})});show('Ouvre le fichier pour l’ajouter à Calendrier.')}catch(err){show(err&&err.code==='declined'?'Ajout annulé.':'Impossible de créer l’événement ici.')}};
 const planBox=(t,sub)=>{const d=new Date(Date.now()+86400000),v=d.toISOString().slice(0,10);
  return `<details class="glass card plan"><summary>Planifier une révision</summary><div class="planf"><label>Jour<input id="pdate" type="date" value="${v}"></label><label>Heure<input id="ptime" type="time" value="18:00"></label><label>Durée<select id="pdur"><option value="30">30 min</option><option value="60" selected>1 h</option><option value="90">1 h 30</option><option value="120">2 h</option></select></label></div><button id="pcal" data-t="${esc(t)}" data-s="${esc(sub)}">Ajouter au Calendrier</button></details>`};
+/* =============== Cartes de révision =============== */
+/* Nombre de cartes par chapitre ; le contenu est dans cartes/<chapitre>.js. Progression : S.cartes['m01-001']={ch,box,due,err,at} */
+const CARTN={m01:14};
+const K={key:'',q:null,n:0,ok:0,shown:false,free:false,fail:{}};
+const cardsDue=ch=>Object.entries(S.cartes).filter(([,v])=>v&&v.due<=today()&&CARTN[v.ch]&&(!ch||v.ch===ch)).map(([id])=>id);
+const cardGet=id=>{const ch=id.slice(0,id.lastIndexOf('-')),c=(window.CARTES?.[ch]||[]).find(x=>ch+'-'+x[0]===id);return c&&{ch,f:c[2],b:c[3]}};
+const cardLoad=chs=>Promise.all(chs.map(c=>loadJs('cartes/'+c+'.js'))).then(()=>render()).catch(()=>{chs.forEach(c=>{document.querySelector(`script[src="cartes/${c}.js"]`)?.remove();if(!window.CARTES?.[c])K.fail[c]=1});render()});
+const cardStart=(key,free)=>{const all=key==='tout'?[]:window.CARTES[key].map(x=>key+'-'+x[0]);
+ const due=cardsDue(key==='tout'?'':key).filter(cardGet);
+ Object.assign(K,{key,free:!!free,shown:false,ok:0,q:free?all:[...due,...all.filter(id=>!S.cartes[id])]});K.n=K.q.length;K.day=today()};
+const cardBox=key=>{const need=(key==='tout'?[...new Set(cardsDue().map(id=>S.cartes[id].ch))]:[key]).filter(c=>!window.CARTES?.[c]);
+ if(need.some(c=>K.fail[c]))return '<div class="glass card note">Les cartes ne sont pas disponibles ici.</div>';
+ if(need.length){cardLoad(need);return '<div class="glass card note"><span class="spin"></span> Chargement des cartes…</div>'}
+ if(K.key!==key||!K.q||K.day!==today())cardStart(key);
+ if(!K.q.length){const nx=Object.entries(S.cartes).filter(([,v])=>v.ch===key).map(([,v])=>v.due).sort()[0];
+  return `<div class="glass card kcard kend"><div class="kf">C’est fini pour aujourd’hui.</div>${nx&&nx>today()?`<p class="note">Prochaine révision : ${new Date(nx+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}.</p>`:''}</div>${key==='tout'?'':'<div class="acts kact"><button class="g" id="kall">Revoir toutes les cartes</button></div>'}`}
+ const c=cardGet(K.q[0]),left=K.q.length;
+ return `<div class="kprog"><div class="bar"><i style="width:${100*K.ok/K.n}%"></i></div><span>${left} restante${left>1?'s':''}</span></div>
+ <div class="glass card kcard" id="kc"${K.shown?'':' role="button" tabindex="0" aria-label="Voir la réponse"'}>${key==='tout'?`<div class="note kch">${esc(findCh(c.ch)[1]?.t||'')}</div>`:''}<div class="kf">${c.f}</div>${K.shown?`<div class="kb">${c.b}</div>`:''}</div>
+ <div class="acts kact">${K.shown?'<button class="g" data-kg="0">À revoir</button><button data-kg="1">Je savais</button>':'<button id="ks">Voir la réponse</button>'}</div>`};
+const cardShow=()=>{K.shown=true;render();app.querySelector('.kact')?.scrollIntoView({block:'nearest'})};
+const cardGrade=ok=>{const id=K.q.shift(),o=S.cartes[id]||{},v={err:0,...o,ch:id.slice(0,id.lastIndexOf('-')),at:today()};K.shown=false;
+ if(ok){K.ok++;if(!o.due||o.due<=today()){v.box=Math.min((o.box||0)+1,GAP.length-1);v.due=addDays(GAP[v.box])}}
+ else{v.box=0;v.due=today();v.err++;K.q.splice(Math.min(3,K.q.length),0,id)}
+ save('cartes',id,v);render()};
+app.addEventListener('click',e=>{if(!K.shown&&e.target.closest('#kc'))cardShow()});
+V.cartes=()=>{setSky(SPECIAL.home);return `<a class="back" href="#accueil">‹ Accueil</a><h1>Cartes à revoir</h1>${cardBox('tout')}`};
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.repeat||!document.querySelector('.kact')||!K.q?.length||e.target.matches?.('input,textarea,select,button,a,summary'))return;
+ if(!K.shown&&(e.key===' '||e.key==='Enter')){e.preventDefault();cardShow()}
+ else if(K.shown&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();cardGrade(e.key==='ArrowRight')}});
 V.chapter=id=>{
  const [k,c]=findCh(id);if(!c)return V.accueil();const s=SUB[k];setSky(s.c);
- const tab=R.tab||'cours',st=S.progress[id]?.s||'';const col=s.c[0];
+ const tab=R.tab==='cartes'&&!CARTN[id]?'cours':R.tab||'cours',st=S.progress[id]?.s||'';const col=s.c[0];
  const errs=Object.values(S.errors).filter(e=>e.ch===id&&!e.done);
  let body='';
  if(tab==='cours')body=docList([...mineFor(id,'cours'),...localFor(id,'cours'),...c.cours,...carFor(id,'cours')],col,'Pas de cours pour ce chapitre.');
  if(tab==='exos')body=(k==='maths'?drawBox([c.id],'de ce chapitre'):'')+'<h2>Feuilles et TD</h2>'+docList([...mineFor(id,'exos'),...localFor(id,'exos'),...c.exos,...carFor(id,'exos')],col,'Pas encore d’exercices.');
  if(tab==='dm')body=docList([...mineFor(id,'dm'),...localFor(id,'dm'),...c.dm],col,k==='maths'?'Pas de DM rattaché à ce chapitre. Les devoirs surveillés sont en bas de la page Maths.':'Pas de DM rattaché à ce chapitre. Les devoirs surveillés corrigés sont en bas de la page de la matière.');
+ if(tab==='cartes')body=cardBox(id);
  return `<a class="back" href="#s-${k}">‹ ${s.n}</a><h1 style="font-size:clamp(28px,5vw,38px)">${esc(c.t)}</h1>
  <div class="acts" style="margin:8px 4px"><label style="display:flex;align-items:center;gap:8px">Avancement <select id="pst" style="width:auto">${STAT.map(([v,l])=>`<option value="${v}"${v===st?' selected':''}>${l}</option>`).join('')}</select></label></div>
  ${planBox(c.t,s.n)}
- ${segB('chap',[['cours','Cours'],['exos','Exercices'],['dm','DM et DS']],tab,'data-tab')}
+ ${segB('chap',[['cours','Cours'],['exos','Exercices'],['dm','DM et DS'],...(CARTN[id]?[['cartes','Cartes']]:[])],tab,'data-tab')}
  ${body}
- ${mineAdd(k,id,{cours:'cours',exos:'td',dm:'dm'}[tab])}
- ${juryBox(id,true)}
+ ${tab==='cartes'?'':mineAdd(k,id,{cours:'cours',exos:'td',dm:'dm'}[tab])}
+ ${tab==='cartes'?'':juryBox(id,true)}
  ${errs.length?`<h2>Mes erreurs sur ce chapitre</h2><div class="list glass">${errs.map(errRow).join('')}</div>`:''}`;
 };
 
@@ -1214,7 +1251,7 @@ const RECENT=()=>{try{return JSON.parse(localStorage.getItem('prepa-recent')||'[
 const pushRecent=(h,t,sub)=>{try{const r=RECENT().filter(x=>x.h!==h);r.unshift({h,t,s:sub});localStorage.setItem('prepa-recent',JSON.stringify(r.slice(0,6)))}catch(e){}};
 const render=()=>{const p=parse();try{if(p.v==='doc'){const d=docGet(p.id);if(d)pushRecent(location.hash,d.t,d.s||'')}else if(p.v==='chapter'){const [k,c]=findCh(p.id);if(c)pushRecent(location.hash,c.t,SUB[k].n)}}catch(e){}if(p.v==='chapter'&&p.id!==R.id){R={...p,tab:TABM[p.id]||'cours'};EX=null}else if(p.v!==R.v||p.k!==R.k)R={...p};
  const nv=p.v+(p.id||p.k||'');try{sessionStorage.setItem('prepa-last',JSON.stringify({h:location.hash,t:Date.now()}))}catch(e){}if(p.v!=='doc'){render.back=location.hash||'#accueil';if(document.body.classList.contains('imm'))immersive(false)}if(p.v==='doc'&&render.last===nv&&$('#pdfv')){drawDock('matieres');return}keepSegs(()=>{app.innerHTML=p.v==='subject'?V.subject(p.k):p.v==='chapter'?V.chapter(p.id):p.v==='doc'?V.doc(p.id):V[p.v]()});try{const o=JSON.parse(sessionStorage.getItem('prepa-fold')||'{}');app.querySelectorAll('.fold').forEach(d=>{if(o[d.dataset.f])d.open=true})}catch(e){}if(p.v==='doc'){openPdf(p.id);try{if(sessionStorage.getItem('prepa-imm')&&!document.body.classList.contains('imm'))immersive(true)}catch(e){}if(DLS&&$('#pdl'))$('#pdl').hidden=false}if(nv!==render.last){app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');render.last=nv}
- drawDock(['subject','chapter','doc','langues','francais','dsblanc'].includes(p.v)?'matieres':['stats','erreurs','reglages'].includes(p.v)?'accueil':p.v);drawSide(p);app.dataset.v=p.v;if(p.v==='dsblanc')dbTick();
+ drawDock(['subject','chapter','doc','langues','francais','dsblanc'].includes(p.v)?'matieres':['stats','erreurs','reglages','cartes'].includes(p.v)?'accueil':p.v);drawSide(p);app.dataset.v=p.v;app.querySelectorAll('.kf,.kb').forEach(renderMath);if(p.v==='dsblanc')dbTick();
  if(p.v==='chapter'&&EX&&EX.ch===p.id&&$('#exo'))showExo(EX.step||0);
  if(p.v==='langues'&&L.tab==='quiz'&&!L.shown)$('#qa')?.focus({preventScroll:true});
 };
@@ -1287,6 +1324,9 @@ app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.clo
  if(d.dres){DR.end=0;const c=DR.cur;if(!c)return;const ok=d.dres==='1';save('exos',c.key,{ok,at:today(),ch:c.ch,n:(S.exos[c.key]?.n||0)+1});
   if(!ok){const id=uid();save('errors',id,{id,ch:c.ch,err:'Exercice raté : '+KIND[c.typ].toLowerCase()+', '+c.sec+', exercice '+c.n,fix:'',tip:'Refais-le dans quelques jours : '+c.u,src:'Entraînement',date:today(),done:false})}
   DR.cur=null;render();return}
+ if(t.id==='ks'){cardShow();return}
+ if(d.kg){cardGrade(d.kg==='1');return}
+ if(t.id==='kall'){cardStart(R.id,true);render();return}
  if(d.tab){R.tab=d.tab;EX=null;render()}
  else if(d.gen){genExo(+d.gen)}
  else if(d.step){EX.step=+d.step;showExo(EX.step)}
