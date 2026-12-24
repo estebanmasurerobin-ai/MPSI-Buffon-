@@ -509,10 +509,10 @@ a.bmw{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(2
 [data-dev=ipad] [data-v=accueil] .blkgrid,[data-dev=mac] [data-v=accueil] .blkgrid{align-items:start!important}
 /* iPhone (app) : rien sous la barre d'état, codes iOS */
 [data-dev=iphone]{--st:max(env(safe-area-inset-top,0px),20px)}html[data-native=iphone]{--st:max(env(safe-area-inset-top,0px),59px);--ks:var(--st)}
-[data-dev=iphone] body:not(.kfull):not(.imm) #app{padding-top:calc(var(--st) + 84px)!important;position:relative}
+[data-dev=iphone] body:not(.kfull):not(.imm) #app{padding-top:calc(var(--st) + 20px)!important;position:relative}[data-dev=iphone] body:not(.kfull):not(.imm) #app:has(>.back){padding-top:calc(var(--st) + 74px)!important}[data-dev=iphone] #app>h1:first-of-type{margin-top:0!important;padding-right:64px}
 html[data-native=iphone] body:not(.kfull):not(.imm)::after{content:'';position:fixed;left:0;right:0;top:0;height:calc(var(--st) + 6px);background:linear-gradient(#0a1628 78%,rgba(10,22,40,0));z-index:40;pointer-events:none}
 [data-dev=iphone] .lg-capsule.gear{position:absolute!important;float:none!important;top:calc(var(--st) + 22px);right:16px;margin:0!important}
-[data-dev=iphone] #app>.back{position:absolute;top:calc(var(--st) + 24px);left:20px}
+[data-dev=iphone] #app>.back{position:absolute;top:calc(var(--st) + 22px);left:20px;margin:0}html[data-dev=iphone] #app h1{font-size:46px!important;line-height:1.08}html[data-dev=iphone] #app .chhead h1,html[data-dev=iphone] #app h1[style]{font-size:36px!important}
 [data-dev=iphone] .scard .sn{font-size:21px!important;overflow-wrap:anywhere;hyphens:manual;max-width:100%}[data-dev=iphone] .sgrid>.scard.big .sn{font-size:30px!important}
 /* iPhone : tailles iOS (texte 17, grands titres 34, zones à toucher 44) */
 [data-dev=iphone] #app{font-size:17px}
@@ -1197,7 +1197,7 @@ const nat=m=>{try{window.webkit.messageHandlers.prepa.postMessage(m)}catch(e){}}
 let AG=null; // {evenements:[{t,d,f,j,lieu,c}], listes:{nom:[{id,t,d}]}, calendriers:[], listesRappels:[]}
 window.prepaNative={coches(o){setCoche(o.cle,o.choisis)},bm(n,t){BMST=[n,t];const e=document.getElementById('bmst');if(e)e.textContent=n+' / '+t},dl(n,t){DLST=[n,t];const e=document.getElementById('dlst');if(e)e.textContent=n+' / '+t},planifie(ok,rap){calMsg(ok?(rap?'Rappel ajouté à Rappels.':'Ajouté à ton Calendrier.'):'Pas ajouté : autorise '+(rap?'Rappels':'le Calendrier')+' dans les réglages de l’appareil.')},agenda(a){AG=a;if(['accueil','reglages'].includes(parse().v)&&!saisie())render()},go(h){location.hash=h},reponses(l){for(const r of l||[]){const v=S.vocab[r.id];if(v)grade(v,r.su==='1','')}render()}};
 /* Tous les documents à garder sur l'appareil (app native) : PDF des sites et notebooks, sauf Bertault et BibMath */
-let DLST=null,BMST=null,AGI=0;const APPV='24 déc. 23 h 19';
+let DLST=null,BMST=null,AGI=0;const APPV='24 déc. 23 h 32';
 const allDocs=()=>{const out=new Set(),add=x=>{if(!x)return;if(x.nb){out.add(nbSrc(x.nb));return}for(const u of [x.u,x.u2]){if(!u||!/^https?:/.test(u)||/bertault|bibmath/i.test(u))continue;const m=u.match(/drive\.google\.com\/file\/d\/([^/]+)/);if(m)out.add('https://drive.usercontent.google.com/download?id='+m[1]+'&export=download');else if(/\.pdf($|\?)/i.test(u))out.add(u)}};
  for(const k in SUB){const s=SUB[k];for(const c of s.ch){for(const t of ['cours','exos','dm'])(c[t]||[]).forEach(add);for(const t of ['cours','exos'])carFor(c.id,t).forEach(add)}[].concat(s.extra||[]).forEach(e=>(e.items||[]).forEach(add));carExtra(k).forEach(([t,a])=>a.forEach(add))}
  try{(THEME.l||[]).forEach(add);LMETH.forEach(add)}catch(e){}return [...out]};
