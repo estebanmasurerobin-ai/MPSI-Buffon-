@@ -322,6 +322,22 @@ html.sideoff #app{padding-top:46px}
 [data-dev=mac] main{margin-left:auto;margin-right:auto}
 [data-dev=mac] main:not([data-v=accueil]):not([data-v=subject]):not([data-v=matieres]):not([data-v=chapter]):not([data-v=doc]){max-width:1100px}
 [data-dev=ipad] main{margin-left:auto;margin-right:auto}
+
+.chhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin:0 0 14px}
+.chhead h1{font-size:clamp(28px,5vw,38px);margin:0;flex:1 1 320px}
+.chtools{display:flex;align-items:center;gap:8px;padding-top:6px}
+.stsel{width:auto;min-height:38px;padding:6px 30px 6px 12px;font-size:14px;border-radius:12px}
+button.ico{width:38px;height:38px;min-height:0;padding:0;display:grid;place-items:center;border-radius:12px}
+button.ico.on{color:#0a1628;background:#f2c14e}
+.tgw .plan>summary,.tgw .madd>summary{display:none}
+.tgw .plan .planf{padding-top:16px}.tgw .madd .mform{margin-top:0}
+.tgw{margin-bottom:12px}
+
+/* Barre latérale : titres de groupe nettement distincts (serif, plus grands), entrées plus grandes */
+[data-dev=ipad] #side .slab,[data-dev=mac] #side .slab{font:500 21px/1.2 Fraunces,Georgia,serif;letter-spacing:0;text-transform:none;opacity:1;color:#f2c14e;margin:30px 12px 10px;padding-bottom:8px;border-bottom:1px solid rgba(242,193,78,.22)}
+[data-dev=ipad] #side .si{font-size:18px;padding:12px 14px}
+[data-dev=mac] #side .si{font-size:17px;padding:11px 14px}
+[data-dev=ipad] #side .si svg,[data-dev=mac] #side .si svg{width:23px;height:23px}
 </style>
 </head>
 <body>
@@ -662,7 +678,7 @@ const COMPASS='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" strok
 const docRow=(x,col)=>{if(x.mine)return mineRow(x,col);const lf=x.f||LOCF[x.u],lf2=x.u2&&LOCF[x.u2],sn=srcName(x.u)||x.s||'';const cor=x.c||x.l2==='Corrigé'||x.l2==='Correction';
  const h=lf?'#doc-'+reg(x.t,lf,sn,R.id,x.u):esc(x.u),h2=x.u2?(lf2?'#doc-'+reg(x.t+' · '+(x.l2||'Corrigé'),lf2,sn,R.id,x.u2):esc(x.u2)):'';
  return `<div class="row lk" style="--c:${col}"><a class="cover" href="${h}"${lf?'':' rel="noopener"'} aria-label="${esc(x.t)}"></a><span class="ic">${cor?'✓':/\.pdf$/.test(x.u)||lf?'PDF':'↗'}</span><span class="tx"><span class="t">${esc(x.t)}</span><br><span class="s">${esc(sn)}${cor?' · avec correction':x.u2?' · avec indications':''}</span></span>${x.u2?`<a class="btn g up" style="min-height:36px;padding:6px 12px;font-size:14px" href="${h2}"${lf2?'':' rel="noopener"'}>${esc(x.l2||'Corrigé')}</a>`:''}${/^https?:/.test(x.u||'')?`<a class="web up" href="${esc(x.u)}" rel="noopener" aria-label="Ouvrir sur le web">${COMPASS}</a>`:''}${lf?'<span class="chev">›</span>':''}</div>`};
-const docList=(a,col,empty)=>a.length?`<div class="list glass">${a.map(x=>docRow(x,col)).join('')}</div>`:`<div class="glass card note">${empty}</div>`;
+const docList=(a,col,empty)=>{const seen=new Set();a=a.filter(x=>{const k=x.mine?x.id:(x.u||x.f||x.t);if(seen.has(k))return false;seen.add(k);return true});return docList0(a,col,empty)};const docList0=(a,col,empty)=>a.length?`<div class="list glass">${a.map(x=>docRow(x,col)).join('')}</div>`:`<div class="glass card note">${empty}</div>`;
 const findCh=id=>{for(const k in SUB){const c=SUB[k].ch.find(x=>x.id===id);if(c)return [k,c]}return []};
 
 /* =============== Tirage au hasard parmi les exercices enregistrés =============== */
@@ -977,13 +993,13 @@ V.chapter=id=>{
  if(tab==='exos')body=(k==='maths'?drawBox([c.id],'de ce chapitre'):'')+'<h2>Feuilles et TD</h2>'+docList([...mineFor(id,'exos'),...localFor(id,'exos'),...c.exos,...carFor(id,'exos')],col,'Pas encore d’exercices.');
  if(tab==='dm')body=docList([...mineFor(id,'dm'),...localFor(id,'dm'),...c.dm],col,k==='maths'?'Pas de DM rattaché à ce chapitre. Les devoirs surveillés sont en bas de la page Maths.':'Pas de DM rattaché à ce chapitre. Les devoirs surveillés corrigés sont en bas de la page de la matière.');
  if(tab==='cartes')body=cardBox(id);
- return `<a class="back" href="#s-${k}">‹ ${s.n}</a><h1 style="font-size:clamp(28px,5vw,38px)">${esc(c.t)}</h1>
- <div class="acts" style="margin:8px 4px"><label style="display:flex;align-items:center;gap:8px">Avancement <select id="pst" style="width:auto">${STAT.map(([v,l])=>`<option value="${v}"${v===st?' selected':''}>${l}</option>`).join('')}</select></label></div>
- ${planBox(c.t,s.n)}
+ const CAL='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>';
+ return `<a class="back" href="#s-${k}">‹ ${s.n}</a><div class="chhead"><h1>${esc(c.t)}</h1><div class="chtools"><select id="pst" class="stsel" aria-label="Avancement">${STAT.map(([v,l])=>`<option value="${v}"${v===st?' selected':''}>${l}</option>`).join('')}</select><button class="g ico" data-tg="planw" aria-label="Planifier une révision" title="Planifier une révision">${CAL}</button>${tab==='cartes'?'':`<button class="g ico" data-tg="maddw" aria-label="Ajouter un document" title="Ajouter un document">${PLUS}</button>`}</div></div>
+ <div class="tgw" id="planw" hidden>${planBox(c.t,s.n).replace('<details class="glass card plan">','<details class="glass card plan" open>')}</div>
+ ${tab==='cartes'?'':`<div class="tgw" id="maddw" hidden>${mineAdd(k,id,{cours:'cours',exos:'td',dm:'dm'}[tab]).replace('<details class="glass card madd">','<details class="glass card madd" open>')}</div>`}
  ${segB('chap',[['cours','Cours'],['exos','Exercices'],['dm','DM et DS'],...(CARTN[id]?[['cartes','Cartes']]:[])],tab,'data-tab')}
  ${body}
- ${tab==='cartes'?'':mineAdd(k,id,{cours:'cours',exos:'td',dm:'dm'}[tab])}
- ${tab==='cartes'?'':juryBox(id,true)}
+ ${tab==='cartes'?'':juryBox(id)}
  ${errs.length?`<h2>Mes erreurs sur ce chapitre</h2><div class="list glass">${errs.map(errRow).join('')}</div>`:''}`;
 };
 
@@ -1343,6 +1359,7 @@ app.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
  if(f.id==='ef'){const id=uid();save('errors',id,{id,ch:$('#ech').value,err:$('#eer').value.trim(),fix:$('#efx').value.trim(),tip:'',src:'Ajoutée à la main',date:today(),done:false});render()}
 });
 app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.closest('[data-lg-seg]'))return;const d=t.dataset;
+ if(d.tg){const w=document.getElementById(d.tg);if(w){const show=w.hidden;app.querySelectorAll('.tgw').forEach(x=>x.hidden=true);app.querySelectorAll('[data-tg]').forEach(x=>x.classList.remove('on'));w.hidden=!show;t.classList.toggle('on',show)}return}
  if(d.mdel){e.preventDefault();if(!t.classList.contains('sure')){t.classList.add('sure');t.textContent='Supprimer';setTimeout(()=>{if(t.isConnected){t.classList.remove('sure');t.textContent='×'}},3000);return}mineDel(d.mdel);render();return}
  if(t.id==='nacc'){nat({type:'acces'});return}
  if(d.rid){t.classList.add('on');nat({type:'cocher',id:d.rid});return}
