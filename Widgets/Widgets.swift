@@ -28,11 +28,11 @@ struct VueAujourdhui: View {
         case .rond:
             JaugeRonde(valeur: progres, texte: "\(d.faitsAujourdhui)")
         case .ligne:
-            Text("◆ \(d.faitsAujourdhui)/\(d.objectif) · \(d.serie) j")
+            Text("◆ \(d.compte) · \(d.serie) j")
         case .rect:
             VStack(alignment: .leading) {
                 Text("Prépa MPSI").font(.headline)
-                Text("\(d.faitsAujourdhui)/\(d.objectif) aujourd’hui")
+                Text("\(d.compte) aujourd’hui")
                 Text("\(d.aFaire) à faire · \(d.serie) j d’affilée").foregroundStyle(.secondary)
             }
         case .petit:
@@ -40,11 +40,11 @@ struct VueAujourdhui: View {
                 Etiquette("AUJOURD’HUI")
                 HStack(alignment: .firstTextBaseline, spacing: 2) {
                     Text("\(d.faitsAujourdhui)").font(Charte.titre(40)).foregroundStyle(Charte.or)
-                    Text("/\(d.objectif)").font(Charte.titre(18)).foregroundStyle(Charte.gris)
+                    if d.objectif > 0 { Text("/\(d.objectif)").font(Charte.titre(18)).foregroundStyle(Charte.gris) }
                 }
-                Barre(p: progres)
+                if d.objectif > 0 { Barre(p: progres) }
                 Spacer(minLength: 0)
-                Text("\(d.serie) jours d’affilée").font(.caption).foregroundStyle(Charte.gris)
+                Text(d.jours).font(.caption).foregroundStyle(Charte.gris)
             }
         default: // medium, large, extraLarge (iPad, Mac)
             HStack(spacing: 18) {
@@ -52,11 +52,11 @@ struct VueAujourdhui: View {
                     Etiquette("AUJOURD’HUI")
                     HStack(alignment: .firstTextBaseline, spacing: 2) {
                         Text("\(d.faitsAujourdhui)").font(Charte.titre(44)).foregroundStyle(Charte.or)
-                        Text("/\(d.objectif)").font(Charte.titre(20)).foregroundStyle(Charte.gris)
+                        if d.objectif > 0 { Text("/\(d.objectif)").font(Charte.titre(20)).foregroundStyle(Charte.gris) }
                     }
-                    Barre(p: progres)
+                    if d.objectif > 0 { Barre(p: progres) }
                     Spacer(minLength: 0)
-                    Text("\(d.serie) jours d’affilée").font(.caption).foregroundStyle(Charte.gris)
+                    Text(d.jours).font(.caption).foregroundStyle(Charte.gris)
                 }
                 VStack(alignment: .leading, spacing: 7) {
                     Etiquette("À FAIRE")
