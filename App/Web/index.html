@@ -507,6 +507,26 @@ a.bmw{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(2
 @media (max-width:640px){.bmx{padding:20px 18px 14px}.bmen,.bmin{font-size:16px}}
 .cbtn .btn,.cbtn .cmenu{max-width:min(420px,46vw)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 [data-dev=ipad] [data-v=accueil] .blkgrid,[data-dev=mac] [data-v=accueil] .blkgrid{align-items:start!important}
+
+/* Onglets en logos */
+.tgi{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lg-seg.segi>.mi{min-height:44px}
+[data-dev=mac] .segi,[data-dev=ipad] .segi{max-width:520px!important}
+[data-dev=mac] .tgi,[data-dev=ipad] .tgi{width:26px;height:26px}
+/* Fenêtre réduite (Mac, iPad) : la barre latérale se resserre en logos, les pages prennent la place */
+html.etroit.etroit{--sw:76px}
+html.etroit #side{padding-left:10px!important;padding-right:10px!important;scrollbar-width:none}
+html.etroit #side::-webkit-scrollbar{display:none}
+html.etroit #side .si{justify-content:center;padding:11px 0!important;gap:0}
+html.etroit #side .si span{display:none}
+html.etroit #side .slab{font-size:0!important;margin:12px 10px!important;padding:0!important}
+@media(max-height:900px){html.etroit #side .si{padding:8px 0!important}html.etroit #side .slab{margin:7px 10px!important}html.etroit #side{padding-top:12px;padding-bottom:12px}}
+html.etroit #app{padding-left:32px;padding-right:32px}
+html.etroit #app h1{font-size:44px}
+html.etroit #app[data-v=accueil] h1{font-size:clamp(40px,7vw,60px)}
+html.etroit #app[data-v=subject] h1{font-size:52px}
+html.etroit #app[data-v=accueil] .dhead{flex-wrap:wrap}
+@media(max-width:860px){html.etroit #app[data-v=accueil] .blkgrid>.blk{grid-column:1/-1!important}}
 </style>
 </head>
 <body>
@@ -838,7 +858,10 @@ const IC={home:'<path d="M3 9.2 12 4l9 5.2M5.5 10v8M10 10v8M14 10v8M18.5 10v8M3.
 const DOCK=[['accueil','Accueil','home','#2b7bff'],['matieres','Matières','book','#ff8a3d'],['erreurs','Erreurs','err','#ff3b5c'],['scan','Scanner','scan','#14b8a6']];
 const drawDock=r=>{$('#dock').querySelectorAll(':scope>.mi').forEach(b=>{const v=b.dataset.value===r?'true':'false';if(b.getAttribute('aria-checked')!==v)b.setAttribute('aria-checked',v)})};
 /* Choix à bulle (moteur liquid-glass-complet.js) : on garde les mêmes éléments d'un rendu à l'autre pour que la bulle glisse */
-const segB=(k,items,cur,attr)=>`<div data-lg-seg class="segw" data-k="${k}" aria-label="Choix">${items.map(([v,l])=>`<button class="mi" type="button" data-value="${esc(v)}" ${attr}="${esc(v)}" aria-checked="${v===cur}">${esc(l)}</button>`).join('')}</div>`;
+/* Onglets en logos : un même logo garde le même sens partout */
+const TIC={ch:'<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/>',train:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r=".9" fill="currentColor"/>',docs:'<path d="M3.5 18V6.5A1.5 1.5 0 0 1 5 5h4.2l2 2.5H19A1.5 1.5 0 0 1 20.5 9v9a1.5 1.5 0 0 1-1.5 1.500H5A1.5 1.5 0 0 1 3.5 18z"/>',jury:'<path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6.500a2.7 2.7 0 0 0 5 0zM19 7l-2.5 6.500a2.7 2.7 0 0 0 5 0z"/>',exos:'<path d="M14.5 5.500l4 4L8.5 19.500l-5 1 1-5zM12.5 7.500l4 4"/>',dm:'<path d="M6 3.500h8l4.5 4.500v11a1.5 1.5 0 0 1-1.5 1.500H6A1.5 1.5 0 0 1 4.5 19V5A1.5 1.5 0 0 1 6 3.500zM14 3.500V8h4.500M8 14.500l2.3 2.3 4.7-4.8"/>',cartes:'<rect x="3.5" y="8" width="12.5" height="12" rx="2"/><path d="M8 5.500A1.5 1.5 0 0 1 9.5 4H19a1.5 1.5 0 0 1 1.5 1.500V15a1.5 1.5 0 0 1-1.5 1.5"/>',err:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.500v5.500M12 16.200v.3"/>',add:'<path d="M12 5v14M5 12h14"/>',list:'<path d="M9 6.500h11M9 12h11M9 17.500h11M4.5 6.500h.01M4.5 12h.01M4.5 17.500h.01"/>',res:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.700l1-1"/>',quote:'<path d="M9.5 7C6.5 8 5 10.3 5 13.500V17h5v-5H7.500M18.5 7c-3 1-4.5 3.3-4.5 6.500V17h5v-5h-2.5"/>',vocab:'<path d="M3.5 18.500L8 6l4.5 12.500M5 14.500h6"/><circle cx="17" cy="15.5" r="3"/><path d="M20 12.200v6.3"/>'};
+TIC.cours=TIC.oeuvres=TIC.ch;TIC.quiz=TIC.rev=TIC.cartes;TIC.ds=TIC.dm;
+const segB=(k,items,cur,attr)=>{const ic={subj:1,chap:1,ltab:1,ftab:1,sk:1}[k];return `<div data-lg-seg class="segw${ic?' segi':''}" data-k="${k}" aria-label="Choix">${items.map(([v,l])=>{const d=ic&&TIC[k==='ftab'&&v==='list'?'quote':v];return `<button class="mi" type="button" data-value="${esc(v)}" ${attr}="${esc(v)}" aria-checked="${v===cur}"${d?` aria-label="${esc(l)}" title="${esc(l)}"`:''}>${d?`<svg class="tgi" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`:esc(l)}</button>`}).join('')}</div>`};
 const keepSegs=fn=>{const old={};app.querySelectorAll('[data-lg-seg][data-k]').forEach(x=>old[x.dataset.k]=x);fn();
  app.querySelectorAll('[data-lg-seg][data-k]').forEach(n=>{const o=old[n.dataset.k];if(!o||!o.classList.contains('lg-seg'))return;
   const nb=[...n.querySelectorAll(':scope>.mi')],ob=[...o.querySelectorAll(':scope>.mi')];if(nb.length!==ob.length||nb.some((b,i)=>b.dataset.value!==ob[i].dataset.value))return;
@@ -1125,7 +1148,7 @@ V.subject=k=>{
 /* =============== Trois mises en page : iPhone (barre du bas), iPad (barre latérale, colonnes), Mac (fenêtre de bureau) =============== */
 const DEVP=window.PREPA_PLATFORM||'';if(DEVP)document.documentElement.dataset.native=DEVP;
 const devNow=()=>{const w=innerWidth;if(w<700)return 'iphone';if(DEVP==='mac')return 'mac';if(DEVP)return w>=700?'ipad':'iphone';return w>=1100?'mac':'ipad'};
-const setDev=first=>{const d=devNow(),h=document.documentElement;h.style.setProperty('--mz',d==='mac'?String(Math.round((1+0.2*Math.min(1,Math.max(0,(innerWidth-1280)/1280)))*100)/100):'1');if(h.dataset.dev!==d){h.dataset.dev=d;if(!first)try{render()}catch(e){}}};
+const setDev=first=>{const d=devNow(),h=document.documentElement;h.classList.toggle('etroit',d!=='iphone'&&innerWidth<1040);h.style.setProperty('--mz',d==='mac'?String(Math.round((1+0.2*Math.min(1,Math.max(0,(innerWidth-1280)/1280)))*100)/100):'1');if(h.dataset.dev!==d){h.dataset.dev=d;if(!first)try{render()}catch(e){}}};
 setDev(true);addEventListener('resize',()=>{clearTimeout(setDev.t);setDev.t=setTimeout(setDev,120)});
 const SIC={accueil:'<path d="M3 9.2 12 4l9 5.2M5.5 10v8M10 10v8M14 10v8M18.5 10v8M3.5 20.5h17"/>',matieres:'<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/>',scan:'<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3.2"/>',erreurs:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.3"/>',stats:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',dsblanc:'<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>',reglages:'<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
 const sico=(d,sm)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sm?1.4:1.6}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -1138,7 +1161,7 @@ const sico=(d,sm)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 const drawSide=p=>{const el=document.getElementById('side');if(!el||document.documentElement.dataset.dev==='iphone'){if(el&&el.innerHTML)el.innerHTML='';return}
  const h=location.hash||'#accueil',k=p.v==='subject'?p.k:p.v==='chapter'||p.v==='doc'?(findCh(p.id||'')[0]||(p.v==='doc'?findCh(docGet(p.id)?.ch||'')[0]:'')):'';
  const on=x=>x===h||(x==='#s-'+k)||(x==='#matieres'&&p.v==='matieres')?' on':'';
- const it=(href,ic,t,sm)=>`<a class="si${on(href)}" href="${href}">${sico(ic,sm)}<span>${t}</span></a>`;
+ const it=(href,ic,t,sm)=>`<a class="si${on(href)}" href="${href}" title="${t}">${sico(ic,sm)}<span>${t}</span></a>`;
  const subs=['maths','physique','chimie','info','si'].filter(x=>SUB[x]).map(x=>it('#s-'+x,DOTI[x],SUB[x].n,1)).join('')+it('#francais',DOTI.francais,'Français-philo',1)+LANGS().map(x=>it('#l-'+encodeURIComponent(x.toLowerCase()),DOTI[x.toLowerCase()]||DOTI.lang,esc(x),1)).join('');
  const mac=document.documentElement.dataset.dev==='mac';
  const html=`<div class="sh-top"></div><nav class="sgrp">${it('#accueil',SIC.accueil,'Accueil')}${it('#matieres',SIC.matieres,'Matières')}${mac?'':it('#scan',SIC.scan,'Scanner')}</nav>
