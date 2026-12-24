@@ -1,6 +1,6 @@
 /* Cartes de révision : [clé, type, recto, verso]. Ne jamais changer une clé : la progression en dépend. */
 (window.CARTES=window.CARTES||{})["s2"]=[
- ["001", "def", "Que veulent dire « linéaire », « continu » et « invariant » pour un système ?", "Linéaire : si on additionne les entrées, les sorties s’additionnent. Continu : les grandeurs varient sans saut dans le temps. Invariant : ses caractéristiques ne changent pas dans le temps."],
+ ["001", "def", "Que veulent dire « linéaire », « continu » et « invariant » pour un système ?", "Linéaire : si on additionne les entrées, les sorties s’additionnent. Continu : les grandeurs sont définies à tout instant, et pas seulement à des instants séparés. Invariant : ses caractéristiques ne changent pas dans le temps."],
  ["002", "def", "Qu’est-ce qu’un système causal ?", "Un système dont la sortie ne dépend pas des entrées futures.<br><small>Pour une fonction de transfert : le degré du numérateur ne dépasse pas celui du dénominateur.</small>"],
  ["003", "def", "Citer quatre non-linéarités courantes.", "Saturation, seuil, hystérésis et courbure.<br><small>Un système réel n’est linéaire que dans une certaine zone.</small>"],
  ["004", "def", "Qu’est-ce que les conditions de Heaviside ?", "La fonction et ses dérivées sont nulles pour \\(t\\leqslant0\\) : les conditions initiales sont nulles."],

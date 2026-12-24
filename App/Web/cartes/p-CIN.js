@@ -5,7 +5,7 @@
  ["003", "def", "Quand modélise-t-on un objet par un point matériel ?", "Quand sa taille et sa rotation sur lui-même ne comptent pas pour le problème étudié."],
  ["004", "exo", "Combien de paramètres faut-il pour repérer un solide libre dans l’espace ?", "Six : trois pour la position de son centre de masse et trois angles pour son orientation."],
  ["005", "def", "Quelle hypothèse sur le temps et les distances fait la mécanique classique ?", "Les durées et les distances sont les mêmes dans tous les référentiels."],
- ["006", "def", "Dans quelle situation la description classique du temps est-elle prise en défaut ?", "Quand les vitesses sont proches de \\(c\\).<br><small>Exemple : les horloges des satellites GPS doivent être corrigées.</small>"],
+ ["006", "def", "Dans quelle situation la description classique du temps est-elle prise en défaut ?", "Quand les vitesses sont proches de \\(c\\).<br><small>L’écart est minuscule à faible vitesse, mais le GPS, très précis, doit quand même le corriger.</small>"],
  ["007", "def", "Définir le vecteur vitesse de \\(M\\) dans un référentiel.", "\\(\\vec v=\\dfrac{\\mathrm d\\overrightarrow{OM}}{\\mathrm dt}\\), avec \\(O\\) fixe dans le référentiel."],
  ["008", "def", "Définir le vecteur accélération de \\(M\\) dans un référentiel.", "\\(\\vec a=\\dfrac{\\mathrm d\\vec v}{\\mathrm dt}\\), en \\(\\mathrm{m\\cdot s^{-2}}\\)."],
  ["009", "def", "Qu’est-ce qu’un degré de liberté ?", "Un paramètre indépendant nécessaire pour repérer le système.<br><small>Un pendule simple dans un plan en a un seul : \\(\\theta\\).</small>"],
