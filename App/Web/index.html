@@ -75,9 +75,9 @@ label{display:block;font-size:13px;color:var(--mute)}
 .kb{border-top:1px solid var(--gold,#f2c14e);margin-top:22px;padding-top:22px}
 .kfs{min-height:40px;min-width:40px;padding:8px;display:grid;place-items:center;flex:none}
 /* Révision en plein écran : la carte prend tout l'écran, le reste est masqué */
-body.kfull :is(#side,.lg-tabbar){display:none!important}body.kfull #content{left:0!important;width:auto!important;margin-left:0!important}
-body.kfull #app>:not(.kwrap){display:none!important}body.kfull #app{max-width:none!important;margin:0!important;padding:calc(env(safe-area-inset-top,0px) + var(--kt,14px)) calc(env(safe-area-inset-right,0px) + 18px) calc(env(safe-area-inset-bottom,0px) + 18px) calc(env(safe-area-inset-left,0px) + 18px)!important}
-body.kfull .kwrap{display:flex;flex-direction:column;min-height:calc((100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) / var(--mz,1) - var(--kt,14px) - 18px)}html[data-native=mac] body.kfull{--kt:36px}body.kfull .kprog{margin-top:0}
+body.kfull :is(#side,#sidetg,.lg-tabbar){display:none!important}body.kfull #content{left:0!important;width:auto!important;margin-left:0!important}
+body.kfull #app>:not(.kwrap){display:none!important}body.kfull #app{max-width:none!important;margin:0!important;padding:calc(var(--ks,env(safe-area-inset-top,0px)) + var(--kt,14px)) calc(env(safe-area-inset-right,0px) + 18px) calc(env(safe-area-inset-bottom,0px) + 18px) calc(env(safe-area-inset-left,0px) + 18px)!important}
+body.kfull .kwrap{display:flex;flex-direction:column;min-height:calc((100dvh - var(--ks,env(safe-area-inset-top,0px)) - env(safe-area-inset-bottom,0px)) / var(--mz,1) - var(--kt,14px) - 18px)}html[data-native=mac] body.kfull{--kt:36px}html[data-native=ipad] body.kfull{--ks:max(env(safe-area-inset-top,0px),24px)}body.kfull .kprog{margin-top:0}
 body.kfull .kwrap .kcard{flex:1;font-size:23px;scroll-margin:0}html body.kfull .kact{scroll-margin-bottom:18px}
 html:is([data-dev=ipad],[data-dev=mac]) body.kfull .kcard{font-size:32px;padding:40px 8%}html:is([data-dev=ipad],[data-dev=mac]) body.kfull .kact button{min-height:60px;font-size:19px}
 .kact{margin-top:12px;scroll-margin-bottom:24px}[data-dev=iphone] .kact{scroll-margin-bottom:120px}.kact button{flex:1;min-height:50px}
