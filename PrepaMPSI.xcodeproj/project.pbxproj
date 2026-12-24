@@ -1,0 +1,518 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		198AF11B93D0FD79B69A7A75 /* Fraunces.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 97E6C28683951610D8E8E467 /* Fraunces.ttf */; };
+		2ABAA151AD226D9391A64ED5 /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 56CC5DE6E35FCA778BE08894 /* OFL.txt */; };
+		37E3468D6728437DBFA09349 /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 56CC5DE6E35FCA778BE08894 /* OFL.txt */; };
+		45BA3CD50DAB39F9B63C65A7 /* PrepaWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 113438468845737B2FBE6CEC /* PrepaWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		73E04A4821607866434866AD /* Partage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A34D631D8B421E4422C51A11 /* Partage.swift */; };
+		9E6DD59CDCAEFFCBBBA27792 /* Intentions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65EA7C95D20C16D20361CFED /* Intentions.swift */; };
+		A58992E09670C34760424DA6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AB4D6FC497741521435B505A /* Assets.xcassets */; };
+		C76F87C6AB1E60603FF6CB12 /* Organisation.swift in Sources */ = {isa = PBXBuildFile; fileRef = F947ABDB6067C8825AE798E7 /* Organisation.swift */; };
+		DA7E2686A87AB0DF1A99FE64 /* Web in Resources */ = {isa = PBXBuildFile; fileRef = 27D531670D3E608B1BB6350D /* Web */; };
+		DFED6F0512804E788E0779D5 /* Widgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0356E9BE128A00CF673B5F6 /* Widgets.swift */; };
+		E1FB6FBFC5CF452D8805E1D8 /* Partage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A34D631D8B421E4422C51A11 /* Partage.swift */; };
+		E9C3273EA03DCFEEBD598DE3 /* Pont.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C9A7E5869FD207895F35539 /* Pont.swift */; };
+		F0759D6FD8D3833A504BCEF4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 168BE4745505B13E3107A101 /* Assets.xcassets */; };
+		F18D85C3C39B025FB65C58DD /* Fraunces.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 97E6C28683951610D8E8E467 /* Fraunces.ttf */; };
+		FBDE2322E32ECC1160DF830F /* PrepaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E14BB47400BDB045A1D0B8AC /* PrepaApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		FC9AA87692BD819188450150 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 55215DDFA8244E84F1AF912D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9DE5361ED507CAE887A47CA6;
+			remoteInfo = PrepaWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		2C7821BFF3BA9CB60C457B67 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				45BA3CD50DAB39F9B63C65A7 /* PrepaWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		075408CFFA1490BB4E896DBE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		09DD63D20AA0D0EAD385DA0F /* PrepaMPSI.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PrepaMPSI.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		113438468845737B2FBE6CEC /* PrepaWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PrepaWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		168BE4745505B13E3107A101 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		27D531670D3E608B1BB6350D /* Web */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Web; path = App/Web; sourceTree = SOURCE_ROOT; };
+		56CC5DE6E35FCA778BE08894 /* OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = OFL.txt; sourceTree = "<group>"; };
+		65EA7C95D20C16D20361CFED /* Intentions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intentions.swift; sourceTree = "<group>"; };
+		7ADE7E3E0C60887DED02AACF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		97E6C28683951610D8E8E467 /* Fraunces.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Fraunces.ttf; sourceTree = "<group>"; };
+		9C9A7E5869FD207895F35539 /* Pont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pont.swift; sourceTree = "<group>"; };
+		A34D631D8B421E4422C51A11 /* Partage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Partage.swift; sourceTree = "<group>"; };
+		AB4D6FC497741521435B505A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B0356E9BE128A00CF673B5F6 /* Widgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Widgets.swift; sourceTree = "<group>"; };
+		C864A3C6009AC13E6D61BD00 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
+		DACB94F417F6BF8D22AB6CE8 /* Widgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widgets.entitlements; sourceTree = "<group>"; };
+		E14BB47400BDB045A1D0B8AC /* PrepaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrepaApp.swift; sourceTree = "<group>"; };
+		F947ABDB6067C8825AE798E7 /* Organisation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Organisation.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		66647A68F291F77B1C6794FB /* App */ = {
+			isa = PBXGroup;
+			children = (
+				C864A3C6009AC13E6D61BD00 /* App.entitlements */,
+				AB4D6FC497741521435B505A /* Assets.xcassets */,
+				075408CFFA1490BB4E896DBE /* Info.plist */,
+				F947ABDB6067C8825AE798E7 /* Organisation.swift */,
+				9C9A7E5869FD207895F35539 /* Pont.swift */,
+				E14BB47400BDB045A1D0B8AC /* PrepaApp.swift */,
+				27D531670D3E608B1BB6350D /* Web */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		7D73D680A56EC1BC3E2D0D82 /* Widgets */ = {
+			isa = PBXGroup;
+			children = (
+				168BE4745505B13E3107A101 /* Assets.xcassets */,
+				7ADE7E3E0C60887DED02AACF /* Info.plist */,
+				65EA7C95D20C16D20361CFED /* Intentions.swift */,
+				DACB94F417F6BF8D22AB6CE8 /* Widgets.entitlements */,
+				B0356E9BE128A00CF673B5F6 /* Widgets.swift */,
+			);
+			path = Widgets;
+			sourceTree = "<group>";
+		};
+		83981CEB2B294A82A146EA09 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				09DD63D20AA0D0EAD385DA0F /* PrepaMPSI.app */,
+				113438468845737B2FBE6CEC /* PrepaWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8575E18052542955C904C5B1 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				A34D631D8B421E4422C51A11 /* Partage.swift */,
+				D7BC3AE91ECE35B79EFDED4F /* Fonts */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		D7BC3AE91ECE35B79EFDED4F /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				97E6C28683951610D8E8E467 /* Fraunces.ttf */,
+				56CC5DE6E35FCA778BE08894 /* OFL.txt */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+		F49FC4E8DBFC03D27E0BC3A3 = {
+			isa = PBXGroup;
+			children = (
+				66647A68F291F77B1C6794FB /* App */,
+				8575E18052542955C904C5B1 /* Shared */,
+				7D73D680A56EC1BC3E2D0D82 /* Widgets */,
+				83981CEB2B294A82A146EA09 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5638735A43B0F3827B8236D1 /* PrepaMPSI */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 581C4FB36883EB36BD71D42E /* Build configuration list for PBXNativeTarget "PrepaMPSI" */;
+			buildPhases = (
+				AAE6A95A59762B58E538C1F4 /* Sources */,
+				584759CF17E2150C9C500A47 /* Resources */,
+				2C7821BFF3BA9CB60C457B67 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				47274557351E0CC71231A75D /* PBXTargetDependency */,
+			);
+			name = PrepaMPSI;
+			packageProductDependencies = (
+			);
+			productName = PrepaMPSI;
+			productReference = 09DD63D20AA0D0EAD385DA0F /* PrepaMPSI.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9DE5361ED507CAE887A47CA6 /* PrepaWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 436C776A720998F740B490FB /* Build configuration list for PBXNativeTarget "PrepaWidgets" */;
+			buildPhases = (
+				D9DF7EAA76B8463ECD55CC0B /* Sources */,
+				859CD2D5D37252DEF91C7F71 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PrepaWidgets;
+			packageProductDependencies = (
+			);
+			productName = PrepaWidgets;
+			productReference = 113438468845737B2FBE6CEC /* PrepaWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		55215DDFA8244E84F1AF912D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					5638735A43B0F3827B8236D1 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					9DE5361ED507CAE887A47CA6 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = E6A57D0656AA23A75A5F4753 /* Build configuration list for PBXProject "PrepaMPSI" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = F49FC4E8DBFC03D27E0BC3A3;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 83981CEB2B294A82A146EA09 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5638735A43B0F3827B8236D1 /* PrepaMPSI */,
+				9DE5361ED507CAE887A47CA6 /* PrepaWidgets */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		584759CF17E2150C9C500A47 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A58992E09670C34760424DA6 /* Assets.xcassets in Resources */,
+				198AF11B93D0FD79B69A7A75 /* Fraunces.ttf in Resources */,
+				2ABAA151AD226D9391A64ED5 /* OFL.txt in Resources */,
+				DA7E2686A87AB0DF1A99FE64 /* Web in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		859CD2D5D37252DEF91C7F71 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F0759D6FD8D3833A504BCEF4 /* Assets.xcassets in Resources */,
+				F18D85C3C39B025FB65C58DD /* Fraunces.ttf in Resources */,
+				37E3468D6728437DBFA09349 /* OFL.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AAE6A95A59762B58E538C1F4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C76F87C6AB1E60603FF6CB12 /* Organisation.swift in Sources */,
+				73E04A4821607866434866AD /* Partage.swift in Sources */,
+				E9C3273EA03DCFEEBD598DE3 /* Pont.swift in Sources */,
+				FBDE2322E32ECC1160DF830F /* PrepaApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D9DF7EAA76B8463ECD55CC0B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9E6DD59CDCAEFFCBBBA27792 /* Intentions.swift in Sources */,
+				E1FB6FBFC5CF452D8805E1D8 /* Partage.swift in Sources */,
+				DFED6F0512804E788E0779D5 /* Widgets.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		47274557351E0CC71231A75D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9DE5361ED507CAE887A47CA6 /* PrepaWidgets */;
+			targetProxy = FC9AA87692BD819188450150 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		48E9C1A7A2DCA98AACD0641B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "fr.prepa-mpsi.app";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B1CBAB8D7C5653A405BBFE55 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "fr.prepa-mpsi.app";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		BB50D1FEC84FC4466CC93641 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 4.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		BFC3BD5976116CCDDFE0D6E5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 4.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		DF0A9FD932B24D6D0C25D6B0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widgets/Widgets.entitlements;
+				INFOPLIST_FILE = Widgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "fr.prepa-mpsi.app.widgets";
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E3A7EDDD82ADFD2DD103CD03 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widgets/Widgets.entitlements;
+				INFOPLIST_FILE = Widgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "fr.prepa-mpsi.app.widgets";
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		436C776A720998F740B490FB /* Build configuration list for PBXNativeTarget "PrepaWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DF0A9FD932B24D6D0C25D6B0 /* Debug */,
+				E3A7EDDD82ADFD2DD103CD03 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		581C4FB36883EB36BD71D42E /* Build configuration list for PBXNativeTarget "PrepaMPSI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				48E9C1A7A2DCA98AACD0641B /* Debug */,
+				B1CBAB8D7C5653A405BBFE55 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E6A57D0656AA23A75A5F4753 /* Build configuration list for PBXProject "PrepaMPSI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BFC3BD5976116CCDDFE0D6E5 /* Debug */,
+				BB50D1FEC84FC4466CC93641 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 55215DDFA8244E84F1AF912D /* Project object */;
+}
