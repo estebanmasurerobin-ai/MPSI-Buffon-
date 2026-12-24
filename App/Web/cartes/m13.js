@@ -3,7 +3,7 @@
  ["001", "def", "Que faut-il vérifier pour que \\(F\\) soit un sous-espace vectoriel de \\(E\\) ?", "\\(F\\subset E\\) et \\(0_E\\in F\\), puis \\(\\forall x,y\\in F,\\ \\forall\\lambda\\in\\mathbb K,\\ \\lambda x+y\\in F\\)."],
  ["002", "piege", "Les solutions de \\(x+y=1\\) forment-elles un sous-espace vectoriel de \\(\\mathbb R^2\\) ?", "Non. \\((0,0)\\) n’est pas solution.<br><small>C’est un sous-espace affine.</small>"],
  ["003", "def", "Qu’est-ce que \\(\\operatorname{Vect}(x_1,\\dots,x_n)\\) ?", "L’ensemble des combinaisons linéaires \\(\\displaystyle\\sum_{i=1}^n\\lambda_ix_i\\).<br><small>C’est le plus petit sous-espace vectoriel contenant les \\(x_i\\).</small>"],
- ["004", "def", "Quand dit-on que la famille \\((x_1,\\dots,x_n)\\) est libre ?", "\\(\\forall\\lambda_1,\\dots,\\lambda_n\\in\\mathbb K,\\)<br>\\(\\displaystyle\\sum_{i=1}^n\\lambda_ix_i=0\\Rightarrow\\lambda_1=\\dots=\\lambda_n=0\\)"],
+ ["004", "def", "Quand dit-on que la famille \\((x_1,\\dots,x_n)\\) est libre ?", "\\(\\begin{gathered}\\forall\\lambda_1,\\dots,\\lambda_n\\in\\mathbb K,\\\\[.5em]\\displaystyle\\sum_{i=1}^n\\lambda_ix_i=0\\Rightarrow\\lambda_1=\\dots=\\lambda_n=0\\end{gathered}\\)"],
  ["005", "def", "Quand dit-on que la famille \\((x_1,\\dots,x_n)\\) engendre \\(E\\) ?", "\\(\\operatorname{Vect}(x_1,\\dots,x_n)=E\\)"],
  ["006", "def", "Qu’est-ce qu’une base de \\(E\\) ?", "Une famille libre et génératrice de \\(E\\)."],
  ["007", "thm", "\\((e_1,\\dots,e_n)\\) est une base de \\(E\\). Que peut-on dire de l’écriture d’un \\(x\\in E\\) ?", "\\(x=\\displaystyle\\sum_{i=1}^nx_ie_i\\) avec des coordonnées \\(x_i\\) uniques."],

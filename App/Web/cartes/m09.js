@@ -12,7 +12,7 @@
  ["010", "exo", "Existe-t-il \\(A,B\\in\\mathcal M_n(\\mathbb R)\\) telles que \\(AB-BA=I_n\\) ?", "Non.<br><small>La trace de \\(AB-BA\\) est \\(0\\), celle de \\(I_n\\) est \\(n\\).</small>"],
  ["011", "def", "Quand dit-on que \\(A\\in\\mathcal M_n(\\mathbb K)\\) est inversible ?", "\\(\\exists B\\in\\mathcal M_n(\\mathbb K),\\ AB=BA=I_n\\)"],
  ["012", "thm", "\\(A\\) et \\(B\\) sont carrées de même taille et \\(AB=I_n\\). Que peut-on en conclure ?", "\\(A\\) et \\(B\\) sont inversibles et \\(B=A^{-1}\\)."],
- ["013", "thm", "À quelle condition \\(\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\) est-elle inversible, et quel est son inverse ?", "\\(ad-bc\\neq0\\)<br>\\(\\dfrac1{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}\\)"],
+ ["013", "thm", "À quelle condition \\(\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\) est-elle inversible, et quel est son inverse ?", "\\(\\begin{gathered}ad-bc\\neq0\\\\[.5em]\\dfrac1{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}\\end{gathered}\\)"],
  ["014", "thm", "À quelle condition une matrice triangulaire est-elle inversible ?", "Tous ses coefficients diagonaux sont non nuls."],
  ["015", "thm", "Caractériser l’inversibilité de \\(A\\) carrée avec le système \\(AX=0\\).", "\\(AX=0\\) a pour seule solution \\(X=0\\)."],
  ["016", "def", "Quelles sont les trois opérations élémentaires sur les lignes ?", "<ol><li>\\(L_i\\leftrightarrow L_j\\)</li><li>\\(L_i\\leftarrow\\lambda L_i\\) avec \\(\\lambda\\neq0\\)</li><li>\\(L_i\\leftarrow L_i+\\lambda L_j\\) avec \\(i\\neq j\\)</li></ol>"],

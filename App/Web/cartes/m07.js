@@ -1,11 +1,11 @@
 /* Cartes de révision : [clé, type, recto, verso]. Ne jamais changer une clé : la progression en dépend. */
 (window.CARTES=window.CARTES||{}).m07=[
  ["001", "def", "Que vaut \\(|z|^2\\) en fonction de \\(z\\) et \\(\\overline z\\) ?", "\\(z\\overline z\\)"],
- ["002", "def", "Exprimer \\(\\operatorname{Re}(z)\\) et \\(\\operatorname{Im}(z)\\) avec \\(z\\) et \\(\\overline z\\).", "\\(\\operatorname{Re}(z)=\\dfrac{z+\\overline z}2\\)<br>\\(\\operatorname{Im}(z)=\\dfrac{z-\\overline z}{2i}\\)"],
+ ["002", "def", "Exprimer \\(\\operatorname{Re}(z)\\) et \\(\\operatorname{Im}(z)\\) avec \\(z\\) et \\(\\overline z\\).", "\\(\\begin{gathered}\\operatorname{Re}(z)=\\dfrac{z+\\overline z}2\\\\[.5em]\\operatorname{Im}(z)=\\dfrac{z-\\overline z}{2i}\\end{gathered}\\)"],
  ["003", "thm", "À quelle condition sur \\(\\overline z\\) le complexe \\(z\\) est-il réel ?", "\\(\\overline z=z\\)"],
  ["004", "thm", "Développer \\(|z+z'|^2\\).", "\\(|z|^2+2\\operatorname{Re}(z\\overline{z'})+|z'|^2\\)"],
  ["005", "thm", "\\(z\\) et \\(z'\\) sont non nuls. Quand a-t-on \\(|z+z'|=|z|+|z'|\\) ?", "Quand \\(z'=\\lambda z\\) avec \\(\\lambda\\gt 0\\) : ils ont le même argument modulo \\(2\\pi\\)."],
- ["006", "def", "Écrire les formules d’Euler pour \\(\\cos\\theta\\) et \\(\\sin\\theta\\).", "\\(\\cos\\theta=\\dfrac{e^{i\\theta}+e^{-i\\theta}}2\\)<br>\\(\\sin\\theta=\\dfrac{e^{i\\theta}-e^{-i\\theta}}{2i}\\)"],
+ ["006", "def", "Écrire les formules d’Euler pour \\(\\cos\\theta\\) et \\(\\sin\\theta\\).", "\\(\\begin{gathered}\\cos\\theta=\\dfrac{e^{i\\theta}+e^{-i\\theta}}2\\\\[.5em]\\sin\\theta=\\dfrac{e^{i\\theta}-e^{-i\\theta}}{2i}\\end{gathered}\\)"],
  ["007", "thm", "Énoncer la formule de Moivre.", "\\((\\cos\\theta+i\\sin\\theta)^n\\)<br>\\(=\\cos(n\\theta)+i\\sin(n\\theta)\\), pour \\(n\\in\\mathbb Z\\)"],
  ["008", "thm", "Factoriser \\(1+e^{i\\theta}\\) par l’angle moitié.", "\\(2\\cos\\left(\\dfrac\\theta2\\right)e^{i\\theta/2}\\)"],
  ["009", "thm", "Factoriser \\(1-e^{i\\theta}\\) par l’angle moitié.", "\\(-2i\\sin\\left(\\dfrac\\theta2\\right)e^{i\\theta/2}\\)"],

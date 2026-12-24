@@ -71,7 +71,7 @@ label{display:block;font-size:13px;color:var(--mute)}
 .q{font-size:clamp(24px,5vw,34px);font-weight:700;line-height:1.15;margin:8px 0 14px}
 .kprog{display:flex;align-items:center;gap:12px;margin:14px 4px 10px;font-size:14px;color:var(--mute)}.kprog .bar{flex:1;margin:0}
 .kcard{min-height:280px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:20px;line-height:1.6;padding:26px 20px;overflow-wrap:anywhere}.kcard[role=button]{cursor:pointer}.kcard:focus:not(:focus-visible){outline:none}
-.kcard small{font-size:.8em;color:var(--mute)}.kcard .katex{font-size:1.1em;white-space:nowrap}.kcard ol{display:inline-block;text-align:left;margin:4px 0 0;padding-left:1.3em}.kch{margin-bottom:14px}.kend{min-height:180px}
+.kcard small{font-size:.8em;color:var(--mute)}.kcard .katex{font-size:1.1em;white-space:nowrap}.kcard ol{display:inline-block;box-sizing:border-box;max-width:100%;text-align:left;margin:4px 0 0;padding-left:1.3em}.kch{margin-bottom:14px}.kend{min-height:180px}
 .kb{border-top:1px solid var(--gold,#f2c14e);margin-top:22px;padding-top:22px}
 .kfs{min-height:40px;padding:8px 14px;display:flex;align-items:center;gap:8px;flex:none;font-size:14px;color:var(--gold,#f2c14e)!important}
 /* Révision en plein écran : la carte prend tout l'écran, le reste est masqué */
@@ -988,7 +988,7 @@ const planBox=(t,sub)=>{const d=new Date(Date.now()+86400000),v=d.toISOString().
  return `<details class="glass card plan"><summary>Planifier une révision</summary><div class="planf"><label>Jour<input id="pdate" type="date" value="${v}"></label><label>Heure<input id="ptime" type="time" value="18:00"></label><label>Durée<select id="pdur"><option value="30">30 min</option><option value="60" selected>1 h</option><option value="90">1 h 30</option><option value="120">2 h</option></select></label></div><button id="pcal" data-t="${esc(t)}" data-s="${esc(sub)}">Ajouter au Calendrier</button></details>`};
 /* =============== Cartes de révision =============== */
 /* Nombre de cartes par chapitre ; le contenu est dans cartes/<chapitre>.js. Progression : S.cartes['m01-001']={ch,box,due,err,at} */
-const CARTN={m01:14};
+const CARTN={m00:21,m01:28,m02:30,m03:30,m04:32,m05:37,m06:31,m07:31,m08:31,m09:31,m10:33,m11:31,m12:30,m13:31,m14:21,m15:26,m16:30,m17:33,m18:27,m19:33,m20:31,m21:35,m22:28,m23:23,m24:23,m25:28,m26:29,m27:31,m28:26,m29:25};
 const K={key:'',q:null,n:0,ok:0,shown:false,free:false,fail:{}};
 const cardsDue=ch=>Object.entries(S.cartes).filter(([,v])=>v&&v.due<=today()&&CARTN[v.ch]&&(!ch||v.ch===ch)).map(([id])=>id);
 const cardGet=id=>{const ch=id.slice(0,id.lastIndexOf('-')),c=(window.CARTES?.[ch]||[]).find(x=>ch+'-'+x[0]===id);return c&&{ch,f:c[2],b:c[3]}};
@@ -1042,6 +1042,10 @@ V.chapter=id=>{
 let EX=null;
 const LEVEL=['une application directe du cours, courte','un exercice classique de colle de MPSI, niveau moyen','un exercice difficile de niveau concours','un problème de DS en 4 à 6 questions enchaînées'];
 const renderMath=el=>{try{window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}};
+/* Une formule plus large que la carte est réduite, sans jamais être coupée. */
+const cardFit=el=>el.querySelectorAll('.katex').forEach(k=>{k.style.fontSize='';const b=k.closest('li,.kf,.kb').clientWidth,w=k.offsetWidth;if(b&&w>b)k.style.fontSize=(parseFloat(getComputedStyle(k).fontSize)*b/w*.98).toFixed(2)+'px'});
+addEventListener('resize',()=>app.querySelectorAll('.kf,.kb').forEach(cardFit));
+document.fonts?.addEventListener?.('loadingdone',()=>app.querySelectorAll('.kf,.kb').forEach(cardFit));
 const mathBox=(txt)=>{const d=document.createElement('div');d.className='math';d.textContent=txt;renderMath(d);return d};
 async function genExo(lv){
  const [k,c]=findCh(R.id);const box=$('#exo');if(!box)return;
@@ -1337,7 +1341,7 @@ const RECENT=()=>{try{return JSON.parse(localStorage.getItem('prepa-recent')||'[
 const pushRecent=(h,t,sub)=>{try{const r=RECENT().filter(x=>x.h!==h);r.unshift({h,t,s:sub});localStorage.setItem('prepa-recent',JSON.stringify(r.slice(0,6)))}catch(e){}};
 const render=()=>{const p=parse();try{if(p.v==='doc'){const d=docGet(p.id);if(d)pushRecent(location.hash,d.t,d.s||'')}else if(p.v==='chapter'){const [k,c]=findCh(p.id);if(c)pushRecent(location.hash,c.t,SUB[k].n)}}catch(e){}if(p.v==='chapter'&&p.id!==R.id){R={...p,tab:TABM[p.id]||'cours'};EX=null}else if(p.v!==R.v||p.k!==R.k)R={...p};
  const nv=p.v+(p.id||p.k||'');try{sessionStorage.setItem('prepa-last',JSON.stringify({h:location.hash,t:Date.now()}))}catch(e){}if(p.v!=='doc'){render.back=location.hash||'#accueil';if(document.body.classList.contains('imm'))immersive(false)}if(p.v==='doc'&&render.last===nv&&$('#pdfv')){drawDock('matieres');return}keepSegs(()=>{app.innerHTML=p.v==='subject'?V.subject(p.k):p.v==='chapter'?V.chapter(p.id):p.v==='doc'?V.doc(p.id):V[p.v]()});try{const o=JSON.parse(sessionStorage.getItem('prepa-fold')||'{}');app.querySelectorAll('.fold').forEach(d=>{if(o[d.dataset.f])d.open=true})}catch(e){}if(p.v==='doc'){openPdf(p.id);try{if(sessionStorage.getItem('prepa-imm')&&!document.body.classList.contains('imm'))immersive(true)}catch(e){}if(DLS&&$('#pdl'))$('#pdl').hidden=false}if(nv!==render.last){app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');render.last=nv}
- drawDock(['subject','chapter','doc','langues','francais','dsblanc'].includes(p.v)?'matieres':['stats','erreurs','reglages','cartes'].includes(p.v)?'accueil':p.v);drawSide(p);app.dataset.v=p.v;app.querySelectorAll('.kf,.kb').forEach(renderMath);if(!app.querySelector('.kwrap'))document.body.classList.remove('kfull');if(p.v==='dsblanc')dbTick();
+ drawDock(['subject','chapter','doc','langues','francais','dsblanc'].includes(p.v)?'matieres':['stats','erreurs','reglages','cartes'].includes(p.v)?'accueil':p.v);drawSide(p);app.dataset.v=p.v;app.querySelectorAll('.kf,.kb').forEach(e=>{renderMath(e);cardFit(e)});if(!app.querySelector('.kwrap'))document.body.classList.remove('kfull');if(p.v==='dsblanc')dbTick();
  if(p.v==='chapter'&&EX&&EX.ch===p.id&&$('#exo'))showExo(EX.step||0);
  if(p.v==='langues'&&L.tab==='quiz'&&!L.shown)$('#qa')?.focus({preventScroll:true});
 };
