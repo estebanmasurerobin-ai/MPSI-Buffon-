@@ -24,19 +24,18 @@ struct VueAujourdhui: View {
     var progres: Double { d.objectif == 0 ? 0 : min(1, Double(d.faitsAujourdhui) / Double(d.objectif)) }
 
     var body: some View {
-        switch famille {
-        case .accessoryCircular:
-            Gauge(value: progres) { Text("◆") } currentValueLabel: { Text("\(d.faitsAujourdhui)") }
-                .gaugeStyle(.accessoryCircularCapacity)
-        case .accessoryInline:
+        switch Forme(famille) {
+        case .rond:
+            JaugeRonde(valeur: progres, texte: "\(d.faitsAujourdhui)")
+        case .ligne:
             Text("◆ \(d.faitsAujourdhui)/\(d.objectif) · \(d.serie) j")
-        case .accessoryRectangular:
+        case .rect:
             VStack(alignment: .leading) {
                 Text("Prépa MPSI").font(.headline)
                 Text("\(d.faitsAujourdhui)/\(d.objectif) aujourd’hui")
                 Text("\(d.aFaire) à faire · \(d.serie) j d’affilée").foregroundStyle(.secondary)
             }
-        case .systemSmall:
+        case .petit:
             VStack(alignment: .leading, spacing: 6) {
                 Etiquette("AUJOURD’HUI")
                 HStack(alignment: .firstTextBaseline, spacing: 2) {
@@ -77,7 +76,7 @@ struct VueVocab: View {
     let d: Instantane
     var body: some View {
         if let m = d.motsDus.first {
-            if famille == .accessoryRectangular {
+            if Forme(famille) == .rect {
                 VStack(alignment: .leading) {
                     Text(m.mot).font(.headline)
                     Text(m.fr).foregroundStyle(.secondary)
@@ -110,7 +109,7 @@ struct VueCitation: View {
     let d: Instantane
     var body: some View {
         if let c = d.citationDuJour {
-            if famille == .accessoryRectangular {
+            if Forme(famille) == .rect {
                 VStack(alignment: .leading) {
                     Text("« \(c.texte) »").lineLimit(2)
                     Text(c.auteur).foregroundStyle(.secondary)
@@ -199,7 +198,7 @@ struct WidgetAujourdhui: Widget {
         .configurationDisplayName("Aujourd’hui")
         .description("Ton objectif, ta série et ce qu’il reste à faire.")
         .supportedFamilies(familles([.systemSmall, .systemMedium, .systemLarge, .systemExtraLarge],
-                                    verrou: [.accessoryCircular, .accessoryRectangular, .accessoryInline]))
+                                    verrou: [.rond, .rect, .ligne]))
     }
 }
 struct WidgetVocab: Widget {
@@ -209,7 +208,7 @@ struct WidgetVocab: Widget {
         }
         .configurationDisplayName("Vocabulaire")
         .description("Révise un mot sans ouvrir l’appli.")
-        .supportedFamilies(familles([.systemSmall, .systemMedium], verrou: [.accessoryRectangular]))
+        .supportedFamilies(familles([.systemSmall, .systemMedium], verrou: [.rect]))
     }
 }
 struct WidgetCitation: Widget {
@@ -219,7 +218,7 @@ struct WidgetCitation: Widget {
         }
         .configurationDisplayName("Citation du jour")
         .description("Une citation de ton thème de français-philo.")
-        .supportedFamilies(familles([.systemMedium, .systemLarge], verrou: [.accessoryRectangular]))
+        .supportedFamilies(familles([.systemMedium, .systemLarge], verrou: [.rect]))
     }
 }
 struct WidgetReprendre: Widget {
@@ -264,8 +263,8 @@ struct VueMatiere: View {
     let d: Instantane; let id: String
     var body: some View {
         let m = d.matieres.first { $0.id == id } ?? Matiere(id: id, nom: id.capitalized, faits: 0, total: 0, symbole: "book")
-        if famille == .accessoryCircular {
-            ZStack { AccessoryWidgetBackground(); Image(systemName: m.symbole).font(.title2) }
+        if Forme(famille) == .rond {
+            FondRond { Image(systemName: m.symbole).font(.title2) }
         } else {
             VStack(alignment: .leading, spacing: 6) {
                 Image(systemName: m.symbole).font(.system(size: 18, weight: .light)).foregroundStyle(Charte.or).frame(width: 40, height: 40).overlay(Circle().stroke(Charte.or.opacity(0.45), lineWidth: 1))
@@ -316,7 +315,7 @@ struct WidgetMatiere: Widget {
         }
         .configurationDisplayName("Une matière")
         .description("Ouvre directement la matière de ton choix.")
-        .supportedFamilies(familles([.systemSmall], verrou: [.accessoryCircular]))
+        .supportedFamilies(familles([.systemSmall], verrou: [.rond]))
     }
 }
 struct WidgetMatieres: Widget {
@@ -330,12 +329,59 @@ struct WidgetMatieres: Widget {
     }
 }
 
-// L'écran verrouillé n'existe pas sur Mac : on n'y propose que les tailles bureau.
-func familles(_ base: [WidgetFamily], verrou: [WidgetFamily]) -> [WidgetFamily] {
-    #if os(macOS)
-    return base
+// Éléments de l'écran verrouillé, seulement sur iPhone et iPad.
+struct JaugeRonde: View {
+    let valeur: Double; let texte: String
+    var body: some View {
+        #if os(iOS)
+        Gauge(value: valeur) { Text("◆") } currentValueLabel: { Text(texte) }
+            .gaugeStyle(.accessoryCircularCapacity)
+        #else
+        Text(texte)
+        #endif
+    }
+}
+struct FondRond<C: View>: View {
+    @ViewBuilder let contenu: () -> C
+    var body: some View {
+        #if os(iOS)
+        ZStack { AccessoryWidgetBackground(); contenu() }
+        #else
+        contenu()
+        #endif
+    }
+}
+
+// L'écran verrouillé n'existe pas sur Mac : les tailles « accessory » n'y sont pas déclarées du tout.
+enum Forme: Equatable {
+    case rond, rect, ligne, petit, autre
+    init(_ f: WidgetFamily) {
+        #if os(iOS)
+        switch f {
+        case .accessoryCircular: self = .rond
+        case .accessoryRectangular: self = .rect
+        case .accessoryInline: self = .ligne
+        case .systemSmall: self = .petit
+        default: self = .autre
+        }
+        #else
+        self = f == .systemSmall ? .petit : .autre
+        #endif
+    }
+}
+
+func familles(_ base: [WidgetFamily], verrou: [Forme]) -> [WidgetFamily] {
+    #if os(iOS)
+    return base + verrou.compactMap { f -> WidgetFamily? in
+        switch f {
+        case .rond: return .accessoryCircular
+        case .rect: return .accessoryRectangular
+        case .ligne: return .accessoryInline
+        default: return nil
+        }
+    }
     #else
-    return base + verrou
+    return base
     #endif
 }
 
