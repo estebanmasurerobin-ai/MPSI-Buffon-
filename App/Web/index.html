@@ -484,6 +484,15 @@ button.ring .rl em{font-style:normal;color:var(--mute);font-size:12px}
 .cbtn{position:relative;display:inline-block;flex:none}
 .cbtn .btn,.cbtn button{width:auto!important;margin:0!important;white-space:nowrap}
 .cbtn .csel{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+
+/* iPad natif : le contenu commence sous la barre d'état (heure, date, nom de l'app), avec de l'air */
+html[data-native=ipad] body:not(.kfull) #app{padding-top:calc(max(env(safe-area-inset-top,0px),24px) + 44px)!important}
+html[data-native=mac] body:not(.kfull) #app{padding-top:48px!important}
+[data-v=accueil] .dhead .sub{margin-left:0}
+.agnav{display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:12px;align-items:center}
+button.agb0{flex:none!important;width:34px!important;height:34px!important}
+button.agb0{display:grid!important;place-items:center}
+button.agb0 svg{width:16px;height:16px;display:block}
 </style>
 </head>
 <body>
@@ -1117,9 +1126,9 @@ const agendaHTML=()=>{if(!NAT)return '';if(!AG)return `<h2>À venir</h2><div cla
  const ev=(AG.evenements||[]).filter(e=>!SET.cshow||!e.cal||SET.cshow.includes(e.cal)).slice(0,4);const jour=d=>{const x=new Date(d),t=new Date();t.setHours(0,0,0,0);const k=Math.round((new Date(x).setHours(0,0,0,0)-t)/864e5);return k===0?'Aujourd’hui':k===1?'Demain':x.toLocaleDateString('fr-FR',k<7?{weekday:'long'}:{weekday:'long',day:'numeric',month:'long'})};
  const all=(AG.evenements||[]).filter(e=>new Date(e.f).getTime()>Date.now()&&(!SET.cshow||!e.cal||SET.cshow.includes(e.cal))),ymdD=d=>new Date(d).toDateString();
  if(document.documentElement.dataset.dev!=='iphone'){
-  const days=[...new Set(all.filter(e=>!e.j).map(e=>ymdD(e.d)))];AGI=Math.max(0,Math.min(AGI,days.length-1));const dk=days[AGI],jl=all.filter(e=>!e.j&&ymdD(e.d)===dk);
-  const nav=days.length>1?`<span class="agnav"><button class="agb0" data-agi="${AGI-1}" ${AGI?'':'disabled'} aria-label="Jour précédent">‹</button><button class="agb0" data-agi="${AGI+1}" ${AGI<days.length-1?'':'disabled'} aria-label="Jour suivant">›</button></span>`:'';
-  let h=`<h2 class="agh"><span>${jl.length?jour(jl[0].d):'Emploi du temps'}</span>${nav}</h2>${jl.length?`<div class="agd">${jl.map(e=>`<div class="agb" style="--c:${esc(e.c||'#f2c14e')}"><b>${hm(e.d)}</b><span class="t">${esc(e.t)}</span>${e.lieu?`<span class="s">${esc(e.lieu)}</span>`:''}</div>`).join('')}</div>`:'<div class="list glass"><div class="row"><span class="tx"><span class="t">Rien de prévu</span></span></div></div>'}`;
+  const days=[...new Set(all.map(e=>ymdD(Math.max(e.d,Date.now()))))];AGI=Math.max(0,Math.min(AGI,days.length-1));const dk=days[AGI],jl=all.filter(e=>ymdD(Math.max(e.d,Date.now()))===dk);
+  const nav=days.length>1?`<span class="agnav"><button class="agb0" data-agi="${AGI-1}" ${AGI?'':'disabled'} aria-label="Jour précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="agb0" data-agi="${AGI+1}" ${AGI<days.length-1?'':'disabled'} aria-label="Jour suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></span>`:'';
+  let h=`<h2 class="agh"><span>${jl.length?jour(Math.max(jl[0].d,Date.now())):'Emploi du temps'}</span>${nav}</h2>${jl.length?`<div class="agd">${jl.map(e=>`<div class="agb" style="--c:${esc(e.c||'#f2c14e')}"><b>${e.j?'Journée':hm(e.d)}</b><span class="t">${esc(e.t)}</span>${e.lieu?`<span class="s">${esc(e.lieu)}</span>`:''}</div>`).join('')}</div>`:'<div class="list glass"><div class="row"><span class="tx"><span class="t">Rien de prévu</span></span></div></div>'}`;
   const rest=all.filter(e=>!jl.includes(e));if(rest.length)h+=`<div class="list glass agr scr">${rest.map(e=>`<div class="row"><span class="evc" style="background:${esc(e.c||'#f2c14e')}"></span><span class="tx"><span class="t">${esc(e.t)}</span><br><span class="s">${jour(e.d)}${e.j?'':' · '+hm(e.d)}${e.lieu?' · '+esc(e.lieu):''}</span></span></div>`).join('')}</div>`;
   for(const [nom,l] of Object.entries(AG.listes||{}))if(l.length)h+=`<h2>${esc(nom)}</h2><div class="list glass scr">${l.map(r=>`<div class="row"><button class="chk" data-rid="${esc(r.id)}" aria-label="Terminé"></button><span class="tx"><span class="t">${esc(r.t)}</span>${r.d?`<br><span class="s">${new Date(r.d).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}</span>`:''}</span></div>`).join('')}</div>`;return h}
  let h=`<h2>À venir</h2><div class="list glass">${ev.length?ev.map(e=>`<div class="row"><span class="evc" style="background:${esc(e.c||'#f2c14e')}"></span><span class="tx"><span class="t">${esc(e.t)}</span><br><span class="s">${jour(e.d)}${e.j?'':' · '+hm(e.d)+' – '+hm(e.f)}${e.lieu?' · '+esc(e.lieu):''}</span></span></div>`).join(''):'<div class="row"><span class="tx"><span class="t">Rien de prévu</span></span></div>'}</div>`;
