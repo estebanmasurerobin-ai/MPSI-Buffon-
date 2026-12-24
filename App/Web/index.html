@@ -493,6 +493,18 @@ html[data-native=mac] body:not(.kfull) #app{padding-top:48px!important}
 button.agb0{flex:none!important;width:34px!important;height:34px!important}
 button.agb0{display:grid!important;place-items:center}
 button.agb0 svg{width:16px;height:16px;display:block}
+.bmsrc{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:980px}.bmsrc .sub{margin:0}
+a.bmw{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(242,193,78,.35);display:flex;align-items:center;justify-content:center;color:#f2c14e}
+.bmv{max-width:980px;margin:26px 0 120px}.bmv .bmp{font:500 26px/1.2 var(--serif);margin:40px 0 16px;padding:0;border:0}.bmv .bmp::after{display:none}
+.bmx{background:#0f1f38;border:1px solid rgba(242,193,78,.14);border-radius:22px;padding:26px 30px 18px;margin:0 0 22px;scroll-margin-top:24px}
+.bmh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}.bmh h3{font:500 23px/1.3 var(--serif);margin:0}.bmh h3 span{color:#f2c14e;margin-right:10px}
+.bmd{display:inline-flex;gap:5px;flex:none}.bmd i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.14)}.bmd i.on{background:#f2c14e}
+.bmen,.bmin{font-size:17px;line-height:1.55;overflow-x:auto;overflow-y:hidden}.bmen ol,.bmin ol,.bmen ul,.bmin ul{margin:8px 0 4px;padding-left:24px}.bmen li,.bmin li{margin:6px 0}.bmen img,.bmin img{max-width:100%;background:#fff;border-radius:8px}.bmen a,.bmin a{color:#f2c14e}
+.bmf{border-top:1px solid rgba(142,155,180,.16);margin-top:16px}.bmf summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:14px 0 6px;font-weight:600;color:#f2c14e;font-size:16px}
+.bmf summary::-webkit-details-marker{display:none}.bmf summary::after{content:"";width:9px;height:9px;border-right:2px solid #f2c14e;border-bottom:2px solid #f2c14e;transform:rotate(45deg);transition:transform .2s;margin-right:6px}.bmf[open] summary::after{transform:rotate(225deg)}.bmin{padding:6px 0 12px;color:#dfe5ef}
+.bma{display:flex;justify-content:center;gap:12px;margin-top:18px}.bmx .bma button{font:600 15px 'IBM Plex Sans',system-ui,sans-serif!important;width:140px!important;min-height:0!important;padding:10px 0!important;margin:0!important;border-radius:999px!important;border:0!important;background:rgba(242,193,78,.14)!important;color:#f2c14e!important;box-shadow:none!important}
+.bmx .bma button.on{background:#f2c14e!important;color:#0a1628!important}
+@media (max-width:640px){.bmx{padding:20px 18px 14px}.bmen,.bmin{font-size:16px}}
 </style>
 </head>
 <body>
@@ -839,10 +851,43 @@ const DOCREG={};const docId=f=>f.replace(/^docs\//,'').replace(/\.pdf$/i,'').rep
 const reg=(t,f,s,ch,u)=>{const id=docId(f);DOCREG[id]={t,f,s,ch,u};return id};
 const COMPASS='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m15.5 8.5-2 5-5 2 2-5z" fill="currentColor" fill-opacity=".35"/></svg>';
 const docRow=(x,col)=>{if(x.mine)return mineRow(x,col);if(x.nb&&NAT)return `<div class="row lk" style="--c:${col}"><a class="cover" href="#nb-${encodeURIComponent(x.nb)}" aria-label="${esc(x.t)}"></a><span class="ic">PY</span><span class="tx"><span class="t">${esc(x.t)}</span><br><span class="s">Quentin Fortier</span></span><span class="chev">›</span></div>`;const lf=x.f||LOCF[x.u],lf2=x.u2&&LOCF[x.u2],sn=srcName(x.u)||x.s||'';const cor=x.c||x.l2==='Corrigé'||x.l2==='Correction';
- const h=lf?'#doc-'+reg(x.t,lf,sn,R.id,x.u):esc(x.u),h2=x.u2?(lf2?'#doc-'+reg(x.t+' · '+(x.l2||'Corrigé'),lf2,sn,R.id,x.u2):esc(x.u2)):'';
- return `<div class="row lk" style="--c:${col}"><a class="cover" href="${h}"${lf?'':' rel="noopener"'} aria-label="${esc(x.t)}"></a><span class="ic">${cor?'✓':/\.pdf$/.test(x.u)||lf?'PDF':'↗'}</span><span class="tx"><span class="t">${esc(x.t)}</span><br><span class="s">${esc(sn)}${cor?' · avec correction':x.u2?' · avec indications':''}</span></span>${x.u2?`<a class="btn g up" style="min-height:36px;padding:6px 12px;font-size:14px" href="${h2}"${lf2?'':' rel="noopener"'}>${esc(x.l2||'Corrigé')}</a>`:''}${/^https?:/.test(x.u||'')?`<a class="web up" href="${esc(x.u)}" rel="noopener" aria-label="Ouvrir sur le web">${COMPASS}</a>`:''}${lf?'<span class="chev">›</span>':''}</div>`};
+ const bh=lf?'':bmHref(x.u),bmi=bh&&bh!==x.u;const h=lf?'#doc-'+reg(x.t,lf,sn,R.id,x.u):bmi?bh:esc(x.u),h2=x.u2?(lf2?'#doc-'+reg(x.t+' · '+(x.l2||'Corrigé'),lf2,sn,R.id,x.u2):esc(x.u2)):'';
+ return `<div class="row lk" style="--c:${col}"><a class="cover" href="${h}"${lf?'':' rel="noopener"'} aria-label="${esc(x.t)}"></a><span class="ic">${cor?'✓':/\.pdf$/.test(x.u)||lf?'PDF':'↗'}</span><span class="tx"><span class="t">${esc(x.t)}</span><br><span class="s">${esc(sn)}${cor?' · avec correction':x.u2?' · avec indications':''}</span></span>${x.u2?`<a class="btn g up" style="min-height:36px;padding:6px 12px;font-size:14px" href="${h2}"${lf2?'':' rel="noopener"'}>${esc(x.l2||'Corrigé')}</a>`:''}${/^https?:/.test(x.u||'')?`<a class="web up" href="${esc(x.u)}" rel="noopener" aria-label="Ouvrir sur le web">${COMPASS}</a>`:''}${lf||bmi?'<span class="chev">›</span>':''}</div>`};
 const docList=(a,col,empty)=>{const seen=new Set();a=a.filter(x=>{const k=x.mine?x.id:(x.u||x.f||x.t);if(seen.has(k))return false;seen.add(k);return true});return docList0(a,col,empty)};const docList0=(a,col,empty)=>a.length?`<div class="list glass">${a.map(x=>docRow(x,col)).join('')}</div>`:`<div class="glass card note">${empty}</div>`;
 const findCh=id=>{for(const k in SUB){const c=SUB[k].ch.find(x=>x.id===id);if(c)return [k,c]}return []};
+
+/* =============== Lecteur BibMath (app native : feuille chargée par l'appareil, gardée hors ligne) =============== */
+const BMRE=/bibmath\.net\/ressources\/index\.php\?action=affiche&quoi=mpsi\/(feuillesexo|colles|oraux)\/(\w+)&type=fexo(?:#exo-(\d+))?/;
+const bmHref=u=>{const m=NAT&&(u||'').match(BMRE);return m?'#bm-'+m[1]+'/'+m[2]+(m[3]?'~'+m[3]:''):u};
+const bmUrl=id=>BMB+id.split('~')[0]+'&type=fexo';
+const bmInfo=id=>{const [typ,code]=id.split('~')[0].split('/');const r=MCH.find(r=>r[3].some(b=>b[0]===code));return {typ,code,ch:r?r[0]:'',cht:r?r[1]:'',l:r&&r[3].length>1?r[3].find(b=>b[0]===code)[1]:''}};
+const bmAll=()=>{const out=[];for(const r of MCH)for(const [code] of r[3])for(const typ of ['feuillesexo','colles','oraux'])if(BMI[code+'/'+typ])out.push(BMB+typ+'/'+code+'&type=fexo');return out};
+const bmMacros=txt=>{const M={},re=/\\(?:re)?newcommand\s*\{?\\(\w+)\}?\s*(?:\[\d\])?\s*\{/g,re2=/\\DeclareMathOperator\*?\s*\{\\(\w+)\}\s*\{([^}]*)\}/g;let m;
+ while((m=re.exec(txt))){let d=1,j=re.lastIndex;const a=j;while(j<txt.length&&d){const ch=txt[j];if(ch==='\\'){j+=2;continue}if(ch==='{')d++;else if(ch==='}')d--;j++}M['\\'+m[1]]=txt.slice(a,j-1);re.lastIndex=j}
+ while((m=re2.exec(txt)))M['\\'+m[1]]='\\operatorname{'+m[2]+'}';return M};
+const bmParse=html=>{html=html.replace(/\\begin\{eqnarray\*?\}([\s\S]*?)\\end\{eqnarray\*?\}/g,(m,b)=>'\\[\\begin{array}{rcl}'+b.replace(/\\(nonumber|notag)\b/g,'')+'\\end{array}\\]');const doc=new DOMParser().parseFromString(html,'text/html'),base='https://www.bibmath.net/ressources/index.php';
+ const mac=bmMacros([...doc.querySelectorAll('div[style*="display:none"]')].map(d=>d.textContent).join(' '));
+ const clean=el=>{if(!el)return '';el.querySelectorAll('script,style,iframe,object,embed,form,input,button,link,meta').forEach(x=>x.remove());
+  el.querySelectorAll('*').forEach(x=>{for(const a of [...x.attributes])if(/^on/i.test(a.name)||['id','style','class','title'].includes(a.name))x.removeAttribute(a.name);
+   if(x.tagName==='IMG'){try{x.setAttribute('src',new URL(x.getAttribute('src')||'',base).href)}catch(e){}x.setAttribute('loading','lazy');x.setAttribute('alt','')}
+   if(x.tagName==='A'){const h=x.getAttribute('href')||'';if(/^javascript:/i.test(h)||!h)x.removeAttribute('href');else{try{x.setAttribute('href',bmHref(new URL(h,base).href))}catch(e){x.removeAttribute('href')}}}});return el.innerHTML.trim()};
+ const items=[];doc.querySelectorAll('.titrepartie,.exo').forEach(e=>{if(e.classList.contains('titrepartie')){items.push({p:e.textContent.trim()});return}
+  const n=+(e.id||'').replace('exo-','')||items.filter(x=>!x.p).length+1,te=e.querySelector('.titreexo');let st=0,t='';
+  if(te){const m=te.innerHTML.match(/rating:\s*(\d)/);st=m?+m[1]:0;te.querySelectorAll('script,a,span').forEach(x=>x.remove());t=te.textContent.replace(/\s+/g,' ').replace(/^[\s\-–]+/,'').trim()}
+  const inn=c=>clean(e.querySelector('.'+c+' .inner'));items.push({n,st,t,en:inn('enonce'),ind:inn('indication'),cor:inn('corrige')})});
+ return {mac,items}};
+const BMC={};
+const bmHTML=(d,key)=>{const [typ,code]=key.split('/'),ch=bmInfo(key).ch;return d.items.map(x=>{if(x.p)return `<h2 class="bmp">${esc(x.p)}</h2>`;const k=code+'-'+typ+'-'+x.n,r=S.exos[k];
+ return `<section class="bmx" id="bmx-${x.n}"><div class="bmh"><h3><span>${x.n}</span>${esc(x.t||'Exercice')}</h3>${x.st?`<span class="bmd" aria-label="Difficulté ${x.st} sur 5">${[1,2,3,4,5].map(i=>`<i${i<=x.st?' class="on"':''}></i>`).join('')}</span>`:''}</div>
+ <div class="bmen">${x.en}</div>${x.ind?`<details class="bmf"><summary>Indication</summary><div class="bmin">${x.ind}</div></details>`:''}${x.cor?`<details class="bmf"><summary>Corrigé</summary><div class="bmin">${x.cor}</div></details>`:''}
+ <div class="bma"><button class="${!r||r.ok?'on':''}" data-bmr="${k}|${ch}|1|${x.n}">${r&&r.ok?'Réussi':'Je l’ai réussi'}</button><button class="${r&&!r.ok?'on':''}" data-bmr="${k}|${ch}|0|${x.n}">À revoir</button></div></section>`}).join('')};
+const vBm=()=>{const id=parse().id,i=bmInfo(id);setSky(SUB.maths.c);setTimeout(()=>openBm(id),0);
+ return `<a class="back" href="${i.ch?'#c-'+i.ch:'#s-maths'}">‹ ${esc(i.cht||'Maths')}</a><h1>${esc(KIND[i.typ]||'Exercices')}</h1><div class="bmsrc"><span class="sub">BibMath${i.l?' · '+esc(i.l):''}</span><a class="bmw" href="${esc(bmUrl(id))}" rel="noopener" aria-label="Ouvrir sur le web">${COMPASS}</a></div><div id="bmv" class="bmv"><div class="glass card note">Ouverture…</div></div>`};
+async function openBm(id){const box=$('#bmv');if(!box)return;const key=id.split('~')[0],n=+(id.split('~')[1]||0);
+ try{let d=BMC[key];if(!d){const r=await fetch('prepa-app://app/doc?u='+encodeURIComponent(bmUrl(id)));if(!r.ok)throw 0;d=bmParse(await r.text());if(!d.items.length)throw 0;BMC[key]=d}
+  if(!$('#bmv'))return;box.innerHTML=bmHTML(d,key);renderMath(box,{...d.mac});
+  if(n){const e=document.getElementById('bmx-'+n);if(e)setTimeout(()=>e.scrollIntoView({block:'start'}),60)}}
+ catch(e){box.innerHTML='<div class="glass card note">Pas encore sur l’appareil : connecte-toi une fois pour l’ouvrir.</div>'}}
 
 /* =============== Tirage au hasard parmi les exercices enregistrés =============== */
 const STARS=n=>'★'.repeat(n)+'☆'.repeat(5-n);
@@ -870,7 +915,7 @@ const drawBox=(ids,label)=>{const p=exPool(ids);if(!p.length)return '';
  ${c?`<div class="pick"><div class="note">${ids.length>1?esc(chT)+' · ':''}${KIND[c.typ]} · ${esc(c.sec)}</div>
  <div class="q" style="margin:6px 0 2px">Exercice ${c.n} <span class="stars" title="Difficulté ${c.st}/5">${STARS(c.st)}</span></div>
  ${S.exos[c.key]?`<p class="note">Déjà tenté le ${esc(S.exos[c.key].at)} : ${S.exos[c.key].ok?'réussi':'raté'}.</p>`:''}
- <div class="acts" style="margin-top:10px"><a class="btn" href="${esc(c.u)}" rel="noopener" id="dopen">Ouvrir l’énoncé et le corrigé ↗</a></div>
+ <div class="acts" style="margin-top:10px"><a class="btn" href="${esc(bmHref(c.u))}" rel="noopener" id="dopen">${NAT?'Ouvrir l’exercice':'Ouvrir l’énoncé et le corrigé ↗'}</a></div>
  <div class="acts" style="margin-top:6px"><span class="note">Chrono :</span>${[10,20,30].map(m=>`<button class="g" style="min-height:36px;padding:6px 12px;font-size:14px" data-chrono="${m}">${m} min</button>`).join('')}<b id="chrono" style="font-size:22px;font-variant-numeric:tabular-nums"></b></div>
  <div class="acts"><button data-dres="1">Réussi</button><button class="r" data-dres="0">Raté</button></div></div>`:''}</div>`};
 
@@ -885,7 +930,7 @@ const vDS=()=>{setSky(SUB.maths.c);const it=DB.items;
  if(!it)return head+`<div class="glass card"><label>Durée<select id="dbdur" style="width:auto">${[[60,'1 h · 3 exercices'],[120,'2 h · 4 exercices'],[240,'4 h · 5 exercices']].map(([v,l])=>`<option value="${v}"${DB.dur==v?' selected':''}>${l}</option>`).join('')}</select></label><div class="acts" style="margin-top:12px"><button id="dbgo">Commencer</button></div></div>`;
  const done=Object.keys(DB.res).length,ok=Object.values(DB.res).filter(Boolean).length;
  return head+`<div class="glass card" style="text-align:center"><div class="note">Temps restant</div><b id="dbchrono" style="font-size:44px;font-variant-numeric:tabular-nums">--:--</b></div>
- <div class="list glass" style="margin-top:14px">${it.map((x,i)=>`<div class="row" style="align-items:flex-start"><span class="ic">${i+1}</span><span class="tx"><span class="t">${esc(maths.find(c=>c.id===x.ch).t)} · exercice ${x.n}</span> <span class="stars">${STARS(x.st)}</span><br><span class="s">${esc(x.sec)}</span><div class="acts" style="margin-top:8px"><a class="btn g" style="min-height:36px;padding:6px 12px;font-size:14px" href="${esc(x.u)}" rel="noopener">Énoncé et corrigé ↗</a>${x.key in DB.res?`<span class="pill">${DB.res[x.key]?'Réussi':'Raté'}</span>`:`<button style="min-height:36px;padding:6px 12px;font-size:14px" data-dbr="${i}:1">Réussi</button><button class="r" style="min-height:36px;padding:6px 12px;font-size:14px" data-dbr="${i}:0">Raté</button>`}</div></span></div>`).join('')}</div>
+ <div class="list glass" style="margin-top:14px">${it.map((x,i)=>`<div class="row" style="align-items:flex-start"><span class="ic">${i+1}</span><span class="tx"><span class="t">${esc(maths.find(c=>c.id===x.ch).t)} · exercice ${x.n}</span> <span class="stars">${STARS(x.st)}</span><br><span class="s">${esc(x.sec)}</span><div class="acts" style="margin-top:8px"><a class="btn g" style="min-height:36px;padding:6px 12px;font-size:14px" href="${esc(bmHref(x.u))}" rel="noopener">${NAT?'Énoncé et corrigé':'Énoncé et corrigé ↗'}</a>${x.key in DB.res?`<span class="pill">${DB.res[x.key]?'Réussi':'Raté'}</span>`:`<button style="min-height:36px;padding:6px 12px;font-size:14px" data-dbr="${i}:1">Réussi</button><button class="r" style="min-height:36px;padding:6px 12px;font-size:14px" data-dbr="${i}:0">Raté</button>`}</div></span></div>`).join('')}</div>
  ${done===it.length?`<div class="glass card" style="margin-top:14px"><div class="q">${ok} / ${it.length} exercices réussis</div><button id="dbnew">Nouveau DS blanc</button></div>`:`<div class="acts" style="margin-top:12px"><button class="g" id="dbnew">Abandonner et recommencer</button></div>`}`};
 const dbTick=()=>{const el=$('#dbchrono');if(!el||!DB.end)return;const s=Math.max(0,Math.round((DB.end-Date.now())/1000));el.textContent=s?String(Math.floor(s/3600))+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0'):'Posez les stylos';};
 setInterval(dbTick,1000);
@@ -910,7 +955,7 @@ const vST=()=>{setSky(SPECIAL.home);
  ${vl.length?`<h2>Vocabulaire</h2><div class="list glass">${vl.map(([l,m,n,e])=>bar(l,m,n,'#ff4f8b',m+' maîtrisés sur '+n+(e?' · '+e+' en erreur':''))).join('')}</div>`:''}
  <h2>Erreurs</h2><div class="glass card"><div class="q" style="margin:0">${erOpen} à retravailler</div><p class="note">${er.length-erOpen} comprises depuis le début.</p></div>`};
 
-const V={dsblanc:vDS,stats:vST};let R={};
+const V={dsblanc:vDS,stats:vST,bm:vBm};let R={};
 V.accueil=()=>{
  setSky(SPECIAL.home);
  const vd=Object.values(S.vocab).filter(v=>v.due<=today()).length,qd=Object.values(S.quotes).filter(q=>q.due<=today()).length,er=Object.values(S.errors).filter(e=>!e.done).length;
@@ -958,7 +1003,7 @@ V.reglages=()=>{setSky(SPECIAL.home);
  <div class="row set"><span class="tx"><span class="t">Sauvegarder mes données</span></span><button id="sexp" class="g" style="width:auto;margin:0">Exporter</button></div>
  <label class="row set"><span class="tx"><span class="t">Restaurer une sauvegarde</span></span><span class="btn g" style="width:auto;margin:0">Importer</span><input id="simp" type="file" accept="application/json,.json" hidden></label>
  ${line('Synchronisation',mode==='db'?'Activée sur tous tes appareils':'Sur cet appareil seulement','')}
- ${NAT?`<div class="row set"><span class="tx"><span class="t">Documents sur l’appareil</span></span><span id="dlst" class="note">${DLST?DLST[0]+' / '+DLST[1]:'…'}</span></div>`:''}
+ ${NAT?`<div class="row set"><span class="tx"><span class="t">Documents sur l’appareil</span></span><span id="dlst" class="note">${DLST?DLST[0]+' / '+DLST[1]:'…'}</span></div><div class="row set"><span class="tx"><span class="t">Exercices BibMath sur l’appareil</span></span>${SET.bmdl?`<span id="bmst" class="note">${BMST?BMST[0]+' / '+BMST[1]:'…'}</span>`:'<button id="bmdl" class="g" style="width:auto;margin:0">Télécharger</button>'}</div>`:''}
  ${line('Version','4.0 · '+APPV,'')}
  </div>`};
 const SETX={clear:false};
@@ -1114,9 +1159,9 @@ const blocks=html=>{const parts=html.split(/(?=<h2[ >])/);return parts[0]+`<div 
 const NAT=!!window.webkit?.messageHandlers?.prepa;
 const nat=m=>{try{window.webkit.messageHandlers.prepa.postMessage(m)}catch(e){}};
 let AG=null; // {evenements:[{t,d,f,j,lieu,c}], listes:{nom:[{id,t,d}]}, calendriers:[], listesRappels:[]}
-window.prepaNative={coches(o){setCoche(o.cle,o.choisis)},dl(n,t){DLST=[n,t];const e=document.getElementById('dlst');if(e)e.textContent=n+' / '+t},agenda(a){AG=a;if(['accueil','reglages'].includes(parse().v))render()},go(h){location.hash=h},reponses(l){for(const r of l||[]){const v=S.vocab[r.id];if(v)grade(v,r.su==='1','')}render()}};
+window.prepaNative={coches(o){setCoche(o.cle,o.choisis)},bm(n,t){BMST=[n,t];const e=document.getElementById('bmst');if(e)e.textContent=n+' / '+t},dl(n,t){DLST=[n,t];const e=document.getElementById('dlst');if(e)e.textContent=n+' / '+t},agenda(a){AG=a;if(['accueil','reglages'].includes(parse().v))render()},go(h){location.hash=h},reponses(l){for(const r of l||[]){const v=S.vocab[r.id];if(v)grade(v,r.su==='1','')}render()}};
 /* Tous les documents à garder sur l'appareil (app native) : PDF des sites et notebooks, sauf Bertault et BibMath */
-let DLST=null,AGI=0;const APPV='24 déc. 16 h 30';
+let DLST=null,BMST=null,AGI=0;const APPV='24 déc. 16 h 35';
 const allDocs=()=>{const out=new Set(),add=x=>{if(!x)return;if(x.nb){out.add(nbSrc(x.nb));return}for(const u of [x.u,x.u2]){if(!u||!/^https?:/.test(u)||/bertault|bibmath/i.test(u))continue;const m=u.match(/drive\.google\.com\/file\/d\/([^/]+)/);if(m)out.add('https://drive.usercontent.google.com/download?id='+m[1]+'&export=download');else if(/\.pdf($|\?)/i.test(u))out.add(u)}};
  for(const k in SUB){const s=SUB[k];for(const c of s.ch){for(const t of ['cours','exos','dm'])(c[t]||[]).forEach(add);for(const t of ['cours','exos'])carFor(c.id,t).forEach(add)}[].concat(s.extra||[]).forEach(e=>(e.items||[]).forEach(add));carExtra(k).forEach(([t,a])=>a.forEach(add))}
  try{(THEME.l||[]).forEach(add);LMETH.forEach(add)}catch(e){}return [...out]};
@@ -1226,7 +1271,7 @@ V.chapter=id=>{
 /* =============== Exercices générés par l'IA =============== */
 let EX=null;
 const LEVEL=['une application directe du cours, courte','un exercice classique de colle de MPSI, niveau moyen','un exercice difficile de niveau concours','un problème de DS en 4 à 6 questions enchaînées'];
-const renderMath=el=>{try{window.renderMathInElement&&renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}};
+const renderMath=(el,mac)=>{try{window.renderMathInElement&&renderMathInElement(el,{macros:mac||{},delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false},...['align*','align','gather*','gather','equation*','equation','multline*'].map(e=>({left:'\\begin{'+e+'}',right:'\\end{'+e+'}',display:true}))],throwOnError:false})}catch(e){}};
 /* Une formule plus large que la carte est réduite, sans jamais être coupée. */
 const cardFit=el=>{el.querySelectorAll('.katex').forEach(k=>{k.style.fontSize='';const b=k.closest('li,.kf,.kb').clientWidth,w=k.offsetWidth;if(b&&w>b)k.style.fontSize=(parseFloat(getComputedStyle(k).fontSize)*b/w*.98).toFixed(2)+'px'});el.querySelectorAll('pre').forEach(k=>{k.style.fontSize='';const b=k.closest('li,.kf,.kb').clientWidth,w=k.scrollWidth;if(b&&w>b)k.style.fontSize=(parseFloat(getComputedStyle(k).fontSize)*(b-22)/(w-22)*.98).toFixed(2)+'px'})};
 addEventListener('resize',()=>app.querySelectorAll('.kf,.kb').forEach(cardFit));
@@ -1530,11 +1575,11 @@ function saveScan(){
 }
 
 /* =============== Routeur et événements =============== */
-const parse=()=>{const h=(location.hash||'#'+(SET.home||'accueil')).slice(1);if(h.startsWith('s-')&&SUB[h.slice(2)])return {v:'subject',k:h.slice(2)};if(h.startsWith('c-'))return {v:'chapter',id:h.slice(2)};if(h.startsWith('doc-'))return {v:'doc',id:h.slice(4)};if(h.startsWith('nb-'))return {v:'nb',id:decodeURIComponent(h.slice(3))};if(h.startsWith('l-')){const n=decodeURIComponent(h.slice(2));const m=LANGS().find(x=>x.toLowerCase()===n);if(m&&m!==L.lang){L.lang=m;L.theme='';L.cur=null;L.shown=false}return {v:'langues'}}return {v:V[h]&&!['subject','chapter'].includes(h)?h:'accueil'}};
+const parse=()=>{const h=(location.hash||'#'+(SET.home||'accueil')).slice(1);if(h.startsWith('s-')&&SUB[h.slice(2)])return {v:'subject',k:h.slice(2)};if(h.startsWith('c-'))return {v:'chapter',id:h.slice(2)};if(h.startsWith('doc-'))return {v:'doc',id:h.slice(4)};if(h.startsWith('nb-'))return {v:'nb',id:decodeURIComponent(h.slice(3))};if(h.startsWith('bm-')&&NAT)return {v:'bm',id:decodeURIComponent(h.slice(3))};if(h.startsWith('l-')){const n=decodeURIComponent(h.slice(2));const m=LANGS().find(x=>x.toLowerCase()===n);if(m&&m!==L.lang){L.lang=m;L.theme='';L.cur=null;L.shown=false}return {v:'langues'}}return {v:V[h]&&!['subject','chapter'].includes(h)?h:'accueil'}};
 const RECENT=()=>{try{return JSON.parse(localStorage.getItem('prepa-recent')||'[]')}catch(e){return []}};
 const pushRecent=(h,t,sub)=>{try{const r=RECENT().filter(x=>x.h!==h);r.unshift({h,t,s:sub});localStorage.setItem('prepa-recent',JSON.stringify(r.slice(0,6)))}catch(e){}};
 const render=()=>{const p=parse();try{if(p.v==='doc'){const d=docGet(p.id);if(d)pushRecent(location.hash,d.t,d.s||'')}else if(p.v==='chapter'){const [k,c]=findCh(p.id);if(c)pushRecent(location.hash,c.t,SUB[k].n)}}catch(e){}if(p.v==='chapter'&&p.id!==R.id){R={...p,tab:TABM[p.id]||'cours'};EX=null}else if(p.v!==R.v||p.k!==R.k)R={...p};
- const nv=p.v+(p.id||p.k||'');try{sessionStorage.setItem('prepa-last',JSON.stringify({h:location.hash,t:Date.now()}))}catch(e){}if(p.v!=='doc'&&p.v!=='nb'){render.back=location.hash||'#accueil';if(document.body.classList.contains('imm'))immersive(false)}if(p.v==='doc'&&render.last===nv&&$('#pdfv')){drawDock('matieres');return}keepSegs(()=>{app.innerHTML=p.v==='subject'?V.subject(p.k):p.v==='chapter'?V.chapter(p.id):p.v==='doc'?V.doc(p.id):V[p.v]()});try{const o=JSON.parse(sessionStorage.getItem('prepa-fold')||'{}');app.querySelectorAll('.fold').forEach(d=>{if(o[d.dataset.f])d.open=true})}catch(e){}if(p.v==='doc'){openPdf(p.id);try{if(sessionStorage.getItem('prepa-imm')&&!document.body.classList.contains('imm'))immersive(true)}catch(e){}if(DLS&&$('#pdl'))$('#pdl').hidden=false}if(nv!==render.last){app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');render.last=nv}
+ const nv=p.v+(p.id||p.k||'');try{sessionStorage.setItem('prepa-last',JSON.stringify({h:location.hash,t:Date.now()}))}catch(e){}if(p.v!=='doc'&&p.v!=='nb'&&p.v!=='bm'){render.back=location.hash||'#accueil';if(document.body.classList.contains('imm'))immersive(false)}if(p.v==='doc'&&render.last===nv&&$('#pdfv')){drawDock('matieres');return}keepSegs(()=>{app.innerHTML=p.v==='subject'?V.subject(p.k):p.v==='chapter'?V.chapter(p.id):p.v==='doc'?V.doc(p.id):V[p.v]()});try{const o=JSON.parse(sessionStorage.getItem('prepa-fold')||'{}');app.querySelectorAll('.fold').forEach(d=>{if(o[d.dataset.f])d.open=true})}catch(e){}if(p.v==='doc'){openPdf(p.id);try{if(sessionStorage.getItem('prepa-imm')&&!document.body.classList.contains('imm'))immersive(true)}catch(e){}if(DLS&&$('#pdl'))$('#pdl').hidden=false}if(nv!==render.last){app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');render.last=nv}
  drawDock(['subject','chapter','doc','langues','francais','dsblanc'].includes(p.v)?'matieres':['stats','erreurs','reglages','cartes'].includes(p.v)?'accueil':p.v);drawSide(p);app.dataset.v=p.v;app.querySelectorAll('.kf,.kb').forEach(e=>{renderMath(e);cardFit(e)});if(!app.querySelector('.kwrap'))document.body.classList.remove('kfull');if(p.v==='dsblanc')dbTick();
  if(p.v==='chapter'&&EX&&EX.ch===p.id&&$('#exo'))showExo(EX.step||0);
  if(p.v==='langues'&&L.tab==='quiz'&&!L.shown)$('#qa')?.focus({preventScroll:true});
@@ -1607,9 +1652,13 @@ app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.clo
  if(t.id==='sclear'){if(!SETX.clear){SETX.clear=true;render();return}SETX.clear=false;try{localStorage.removeItem(LK)}catch(e){}if(mode!=='db')for(const k in S)S[k]={};render();return}
  if(t.id==='dbgo'){DB.dur=+($('#dbdur')?.value||60);makeDB();render();dbTick();return}
  if(t.id==='dbnew'){DB.items=null;DB.end=0;render();return}
+ if(t.id==='bmdl'){SET.bmdl=1;saveSet();nat({type:'bibmathTout',urls:bmAll()});render();return}
  if(d.dbr){const [i,o]=d.dbr.split(':');const x=DB.items[+i],ok=o==='1';DB.res[x.key]=ok;save('exos',x.key,{ok,at:today(),ch:x.ch,n:(S.exos[x.key]?.n||0)+1});if(!ok){const id=uid();save('errors',id,{id,ch:x.ch,err:'Exercice raté en DS blanc : '+x.sec+', exercice '+x.n,fix:'',tip:'Refais-le : '+x.u,src:'DS blanc',date:today(),done:false})}if(Object.keys(DB.res).length===DB.items.length)DB.end=0;render();dbTick();return}
  if(t.id==='dgo'){const p=parse();drawEx(p.v==='chapter'?[p.id]:(()=>{const a=maths.filter(c=>S.progress[c.id]?.s).map(c=>c.id);return a.length?a:maths.map(c=>c.id)})());render();return}
  if(d.chrono){DR.end=Date.now()+(+d.chrono)*60000;tick();return}
+ if(d.bmr){const [k,ch,o,n]=d.bmr.split('|'),ok=o==='1',[,typ]=k.match(/-(feuillesexo|colles|oraux)-/)||[];save('exos',k,{ok,at:today(),ch,n:(S.exos[k]?.n||0)+1});
+  if(!ok){const id=uid();save('errors',id,{id,ch,err:'Exercice à revoir : '+(KIND[typ]||'exercice').toLowerCase()+' BibMath, exercice '+n,fix:'',tip:'Refais-le dans quelques jours : '+location.hash.split('~')[0]+'~'+n,src:'BibMath',date:today(),done:false})}
+  const a=t.parentElement;a.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));a.firstElementChild.textContent=ok?'Réussi':'Je l’ai réussi';return}
  if(d.dres){DR.end=0;const c=DR.cur;if(!c)return;const ok=d.dres==='1';save('exos',c.key,{ok,at:today(),ch:c.ch,n:(S.exos[c.key]?.n||0)+1});
   if(!ok){const id=uid();save('errors',id,{id,ch:c.ch,err:'Exercice raté : '+KIND[c.typ].toLowerCase()+', '+c.sec+', exercice '+c.n,fix:'',tip:'Refais-le dans quelques jours : '+c.u,src:'Entraînement',date:today(),done:false})}
   DR.cur=null;render();return}
@@ -1639,7 +1688,7 @@ app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.clo
 });
 try{const l=JSON.parse(sessionStorage.getItem('prepa-last')||'null');if(!location.hash&&l&&l.h&&Date.now()-l.t<30*60e3)history.replaceState(null,'',l.h)}catch(e){}
 render();
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-lfocus]')){const q=document.getElementById('qa');if(q){q.scrollIntoView({behavior:'smooth',block:'center'});q.focus()}}});if(NAT){nat({type:'pret'});setTimeout(()=>{try{nat({type:'telechargerTout',urls:allDocs()})}catch(e){}},4000);natOrga();setInterval(widgetSnap,60000);setTimeout(widgetSnap,1500)}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-lfocus]')){const q=document.getElementById('qa');if(q){q.scrollIntoView({behavior:'smooth',block:'center'});q.focus()}}});if(NAT){nat({type:'pret'});setTimeout(()=>{try{nat({type:'telechargerTout',urls:allDocs()});if(SET.bmdl)nat({type:'bibmathTout',urls:bmAll()})}catch(e){}},4000);natOrga();setInterval(widgetSnap,60000);setTimeout(widgetSnap,1500)}
 
 /* =============== Connexions : base et IA =============== */
 (async()=>{try{ai=await window.claude?.use?.('sample');if(ai){try{aiImg=!!(await ai.limits?.())?.images}catch(e){aiImg=false}}if(parse().v==='scan')render()}catch(e){}})();

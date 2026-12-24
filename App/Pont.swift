@@ -16,6 +16,7 @@ final class Pont: NSObject, ObservableObject {
     private(set) weak var web: WKWebView?
     private var taches = Set<ObjectIdentifier>()
     private var prechargement: Task<Void, Never>?
+    private var prechargementBM: Task<Void, Never>?
 
     private let groupe = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupeApp)
     private var fichierDonnees: URL? { groupe?.appendingPathComponent("donnees.json") }
@@ -162,6 +163,8 @@ extension Pont: WKScriptMessageHandler {
             if let id = m["id"] as? String, let u = fichierMien(id) { try? FileManager.default.removeItem(at: u) }
         case "telechargerTout":
             if let l = m["urls"] as? [String] { prechargerTout(l) }
+        case "bibmathTout":
+            if let l = m["urls"] as? [String] { prechargerBibmath(l) }
         case "export":
             if let json = m["json"] as? String { partager(json) }
         default: break
@@ -254,8 +257,11 @@ extension Pont: WKURLSchemeHandler {
         return try? Data(contentsOf: ancien)
     }
     private func estNotebook(_ u: URL) -> Bool { u.path.hasSuffix(".ipynb") }
+    // Feuilles d'exercices BibMath : page HTML lue par l'appareil et mise en forme par l'interface.
+    private func estBibmath(_ u: URL) -> Bool { (u.host ?? "").hasSuffix("bibmath.net") && (u.query ?? "").contains("type=fexo") }
     private func valide(_ d: Data, _ u: URL) -> Bool {
-        estNotebook(u) ? d.first == UInt8(ascii: "{") : d.starts(with: Array("%PDF".utf8))
+        if estBibmath(u) { return d.range(of: Data("id=\"exo-".utf8)) != nil }
+        return estNotebook(u) ? d.first == UInt8(ascii: "{") : d.starts(with: Array("%PDF".utf8))
     }
     private func telecharger(_ distant: URL) async -> Data? {
         guard let (d, r) = try? await URLSession.shared.data(from: distant),
@@ -266,7 +272,7 @@ extension Pont: WKURLSchemeHandler {
 
     private func servirDoc(_ distant: URL, _ tache: WKURLSchemeTask) {
         let url = tache.request.url!
-        let type = estNotebook(distant) ? "application/json" : "application/pdf"
+        let type = estBibmath(distant) ? "text/html; charset=utf-8" : estNotebook(distant) ? "application/json" : "application/pdf"
         if let d = lireDoc(distant) {
             repondre(tache, url: url, code: 200, type: type, data: d)
             return
@@ -299,6 +305,27 @@ extension Pont: WKURLSchemeHandler {
             self.signaler(faits, urls.count)
             self.prechargement = nil
         }
+    }
+    // Feuilles BibMath (Réglages) : une à la fois, en douceur, seules les manquantes.
+    func prechargerBibmath(_ liste: [String]) {
+        guard prechargementBM == nil else { return }
+        let urls = Array(Set(liste)).compactMap(URL.init(string:)).filter { self.estBibmath($0) }
+        prechargementBM = Task { [weak self] in
+            guard let self else { return }
+            let manquants = urls.filter { self.lireDoc($0) == nil }
+            var faits = urls.count - manquants.count
+            self.signalerBM(faits, urls.count)
+            for u in manquants {
+                if Task.isCancelled { break }
+                if await self.telecharger(u) != nil { faits += 1; self.signalerBM(faits, urls.count) }
+                try? await Task.sleep(nanoseconds: 1_500_000_000)
+            }
+            self.signalerBM(faits, urls.count)
+            self.prechargementBM = nil
+        }
+    }
+    private func signalerBM(_ n: Int, _ total: Int) {
+        web?.evaluateJavaScript("window.prepaNative&&window.prepaNative.bm&&window.prepaNative.bm(\(n),\(total))")
     }
     private func signaler(_ n: Int, _ total: Int) {
         web?.evaluateJavaScript("window.prepaNative&&window.prepaNative.dl&&window.prepaNative.dl(\(n),\(total))")
