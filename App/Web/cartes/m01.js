@@ -13,5 +13,19 @@
  ["011", "def", "Soient \\(A\\) et \\(B\\) deux parties de \\(E\\).<br>Écrire \\(A\\setminus B\\) comme une intersection.", "\\(A\\cap\\overline B\\)"],
  ["012", "def", "Soit \\((A_i)_{i\\in I}\\) une famille de parties de \\(E\\).<br>Quel est le complémentaire de \\(\\displaystyle\\bigcap_{i\\in I}A_i\\) ?", "\\(\\displaystyle\\bigcup_{i\\in I}\\overline{A_i}\\)"],
  ["013", "demo", "<b>Démontrer</b><br>\\(A\\cup B=B\\iff A\\subset B\\)", "<ol><li>Sens direct : si \\(x\\in A\\), alors \\(x\\in A\\cup B=B\\).</li><li>Sens réciproque : \\(B\\subset A\\cup B\\) est toujours vraie.</li><li>Pour l’autre inclusion, on prend \\(x\\in A\\cup B\\) et on distingue \\(x\\in A\\) et \\(x\\in B\\).</li></ol>"],
- ["014", "hp", "<small>Hors programme</small><br>Quels éléments contient la différence symétrique \\(A\\,\\triangle\\,B\\) ?", "Ceux qui sont dans un seul des deux ensembles.<br><small>\\(A\\,\\triangle\\,B=(A\\cup B)\\setminus(A\\cap B)\\)</small>"]
+ ["014", "hp", "<small>Hors programme</small><br>Quels éléments contient la différence symétrique \\(A\\,\\triangle\\,B\\) ?", "Ceux qui sont dans un seul des deux ensembles.<br><small>\\(A\\,\\triangle\\,B=(A\\cup B)\\setminus(A\\cap B)\\)</small>"],
+ ["015", "def", "Quelle est la réciproque de \\(p\\Rightarrow q\\) ?", "\\(q\\Rightarrow p\\)"],
+ ["016", "def", "Quelle est la négation de « \\(p\\) ou \\(q\\) » ?", "\\(\\neg p\\wedge\\neg q\\)"],
+ ["017", "piege", "En maths, « \\(p\\) ou \\(q\\) » est-elle vraie quand \\(p\\) et \\(q\\) sont vraies toutes les deux ?", "Oui. Le « ou » est inclusif."],
+ ["018", "def", "Écrire \\(p\\Rightarrow q\\) avec seulement \\(\\neg\\) et \\(\\vee\\).", "\\(\\neg p\\vee q\\)"],
+ ["019", "piege", "« Il suffit que \\(p\\) pour que \\(q\\) »<br>Quelle implication cela traduit-il ?", "\\(p\\Rightarrow q\\)"],
+ ["020", "piege", "La proposition « \\(\\forall x\\in\\varnothing,\\ P(x)\\) » est-elle vraie ou fausse ?", "Vraie, quelle que soit \\(P\\).<br><small>Sa négation demanderait un élément de \\(\\varnothing\\).</small>"],
+ ["021", "exo", "Quelle est la négation de<br>\\(\\forall\\varepsilon\\gt 0,\\ \\exists N\\in\\mathbb N,\\ \\forall n\\geqslant N,\\)<br>\\(|u_n|\\leqslant\\varepsilon\\) ?", "\\(\\exists\\varepsilon\\gt 0,\\ \\forall N\\in\\mathbb N,\\ \\exists n\\geqslant N,\\)<br>\\(|u_n|\\gt \\varepsilon\\)"],
+ ["022", "methode", "Comment montre-t-on que deux ensembles \\(A\\) et \\(B\\) sont égaux ?", "Par double inclusion : \\(A\\subset B\\) et \\(B\\subset A\\)."],
+ ["023", "def", "Que valent \\(A\\cap(B\\cup C)\\) et \\(A\\cup(B\\cap C)\\) après distribution ?", "\\(A\\cap(B\\cup C)=(A\\cap B)\\cup(A\\cap C)\\)<br>\\(A\\cup(B\\cap C)=(A\\cup B)\\cap(A\\cup C)\\)"],
+ ["024", "def", "Que signifie \\(x\\in\\displaystyle\\bigcup_{i\\in I}A_i\\) avec un quantificateur ?", "\\(\\exists i\\in I,\\ x\\in A_i\\)"],
+ ["025", "def", "Quels sont les éléments de \\(E\\times F\\) ?", "Les couples \\((x,y)\\) avec \\(x\\in E\\) et \\(y\\in F\\)."],
+ ["026", "piege", "Quelle est la différence entre \\(\\{a,b\\}\\) et \\((a,b)\\) ?", "Dans le couple \\((a,b)\\), l’ordre compte. Dans la paire \\(\\{a,b\\}\\), il ne compte pas."],
+ ["027", "exo", "Que vaut \\(\\displaystyle\\bigcap_{n\\in\\mathbb N^*}\\left]-\\tfrac1n,\\tfrac1n\\right[\\) ?", "\\(\\{0\\}\\)"],
+ ["028", "exo", "Écrire tous les éléments de \\(\\mathcal P(\\{1,2\\})\\).", "\\(\\varnothing,\\ \\{1\\},\\ \\{2\\},\\ \\{1,2\\}\\)"]
 ];

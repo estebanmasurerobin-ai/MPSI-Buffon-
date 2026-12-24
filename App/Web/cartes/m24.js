@@ -1,0 +1,26 @@
+/* Cartes de révision : [clé, type, recto, verso]. Ne jamais changer une clé : la progression en dépend. */
+(window.CARTES=window.CARTES||{}).m24=[
+ ["001", "thm", "Quelles sont les solutions de \\(y'+a(x)y=0\\) sur un intervalle, avec \\(a\\) continue ?", "\\(y=\\lambda e^{-A(x)}\\) avec \\(\\lambda\\in\\mathbb K\\), où \\(A\\) est une primitive de \\(a\\)."],
+ ["002", "thm", "Quelle est la forme des solutions d’une équation linéaire complète ?", "Une solution particulière + toutes les solutions de l’équation homogène."],
+ ["003", "def", "En quoi consiste la méthode de variation de la constante pour \\(y'+a(x)y=b(x)\\) ?", "On cherche une solution \\(y=\\lambda(x)e^{-A(x)}\\), où \\(A\\) est une primitive de \\(a\\) et \\(\\lambda\\) une fonction à trouver."],
+ ["004", "thm", "On pose \\(y=\\lambda(x)e^{-A(x)}\\) dans \\(y'+a(x)y=b(x)\\), avec \\(A'=a\\).<br>Quelle est la condition sur \\(\\lambda'\\) ?", "\\(\\lambda'(x)=b(x)e^{A(x)}\\)"],
+ ["005", "thm", "Énoncer le principe de superposition pour un second membre \\(b_1+b_2\\).", "Si \\(y_1\\) est solution avec \\(b_1\\) et \\(y_2\\) avec \\(b_2\\), alors \\(y_1+y_2\\) est solution avec \\(b_1+b_2\\)."],
+ ["006", "thm", "Combien de solutions de \\(y'+a(x)y=b(x)\\) vérifient \\(y(x_0)=y_0\\), quand \\(a\\) et \\(b\\) sont continues sur un intervalle ?", "Exactement une."],
+ ["007", "piege", "L’équation est \\(\\alpha(x)y'+\\beta(x)y=\\gamma(x)\\).<br>Que faut-il faire avant de diviser par \\(\\alpha(x)\\) ?", "Se placer sur un intervalle où \\(\\alpha\\) ne s’annule pas."],
+ ["008", "methode", "Comment recolle-t-on des solutions trouvées de part et d’autre d’un point \\(x_0\\) où \\(\\alpha\\) s’annule ?", "On cherche les constantes qui rendent la fonction continue en \\(x_0\\), puis dérivable en \\(x_0\\), et on vérifie l’équation en \\(x_0\\)."],
+ ["009", "def", "Quelle est l’équation caractéristique de \\(y''+ay'+by=0\\) ?", "\\(r^2+ar+b=0\\)"],
+ ["010", "thm", "L’équation caractéristique de \\(y''+ay'+by=0\\) a deux racines distinctes \\(r_1\\) et \\(r_2\\) dans \\(\\mathbb K\\).<br>Quelles sont les solutions ?", "\\(\\lambda e^{r_1x}+\\mu e^{r_2x}\\) avec \\(\\lambda,\\mu\\in\\mathbb K\\)"],
+ ["011", "thm", "L’équation caractéristique de \\(y''+ay'+by=0\\) a une racine double \\(r\\).<br>Quelles sont les solutions ?", "\\((\\lambda x+\\mu)e^{rx}\\) avec \\(\\lambda,\\mu\\in\\mathbb K\\)"],
+ ["012", "thm", "\\(a\\) et \\(b\\) sont réels et les racines caractéristiques sont \\(\\alpha\\pm i\\omega\\), avec \\(\\omega\\neq0\\).<br>Quelles sont les solutions réelles de \\(y''+ay'+by=0\\) ?", "\\(e^{\\alpha x}\\big(\\lambda\\cos(\\omega x)+\\mu\\sin(\\omega x)\\big)\\) avec \\(\\lambda,\\mu\\in\\mathbb R\\)"],
+ ["013", "exo", "Quelles sont les solutions réelles de \\(y''+\\omega^2y=0\\), avec \\(\\omega\\gt 0\\) ?", "\\(\\lambda\\cos(\\omega x)+\\mu\\sin(\\omega x)\\)"],
+ ["014", "exo", "Quelles sont les solutions réelles de \\(y''-\\omega^2y=0\\), avec \\(\\omega\\gt 0\\) ?", "\\(\\lambda e^{\\omega x}+\\mu e^{-\\omega x}\\)<br><small>On peut aussi les écrire avec \\(\\operatorname{ch}\\) et \\(\\operatorname{sh}\\).</small>"],
+ ["015", "thm", "Quelles conditions initiales donnent une unique solution de \\(y''+ay'+by=f(x)\\), avec \\(f\\) continue ?", "\\(y(x_0)\\) et \\(y'(x_0)\\) fixés, au même point \\(x_0\\)."],
+ ["016", "methode", "Le second membre est \\(Ae^{mx}\\) et \\(m\\) n’est pas racine caractéristique.<br>Quelle solution particulière cherche-t-on ?", "\\(y=Be^{mx}\\) avec \\(B\\) une constante."],
+ ["017", "methode", "Le second membre est \\(Ae^{mx}\\) et \\(m\\) est racine simple de l’équation caractéristique.<br>Quelle solution particulière cherche-t-on ?", "\\(y=Bxe^{mx}\\)<br><small>Si \\(m\\) est racine double : \\(y=Bx^2e^{mx}\\).</small>"],
+ ["018", "methode", "Le second membre est \\(A\\cos(\\omega x)\\) et les coefficients sont réels.<br>Comment trouve-t-on une solution particulière ?", "On résout avec \\(Ae^{i\\omega x}\\), puis on prend la partie réelle."],
+ ["019", "exo", "Donner une solution particulière de \\(y''+y=\\cos x\\).", "\\(\\dfrac{x\\sin x}2\\)<br><small>\\(i\\) est racine caractéristique : c’est une résonance.</small>"],
+ ["020", "exo", "Résoudre \\(y'+2y=4\\).", "\\(y=2+\\lambda e^{-2x}\\), \\(\\lambda\\in\\mathbb R\\)"],
+ ["021", "piege", "Deux solutions distinctes de \\(y'+a(x)y=b(x)\\) peuvent-elles se croiser ?", "Non.<br><small>Si elles sont égales en un point, elles sont égales partout, par unicité.</small>"],
+ ["022", "methode", "\\(f\\) est continue et \\(f(x)=1+\\displaystyle\\int_0^xf(t)\\,\\mathrm dt\\) pour tout \\(x\\).<br>Comment trouve-t-on \\(f\\) ?", "\\(f\\) est dérivable. On dérive : \\(f'=f\\), avec \\(f(0)=1\\). Donc \\(f=\\exp\\)."],
+ ["023", "demo", "<b>Démontrer</b><br>Les solutions de \\(y'+a(x)y=0\\) sont les \\(\\lambda e^{-A}\\), avec \\(A'=a\\).", "<ol><li>On pose \\(z=ye^A\\).</li><li>\\(z'=(y'+ay)e^A\\).</li><li>\\(y\\) est donc solution si et seulement si \\(z'=0\\), c’est-à-dire \\(z\\) constante sur l’intervalle.</li></ol>"]
+];
