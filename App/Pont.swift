@@ -14,6 +14,7 @@ final class Pont: NSObject, ObservableObject {
     let orga = Organisation()
     private(set) weak var web: WKWebView?
     private var taches = Set<ObjectIdentifier>()
+    private var prechargement: Task<Void, Never>?
 
     private let groupe = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupeApp)
     private var fichierDonnees: URL? { groupe?.appendingPathComponent("donnees.json") }
@@ -151,6 +152,8 @@ extension Pont: WKScriptMessageHandler {
             }
         case "fichierSuppr":
             if let id = m["id"] as? String, let u = fichierMien(id) { try? FileManager.default.removeItem(at: u) }
+        case "telechargerTout":
+            if let l = m["urls"] as? [String] { prechargerTout(l) }
         case "export":
             if let json = m["json"] as? String { partager(json) }
         default: break
@@ -223,25 +226,74 @@ extension Pont: WKURLSchemeHandler {
     }
 
     // PDF : copie locale dans Caches/docs (téléchargée une fois, puis hors ligne).
+    // Documents des sites : gardés dans Application Support/docs (pas dans les caches que le système peut vider),
+    // téléchargés une fois puis lus hors ligne. Les anciennes copies dans Caches/docs restent lues.
+    private var dossierDocs: URL {
+        let u = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("docs", isDirectory: true)
+        if !FileManager.default.fileExists(atPath: u.path) {
+            try? FileManager.default.createDirectory(at: u, withIntermediateDirectories: true)
+            var v = u; var r = URLResourceValues(); r.isExcludedFromBackup = true; try? v.setResourceValues(r)
+        }
+        return u
+    }
+    private func nomDoc(_ distant: URL) -> String {
+        SHA256.hash(data: Data(distant.absoluteString.utf8)).map { String(format: "%02x", $0) }.joined()
+    }
+    private func lireDoc(_ distant: URL) -> Data? {
+        let nom = nomDoc(distant)
+        if let d = try? Data(contentsOf: dossierDocs.appendingPathComponent(nom)) { return d }
+        let ancien = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("docs").appendingPathComponent(nom + ".pdf")
+        return try? Data(contentsOf: ancien)
+    }
+    private func estNotebook(_ u: URL) -> Bool { u.path.hasSuffix(".ipynb") }
+    private func valide(_ d: Data, _ u: URL) -> Bool {
+        estNotebook(u) ? d.first == UInt8(ascii: "{") : d.starts(with: Array("%PDF".utf8))
+    }
+    private func telecharger(_ distant: URL) async -> Data? {
+        guard let (d, r) = try? await URLSession.shared.data(from: distant),
+              ((r as? HTTPURLResponse)?.statusCode ?? 200) < 400, valide(d, distant) else { return nil }
+        try? d.write(to: dossierDocs.appendingPathComponent(nomDoc(distant)), options: .atomic)
+        return d
+    }
+
     private func servirDoc(_ distant: URL, _ tache: WKURLSchemeTask) {
         let url = tache.request.url!
-        let dossier = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("docs")
-        try? FileManager.default.createDirectory(at: dossier, withIntermediateDirectories: true)
-        let nom = SHA256.hash(data: Data(distant.absoluteString.utf8)).map { String(format: "%02x", $0) }.joined()
-        let local = dossier.appendingPathComponent(nom + ".pdf")
-        if let d = try? Data(contentsOf: local) {
-            repondre(tache, url: url, code: 200, type: "application/pdf", data: d)
+        let type = estNotebook(distant) ? "application/json" : "application/pdf"
+        if let d = lireDoc(distant) {
+            repondre(tache, url: url, code: 200, type: type, data: d)
             return
         }
         Task {
-            let res = try? await URLSession.shared.data(from: distant)
-            guard let (d, r) = res, ((r as? HTTPURLResponse)?.statusCode ?? 200) < 400, d.starts(with: Array("%PDF".utf8)) else {
+            if let d = await telecharger(distant) {
+                repondre(tache, url: url, code: 200, type: type, data: d)
+            } else {
                 repondre(tache, url: url, code: 502, type: "text/plain", data: Data())
-                return
             }
-            try? d.write(to: local, options: .atomic)
-            repondre(tache, url: url, code: 200, type: "application/pdf", data: d)
         }
+    }
+
+    // Téléchargement de tous les documents en arrière-plan (à chaque lancement : seuls les manquants).
+    func prechargerTout(_ liste: [String]) {
+        guard prechargement == nil else { return }
+        let urls = Array(Set(liste)).compactMap(URL.init(string:))
+        prechargement = Task { [weak self] in
+            guard let self else { return }
+            let manquants = urls.filter { self.lireDoc($0) == nil }
+            var faits = urls.count - manquants.count
+            self.signaler(faits, urls.count)
+            for u in manquants {
+                if Task.isCancelled { break }
+                if await self.telecharger(u) != nil {
+                    faits += 1
+                    if faits % 5 == 0 { self.signaler(faits, urls.count) }
+                }
+            }
+            self.signaler(faits, urls.count)
+            self.prechargement = nil
+        }
+    }
+    private func signaler(_ n: Int, _ total: Int) {
+        web?.evaluateJavaScript("window.prepaNative&&window.prepaNative.dl&&window.prepaNative.dl(\(n),\(total))")
     }
 }
 
