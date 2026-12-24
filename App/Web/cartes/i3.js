@@ -12,7 +12,7 @@
  ["010", "exo", "<code>a = np.array([1, 2, 3])</code>. Que vaut <code>2 * a</code>, et que vaudrait <code>2 * [1, 2, 3]</code> ?", "Tableau : tous les éléments sont doublés, \\(2,4,6\\). Liste : elle est répétée, <code>[1, 2, 3, 1, 2, 3]</code>."],
  ["011", "piege", "<code>a</code> et <code>b</code> sont des tableaux <code>numpy</code>. Que calcule <code>a * b</code> ?", "Le produit élément par élément.<br><small>Le produit matriciel est <code>np.dot(a, b)</code> ou <code>a @ b</code>.</small>"],
  ["012", "def", "Que renvoie <code>np.linspace(a, b, n)</code> ?", "Un tableau de \\(n\\) valeurs régulières de <code>a</code> à <code>b</code>, bornes incluses."],
- ["013", "def", "Que renvoie <code>np.arange(a, b, h)</code> ?", "Les valeurs de <code>a</code> à <code>b</code> avec un pas <code>h</code>, sans la borne <code>b</code>."],
+ ["013", "def", "Que renvoie <code>np.arange(a, b, h)</code> ?", "Les valeurs de <code>a</code> à <code>b</code> avec un pas <code>h</code>, sans la borne <code>b</code>.<br><small>Avec un pas non entier, les arrondis peuvent faire apparaître <code>b</code> : <code>linspace</code> est plus sûr.</small>"],
  ["014", "def", "Que renvoie <code>np.zeros((n, p))</code> ?", "Un tableau de zéros avec \\(n\\) lignes et \\(p\\) colonnes."],
  ["015", "def", "Que renvoie <code>M.shape</code> pour un tableau <code>numpy</code> à deux dimensions ?", "Le couple (nombre de lignes, nombre de colonnes)."],
  ["016", "formule", "Comment lit-on l’élément de la ligne <code>i</code> et de la colonne <code>j</code> d’un tableau <code>M</code> ?", "<code>M[i, j]</code>"],

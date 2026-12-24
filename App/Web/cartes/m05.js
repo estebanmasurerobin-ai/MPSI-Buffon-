@@ -25,7 +25,7 @@
  ["023", "thm", "Que vaut \\(\\cos a\\cos b\\) sous forme de somme ?", "\\(\\dfrac{\\cos(a-b)+\\cos(a+b)}2\\)"],
  ["024", "thm", "Que vaut \\(\\sin a\\sin b\\) sous forme de somme ?", "\\(\\dfrac{\\cos(a-b)-\\cos(a+b)}2\\)"],
  ["025", "thm", "Exprimer \\(\\cos^2x\\) avec \\(\\cos(2x)\\).", "\\(\\dfrac{1+\\cos(2x)}2\\)"],
- ["026", "thm", "Que vaut \\(\\tan(a+b)\\) ?", "\\(\\dfrac{\\tan a+\\tan b}{1-\\tan a\\tan b}\\)"],
+ ["026", "thm", "Que vaut \\(\\tan(a+b)\\) ?", "\\(\\dfrac{\\tan a+\\tan b}{1-\\tan a\\tan b}\\)<br><small>Si \\(a\\), \\(b\\) et \\(a+b\\) ne sont pas congrus à \\(\\frac\\pi2\\) modulo \\(\\pi\\).</small>"],
  ["027", "thm", "Quelles sont les deux écritures de \\(\\tan'\\) ?", "\\(1+\\tan^2=\\dfrac1{\\cos^2}\\)"],
  ["028", "def", "Entre quels intervalles arcsin est-elle une bijection ?", "De \\([-1,1]\\) sur \\(\\left[-\\frac\\pi2,\\frac\\pi2\\right]\\)."],
  ["029", "def", "Entre quels intervalles arccos est-elle une bijection ?", "De \\([-1,1]\\) sur \\([0,\\pi]\\)."],

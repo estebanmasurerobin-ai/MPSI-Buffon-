@@ -17,7 +17,7 @@
  ["015", "def", "Qu’est-ce que la partie entière de \\(F=\\dfrac AB\\) ?", "Le quotient de la division euclidienne de \\(A\\) par \\(B\\).<br><small>Elle est nulle si \\(\\deg F\\lt 0\\).</small>"],
  ["016", "thm", "Quelle est la forme de la partie polaire associée à un pôle \\(\\lambda\\) de multiplicité \\(m\\) ?", "\\(\\dfrac{a_1}{X-\\lambda}+\\dfrac{a_2}{(X-\\lambda)^2}+\\dots+\\dfrac{a_m}{(X-\\lambda)^m}\\)"],
  ["017", "thm", "Dans \\(\\mathbb R(X)\\), quel élément simple correspond à un facteur \\(X^2+pX+q\\) sans racine réelle, présent une seule fois au dénominateur ?", "\\(\\dfrac{aX+b}{X^2+pX+q}\\)"],
- ["018", "thm", "\\(\\lambda\\) est un pôle simple de \\(F=\\dfrac AB\\).<br>Quel est le coefficient de \\(\\dfrac1{X-\\lambda}\\), avec \\(B'\\) ?", "\\(\\dfrac{A(\\lambda)}{B'(\\lambda)}\\)"],
+ ["018", "thm", "\\(\\lambda\\) est un pôle simple de \\(F=\\dfrac AB\\), irréductible.<br>Quel est le coefficient de \\(\\dfrac1{X-\\lambda}\\), avec \\(B'\\) ?", "\\(\\dfrac{A(\\lambda)}{B'(\\lambda)}\\)"],
  ["019", "methode", "\\(\\lambda\\) est un pôle de multiplicité \\(m\\) de \\(F\\).<br>Comment trouve-t-on le coefficient de \\(\\dfrac1{(X-\\lambda)^m}\\) ?", "On multiplie \\(F\\) par \\((X-\\lambda)^m\\), puis on évalue en \\(\\lambda\\)."],
  ["020", "methode", "\\(F\\in\\mathbb R(X)\\) a deux pôles conjugués. Que peut-on dire de leurs coefficients ?", "Ils sont conjugués."],
  ["021", "methode", "\\(\\deg F\\lt 0\\). Quelle limite donne une relation entre les coefficients des \\(\\dfrac1{X-\\lambda_i}\\) ?", "La limite de \\(xF(x)\\) quand \\(x\\to+\\infty\\)."],

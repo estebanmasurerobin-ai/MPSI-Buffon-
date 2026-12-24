@@ -8,7 +8,7 @@
  ["006", "exo", "Quel est le nombre d’oxydation du manganèse dans \\(\\mathrm{MnO_4^-}\\) ?", "\\(+\\mathrm{VII}\\)"],
  ["007", "exo", "Quel est le nombre d’oxydation du chrome dans \\(\\mathrm{Cr_2O_7^{2-}}\\) ?", "\\(+\\mathrm{VI}\\)"],
  ["008", "thm", "Comment varie le nombre d’oxydation d’un élément quand il est oxydé ?", "Il augmente.<br><small>Il diminue s’il est réduit.</small>"],
- ["009", "methode", "Comment trouve-t-on les nombres d’oxydation extrêmes d’un élément des blocs \\(s\\) et \\(p\\) ?", "Maximal : il perd tous ses électrons de valence. Minimal : il complète sa couche de valence, ou \\(0\\) pour un métal."],
+ ["009", "methode", "Comment trouve-t-on les nombres d’oxydation extrêmes d’un élément des blocs \\(s\\) et \\(p\\) ?", "Maximal : il perd tous ses électrons de valence. Minimal : il complète sa couche de valence, ou \\(0\\) pour un métal.<br><small>Exceptions : le fluor ne dépasse pas \\(0\\), l’oxygène ne va pas jusqu’à \\(+\\mathrm{VI}\\).</small>"],
  ["010", "exo", "Donner les formules des ions permanganate, thiosulfate et hypochlorite, et du peroxyde d’hydrogène.", "\\(\\mathrm{MnO_4^-}\\), \\(\\mathrm{S_2O_3^{2-}}\\), \\(\\mathrm{ClO^-}\\) et \\(\\mathrm{H_2O_2}\\)."],
  ["011", "exo", "Où se trouvent les corps simples les plus oxydants et les plus réducteurs dans le tableau périodique ?", "Oxydants : en haut à droite (dihalogènes, dioxygène). Réducteurs : à gauche (métaux alcalins)."],
  ["012", "methode", "Comment équilibre-t-on une demi-équation en milieu acide ?", "<ol><li>L’élément principal.</li><li>\\(\\mathrm O\\) avec \\(\\mathrm{H_2O}\\).</li><li>\\(\\mathrm H\\) avec \\(\\mathrm{H^+}\\).</li><li>La charge avec des électrons.</li></ol>"],
