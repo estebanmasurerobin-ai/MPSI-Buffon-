@@ -1,0 +1,26 @@
+/* Cartes de révision : [clé, type, recto, verso]. Ne jamais changer une clé : la progression en dépend. */
+(window.CARTES=window.CARTES||{})["i7"]=[
+ ["001", "def", "Qu’est-ce qu’une fonction récursive ?", "Une fonction qui s’appelle elle-même."],
+ ["002", "def", "Quels sont les deux éléments indispensables d’une fonction récursive ?", "Un cas de base, sans appel récursif, et des appels sur des entrées plus petites, qui y mènent."],
+ ["003", "piege", "Que se passe-t-il si on oublie le cas de base ?", "Les appels ne s’arrêtent pas : <code>RecursionError</code>."],
+ ["004", "def", "Qu’est-ce que la pile d’appels ?", "La mémoire où Python garde les appels en attente. Le dernier appelé finit le premier."],
+ ["005", "odg", "Combien d’appels imbriqués Python accepte-t-il par défaut ?", "Environ \\(1000\\)."],
+ ["006", "methode", "Comment prouve-t-on qu’une fonction récursive s’arrête ?", "On trouve une quantité entière positive qui diminue strictement à chaque appel, jusqu’au cas de base."],
+ ["007", "methode", "Comment prouve-t-on la correction d’une fonction récursive ?", "Par récurrence sur la taille de l’entrée."],
+ ["008", "def", "Donner un avantage et un inconvénient de la récursivité.", "Avantage : un code court, proche de la définition mathématique. Inconvénient : de la mémoire pour la pile d’appels."],
+ ["009", "piege", "Pourquoi le calcul récursif direct de \\(F_n=F_{n-1}+F_{n-2}\\) est-il très lent ?", "Les mêmes valeurs sont recalculées de très nombreuses fois : le coût est exponentiel."],
+ ["010", "methode", "Comment évite-t-on de recalculer les mêmes appels récursifs ?", "On garde les résultats dans un dictionnaire : c’est la mémoïsation."],
+ ["011", "def", "Quel est le principe « diviser pour régner » ?", "On découpe le problème en sous-problèmes plus petits, on les résout, puis on combine les résultats."],
+ ["012", "piege", "Dans une fonction récursive, qu’oublie-t-on souvent devant l’appel ?", "Le <code>return</code> : sans lui, la fonction renvoie <code>None</code>."],
+ ["013", "def", "Qu’est-ce qu’une figure fractale récursive ?", "Un dessin formé de copies plus petites de lui-même, comme le flocon de Koch."],
+ ["014", "exo", "Que renvoie <code>f(4)</code> ? <pre>def f(n):\n    if n == 0:\n        return 0\n    return n + f(n - 1)</pre>", "<code>10</code><br><small>C’est \\(4+3+2+1+0\\).</small>"],
+ ["015", "exo", "Qu’affiche <code>g(3)</code> ? <pre>def g(n):\n    if n &gt; 0:\n        g(n - 1)\n        print(n)</pre>", "\\(1\\), puis \\(2\\), puis \\(3\\) : l’affichage se fait au retour des appels."],
+ ["016", "exo", "Quelle est la profondeur de la pile d’appels pour une recherche dichotomique récursive dans une liste de longueur \\(n\\) ?", "\\(O(\\log n)\\)"],
+ ["017", "cl", "<b>Exercice classique</b><br>Écrire la factorielle récursive.", "<pre>def fact(n):\n    if n == 0:\n        return 1\n    return n * fact(n - 1)</pre><small>Coût : \\(O(n)\\) multiplications.</small>"],
+ ["018", "cl", "<b>Exercice classique</b><br>Écrire l’exponentiation rapide récursive, avec un seul appel récursif par niveau.", "<pre>def puiss(a, n):\n    if n == 0:\n        return 1\n    b = puiss(a, n // 2)\n    if n % 2 == 0:\n        return b * b\n    return a * b * b</pre><small>Avec deux appels <code>puiss(a, n // 2)</code>, on reviendrait à \\(O(n)\\).</small>"],
+ ["019", "cl", "<b>Exercice classique</b><br>Écrire la recherche dichotomique récursive de <code>x</code> dans la zone triée de <code>g</code> à <code>d</code> incluse. Renvoyer un booléen.", "<pre>def dicho_rec(L, x, g, d):\n    if g &gt; d:\n        return False\n    m = (g + d) // 2\n    if L[m] == x:\n        return True\n    if L[m] &lt; x:\n        return dicho_rec(L, x, m + 1, d)\n    return dicho_rec(L, x, g, m - 1)</pre>"],
+ ["020", "cl", "<b>Exercice classique</b><br>Écrire une fonction récursive qui renvoie toutes les sous-listes d’une liste (toutes les parties).", "<pre>def parties(L):\n    if L == []:\n        return [[]]\n    P = parties(L[1:])\n    return P + [[L[0]] + p for p in P]</pre><small>Il y en a \\(2^n\\) : sans <code>L[0]</code>, puis avec <code>L[0]</code>.</small>"],
+ ["021", "cl", "<b>Exercice classique</b><br>Écrire une fonction récursive qui renvoie toutes les permutations d’une liste d’éléments distincts.", "<pre>def permutations(L):\n    if L == []:\n        return [[]]\n    R = []\n    for i in range(len(L)):\n        reste = L[:i] + L[i+1:]\n        for p in permutations(reste):\n            R.append([L[i]] + p)\n    return R</pre><small>Il y en a \\(n!\\).</small>"],
+ ["022", "cl", "<b>Exercice classique</b><br>Écrire la résolution des tours de Hanoï : afficher les déplacements de \\(n\\) disques de <code>a</code> vers <code>c</code>, avec <code>b</code> libre.", "<pre>def hanoi(n, a, b, c):\n    if n &gt; 0:\n        hanoi(n - 1, a, c, b)\n        print(a, '-&gt;', c)\n        hanoi(n - 1, b, a, c)</pre><small>Il faut \\(2^n-1\\) déplacements.</small>"],
+ ["023", "cl", "<b>Exercice classique</b><br>Écrire Fibonacci récursif avec un dictionnaire <code>memo</code>, pour un coût linéaire.", "<pre>memo = {0: 0, 1: 1}\ndef fib(n):\n    if n not in memo:\n        memo[n] = fib(n-1) + fib(n-2)\n    return memo[n]</pre>"]
+];

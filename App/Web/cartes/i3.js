@@ -1,0 +1,26 @@
+/* Cartes de révision : [clé, type, recto, verso]. Ne jamais changer une clé : la progression en dépend. */
+(window.CARTES=window.CARTES||{})["i3"]=[
+ ["001", "def", "Qu’est-ce qu’un module ?", "Un fichier qui contient des fonctions et des constantes, qu’on peut réutiliser."],
+ ["002", "def", "Qu’est-ce qu’une bibliothèque ?", "Un ensemble de modules sur un même thème, comme <code>numpy</code> ou <code>matplotlib</code>."],
+ ["003", "methode", "Comment importe-t-on <code>sqrt</code> seul du module <code>math</code> ?", "<code>from math import sqrt</code>"],
+ ["004", "def", "Que fait <code>import numpy as np</code> ?", "Elle importe <code>numpy</code> avec le nom court <code>np</code> : on écrit ensuite <code>np.array</code>."],
+ ["005", "piege", "Pourquoi évite-t-on <code>from module import *</code> ?", "Des noms peuvent en remplacer d’autres sans prévenir.<br><small>Par exemple, <code>sqrt</code> existe dans <code>math</code> et dans <code>numpy</code>.</small>"],
+ ["006", "methode", "Comment lit-on la documentation d’une fonction <code>f</code> dans la console ?", "<code>help(f)</code>"],
+ ["007", "exo", "Quelles valeurs peut donner <code>randint(1, 6)</code> du module <code>random</code> ?", "Les entiers de \\(1\\) à \\(6\\), bornes incluses."],
+ ["008", "def", "Que renvoie <code>random()</code> du module <code>random</code> ?", "Un flottant au hasard dans \\([0,1[\\)."],
+ ["009", "def", "Quelle est la différence entre une liste et un tableau <code>numpy</code> ?", "Le tableau a une taille fixe et un seul type d’éléments. Les calculs se font sur tous les éléments d’un coup."],
+ ["010", "exo", "<code>a = np.array([1, 2, 3])</code>. Que vaut <code>2 * a</code>, et que vaudrait <code>2 * [1, 2, 3]</code> ?", "Tableau : tous les éléments sont doublés, \\(2,4,6\\). Liste : elle est répétée, <code>[1, 2, 3, 1, 2, 3]</code>."],
+ ["011", "piege", "<code>a</code> et <code>b</code> sont des tableaux <code>numpy</code>. Que calcule <code>a * b</code> ?", "Le produit élément par élément.<br><small>Le produit matriciel est <code>np.dot(a, b)</code> ou <code>a @ b</code>.</small>"],
+ ["012", "def", "Que renvoie <code>np.linspace(a, b, n)</code> ?", "Un tableau de \\(n\\) valeurs régulières de <code>a</code> à <code>b</code>, bornes incluses."],
+ ["013", "def", "Que renvoie <code>np.arange(a, b, h)</code> ?", "Les valeurs de <code>a</code> à <code>b</code> avec un pas <code>h</code>, sans la borne <code>b</code>."],
+ ["014", "def", "Que renvoie <code>np.zeros((n, p))</code> ?", "Un tableau de zéros avec \\(n\\) lignes et \\(p\\) colonnes."],
+ ["015", "def", "Que renvoie <code>M.shape</code> pour un tableau <code>numpy</code> à deux dimensions ?", "Le couple (nombre de lignes, nombre de colonnes)."],
+ ["016", "formule", "Comment lit-on l’élément de la ligne <code>i</code> et de la colonne <code>j</code> d’un tableau <code>M</code> ?", "<code>M[i, j]</code>"],
+ ["017", "methode", "Comment extrait-on la colonne <code>j</code> d’un tableau <code>M</code> ?", "<code>M[:, j]</code>"],
+ ["018", "piege", "Une tranche <code>b = a[1:3]</code> d’un tableau <code>numpy</code> est-elle une copie ?", "Non : modifier <code>b</code> modifie <code>a</code>.<br><small>Pour une copie : <code>a[1:3].copy()</code>. Avec une liste, la tranche est une copie.</small>"],
+ ["019", "piege", "Pourquoi utilise-t-on <code>np.sin</code> et non <code>math.sin</code> sur un tableau ?", "<code>math.sin</code> n’accepte qu’un nombre. <code>np.sin</code> s’applique à chaque élément."],
+ ["020", "methode", "Comment trace-t-on une courbe avec <code>matplotlib.pyplot</code> importé sous le nom <code>plt</code> ?", "<pre>plt.plot(x, y)\nplt.xlabel('t (s)')\nplt.ylabel('u (V)')\nplt.show()</pre><small><code>x</code> et <code>y</code> ont la même longueur.</small>"],
+ ["021", "cl", "<b>Exercice classique</b><br>Tracer la fonction sinus sur \\([0,2\\pi]\\) avec <code>numpy</code> et <code>matplotlib</code>.", "<pre>import numpy as np\nimport matplotlib.pyplot as plt\nx = np.linspace(0, 2 * np.pi, 200)\nplt.plot(x, np.sin(x))\nplt.show()</pre>"],
+ ["022", "cl", "<b>Exercice classique</b><br>Écrire une fonction qui simule <code>n</code> lancers d’un dé et renvoie la fréquence du \\(6\\).", "<pre>from random import randint\ndef freq(n):\n    c = 0\n    for _ in range(n):\n        if randint(1, 6) == 6:\n            c = c + 1\n    return c / n</pre><small>Elle se rapproche de \\(\\frac16\\) quand \\(n\\) est grand.</small>"],
+ ["023", "cl", "<b>Exercice classique</b><br>Écrire une fonction qui estime \\(\\pi\\) avec des points au hasard dans le carré \\([0,1]^2\\).", "<pre>from random import random\ndef monte_carlo(n):\n    c = 0\n    for _ in range(n):\n        x, y = random(), random()\n        if x ** 2 + y ** 2 &lt;= 1:\n            c = c + 1\n    return 4 * c / n</pre><small>La part dans le quart de disque vaut environ \\(\\frac\\pi4\\).</small>"]
+];
