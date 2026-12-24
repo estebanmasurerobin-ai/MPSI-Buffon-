@@ -25,6 +25,13 @@ final class Pont: NSObject, ObservableObject {
         config.websiteDataStore = .default()
         let ucc = config.userContentController
         ucc.add(self, name: "prepa")
+        // Appareil : l'interface choisit sa mise en page (barre du bas, barre latérale iPad, fenêtre Mac).
+        #if os(macOS)
+        let appareil = "mac"
+        #else
+        let appareil = UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone"
+        #endif
+        ucc.addUserScript(WKUserScript(source: "window.PREPA_PLATFORM='\(appareil)';", injectionTime: .atDocumentStart, forMainFrameOnly: true))
         // Données gardées par Swift (en plus du stockage de la page) : rendues à la page avant tout.
         if let u = fichierDonnees, let d = try? Data(contentsOf: u), let json = String(data: d, encoding: .utf8) {
             ucc.addUserScript(WKUserScript(source: "window.PREPA_RESTORE=\(json);", injectionTime: .atDocumentStart, forMainFrameOnly: true))

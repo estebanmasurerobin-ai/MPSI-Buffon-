@@ -14,11 +14,27 @@ struct PrepaApp: App {
                 .background(Color(red: 0.039, green: 0.086, blue: 0.157))
                 .onOpenURL { url in pont.ouvrir(url) }   // liens prepa:// des widgets
                 #if os(macOS)
-                .frame(minWidth: 420, minHeight: 640)
+                .frame(minWidth: 760, minHeight: 560)
                 #endif
         }
         #if os(macOS)
-        .defaultSize(width: 520, height: 860)
+        .windowStyle(.hiddenTitleBar)          // la barre latérale monte jusqu'en haut, sous les boutons de fenêtre
+        .defaultSize(width: 1280, height: 820)
+        .commands {
+            CommandGroup(replacing: .newItem) {}
+            CommandMenu("Aller") {
+                Button("Accueil") { pont.ouvrir(URL(string: "prepa://accueil")!) }.keyboardShortcut("1")
+                Button("Matières") { pont.ouvrir(URL(string: "prepa://matieres")!) }.keyboardShortcut("2")
+                Button("Scanner") { pont.ouvrir(URL(string: "prepa://scan")!) }.keyboardShortcut("3")
+                Button("Erreurs") { pont.ouvrir(URL(string: "prepa://erreurs")!) }.keyboardShortcut("4")
+                Divider()
+                Button("DS blanc") { pont.ouvrir(URL(string: "prepa://dsblanc")!) }
+                Button("Statistiques") { pont.ouvrir(URL(string: "prepa://stats")!) }
+            }
+            CommandGroup(replacing: .appSettings) {
+                Button("Réglages…") { pont.ouvrir(URL(string: "prepa://reglages")!) }.keyboardShortcut(",")
+            }
+        }
         #endif
     }
 }

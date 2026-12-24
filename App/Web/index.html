@@ -186,6 +186,56 @@ h2.dh span{font-family:-apple-system,system-ui,sans-serif;font-size:13px;font-we
 button.chk.chk.chk{all:unset;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--acc);flex:none;margin-right:6px;cursor:pointer;box-sizing:border-box}
 button.chk.on{background:var(--acc)}
 .rshow{accent-color:var(--acc)}
+
+/* ===== iPad et Mac ===== */
+button.tcard.tcard.tcard{align-items:flex-start;text-align:left;justify-content:center}
+#side{display:none}
+.blk{min-width:0}
+[data-dev=ipad],[data-dev=mac]{--sw:300px}
+[data-dev=mac]{--sw:248px}
+[data-dev=ipad] #dock,[data-dev=mac] #dock{display:none!important}
+[data-dev=ipad] #side,[data-dev=mac] #side{display:flex;flex-direction:column;position:fixed;z-index:5;left:0;top:0;bottom:0;width:var(--sw);box-sizing:border-box;padding:18px 14px 22px;overflow:auto;background:rgba(8,18,34,.72);border-right:1px solid rgba(142,155,180,.14);-webkit-backdrop-filter:blur(30px) saturate(1.4);backdrop-filter:blur(30px) saturate(1.4)}
+[data-dev=ipad] #content,[data-dev=mac] #content{left:var(--sw)}
+[data-dev=ipad] main,[data-dev=mac] main{padding:36px 36px 60px;max-width:1180px}
+[data-dev=ipad] .lg-capsule.gear,[data-dev=mac] .lg-capsule.gear{display:none}
+.sh-top{height:4px}
+[data-native=mac] .sh-top{height:34px}
+.slab{margin:22px 12px 6px;font:600 11px/1 var(--ui,-apple-system,system-ui,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--acc);opacity:.85}
+.sgrp{display:flex;flex-direction:column;gap:2px}
+.si{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--ink);font-size:16px;font-weight:500;transition:background .15s}
+[data-style=nuit] a.si{color:var(--ink)}
+.si svg{width:22px;height:22px;flex:none;color:var(--acc)}
+.si:hover{background:rgba(242,193,78,.08)}
+.si.on{background:rgba(242,193,78,.16)}
+[data-style=nuit] a.si.on{color:var(--acc)}
+[data-dev=ipad] .si{padding:12px 14px;font-size:17px}
+/* Mac : plus dense, survol, curseurs */
+[data-dev=mac] .si{padding:7px 10px;font-size:14px;gap:10px;border-radius:8px}
+[data-dev=mac] .si svg{width:18px;height:18px}
+[data-dev=mac] .slab{font-size:10px;margin:18px 10px 6px}
+[data-dev=mac] #app{font-size:15px}
+[data-dev=mac] h1{font-size:34px}
+[data-dev=mac] .row{min-height:0}
+[data-dev=mac] a.row:hover,[data-dev=mac] a.scard:hover,[data-dev=mac] button.tcard:hover{background:rgba(242,193,78,.07)}
+[data-dev=mac] a.scard,[data-dev=mac] a.row,[data-dev=mac] .tcard{transition:background .15s,transform .15s}
+[data-dev=mac] a.scard:hover{transform:translateY(-2px)}
+/* Grilles */
+[data-dev=ipad] .blkgrid,[data-dev=mac] .blkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 22px;align-items:start}
+[data-dev=mac] .blkgrid{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+[data-dev=ipad] .blk>h2:first-child,[data-dev=mac] .blk>h2:first-child{margin-top:26px}
+[data-dev=ipad] .sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+[data-dev=mac] .sgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+[data-dev=ipad] .sgrid>.scard.big,[data-dev=mac] .sgrid>.scard.big{grid-column:span 2}
+[data-dev=ipad] .tgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+[data-dev=mac] .tgrid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+[data-dev=ipad] .tgrid>.tcard:last-child:nth-child(odd),[data-dev=mac] .tgrid>.tcard:last-child:nth-child(odd){grid-column:auto}
+[data-dev=ipad] .today,[data-dev=mac] .today{max-width:620px}
+[data-dev=mac] .today{grid-template-columns:repeat(2,minmax(0,220px))}
+[data-dev=ipad] .search,[data-dev=mac] .search{max-width:520px}
+[data-dev=mac] #pdfv{max-width:900px;margin:0 auto}
+[data-dev=ipad] .segw,[data-dev=mac] .segw{max-width:560px}
+[data-dev=ipad] .plan,[data-dev=mac] .plan{max-width:640px}
+[data-dev=ipad] #pdfv{max-width:980px;margin:0 auto}
 /* Verre liquide (liquid-glass-complet.js) : seules la largeur, la hauteur et les couleurs --c-1…--c-4 sont adaptées */
 :root:root:root{--c-1:light-dark(#2b7bff,#4a90ff);--c-2:light-dark(#ff8a3d,#ff9f5a);--c-3:light-dark(#ff3b5c,#ff6b81);--c-4:light-dark(#14b8a6,#2dd4bf)}
 .lg-tabbar{bottom:34px} /* 34 points au-dessus du bas de l'écran (demande d'Estéban) */
@@ -213,6 +263,7 @@ button.chk.on{background:var(--acc)}
 </head>
 <body>
 <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<aside id="side" aria-label="Navigation"></aside>
 <div id="content"><main id="app"><h1>Prépa MPSI</h1><p class="sub">Chargement…</p></main></div>
 <nav class="lg-tabbar" id="dock" data-lg-scroller="#content" aria-label="Sections">
   <button class="mi" data-value="accueil" data-c="1" aria-checked="true"><svg class="tab-ic tab-s" viewBox="0 0 24 24"><path d="M3 9.2 12 4l9 5.2M5.5 10v8M10 10v8M14 10v8M18.5 10v8M3.5 20.5h17"/></svg><span class="tab-l">Accueil</span></button>
@@ -622,17 +673,17 @@ V.accueil=()=>{
  setSky(SPECIAL.home);
  const vd=Object.values(S.vocab).filter(v=>v.due<=today()).length,qd=Object.values(S.quotes).filter(q=>q.due<=today()).length,er=Object.values(S.errors).filter(e=>!e.done).length;
  const rv=Object.entries(S.progress).filter(([,p])=>p.s==='revoir').map(([k])=>findCh(k)).filter(x=>x[1]);
- return `<div class="lg-capsule gear"><a class="lg-btn" href="#reglages" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div><h1>${new Date().getHours()>=18?'Bonsoir':'Bonjour'} Estéban</h1>${(()=>{const n=S.act[today()]?.n||0,g=+SET.goal||0,st=streak();return `<p class="sub">${new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</p>
+ return blocks(`<div class="lg-capsule gear"><a class="lg-btn" href="#reglages" aria-label="Réglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a></div><h1>${new Date().getHours()>=18?'Bonsoir':'Bonjour'} Estéban</h1>${(()=>{const n=S.act[today()]?.n||0,g=+SET.goal||0,st=streak();return `<p class="sub">${new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</p>
  <div class="glass card today"><div><div class="big">${g?Math.min(n,g)+'<span>/'+g+'</span>':n}</div><div class="cap">${g?'objectif du jour':'activités aujourd’hui'}</div></div><div><div class="big">${st}</div><div class="cap">jour${st>1?'s':''} d’affilée</div></div>${g?`<div class="bar" style="grid-column:1/-1"><i style="width:${100*Math.min(n,g)/g}%"></i></div>`:''}</div>`})()}
  ${agendaHTML()}
  ${(()=>{const r=RECENT().slice(0,3);return r.length?`<h2>Reprendre</h2><div class="list glass">${r.map(x=>`<a class="row" href="${esc(x.h)}"><span class="tx"><span class="t">${esc(x.t)}</span>${x.s?`<br><span class="s">${esc(x.s)}</span>`:''}</span><span class="chev">›</span></a>`).join('')}</div>`:''})()}
  ${(()=>{const it=[];if(vd)it.push(['#langues',vd+' mot'+(vd>1?'s':'')+' de vocabulaire','à réviser']);if(qd)it.push(['#francais',qd+' citation'+(qd>1?'s':''),'à revoir']);if(er)it.push(['#erreurs',er+' erreur'+(er>1?'s':''),'à retravailler']);rv.forEach(([k,c])=>it.push(['#c-'+c.id,c.t,SUB[k].n+' · à revoir']));
-  return `<h2>À faire</h2><div class="list glass">${it.length?it.map(([h,t,sub])=>`<a class="row" href="${h}"><span class="tx"><span class="t">${esc(t)}</span><br><span class="s">${esc(sub)}</span></span><span class="chev">›</span></a>`).join(''):`<div class="row"><span class="tx"><span class="t">Rien en retard</span><br><span class="s">Profites-en pour t’entraîner.</span></span></div>`}</div>`})()}
+  return `<h2>À réviser</h2><div class="list glass">${it.length?it.map(([h,t,sub])=>`<a class="row" href="${h}"><span class="tx"><span class="t">${esc(t)}</span><br><span class="s">${esc(sub)}</span></span><span class="chev">›</span></a>`).join(''):`<div class="row"><span class="tx"><span class="t">Rien en retard</span><br><span class="s">Profites-en pour t’entraîner.</span></span></div>`}</div>`})()}
  <h2>S’entraîner</h2><div class="list glass">
  <a class="row" href="#s-maths"><span class="tx"><span class="t">Exercice au hasard</span><br><span class="s">Maths, sur tes chapitres</span></span><span class="chev">›</span></a>
  <a class="row" href="#dsblanc"><span class="tx"><span class="t">DS blanc</span><br><span class="s">1 h, 2 h ou 4 h, chronométré</span></span><span class="chev">›</span></a>
  <a class="row" href="#stats"><span class="tx"><span class="t">Statistiques</span><br><span class="s">Ta progression</span></span><span class="chev">›</span></a>
- </div>`;
+ </div>`);
 };
 /* Icônes des catégories : même trait blanc, même carré arrondi, dégradé doux de la couleur de la matière */
 const DOTI={anglais:'<rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M5 7.6l14 8.8M19 7.6l-14 8.8" stroke-width="1.1"/><path d="M10.9 6.6h2.2v10.8h-2.2zM3.6 10.9h16.8v2.2H3.6z" fill="currentColor" stroke="none"/>',espagnol:'<rect x="3" y="6" width="18" height="12" rx="1.5"/><rect x="3" y="9" width="18" height="6" fill="currentColor" fill-opacity=".35" stroke="none"/><path d="M3 9h18M3 15h18"/><path d="M7 10.6v2.2a1 1 0 0 0 2 0v-2.2z" fill="currentColor" stroke="none"/>',chimie:'<path d="M9.5 3h5M10.5 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L13.5 9V3"/><path d="M7.5 15h9"/>',maths:'<path d="M17 5H7l6 7-6 7h10"/>',physique:'<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/>',si:'<path d="M13.88 8.43 L15.55 8.67 L15.55 10.33 L13.88 10.57 L13.21 12.20 L14.22 13.55 L13.05 14.72 L11.70 13.71 L10.07 14.38 L9.83 16.05 L8.17 16.05 L7.93 14.38 L6.30 13.71 L4.95 14.72 L3.78 13.55 L4.79 12.20 L4.12 10.57 L2.45 10.33 L2.45 8.67 L4.12 8.43 L4.79 6.80 L3.78 5.45 L4.95 4.28 L6.30 5.29 L7.93 4.62 L8.17 2.95 L9.83 2.95 L10.07 4.62 L11.70 5.29 L13.05 4.28 L14.22 5.45 L13.21 6.80Z"/><circle cx="9" cy="9.5" r="2"/><path d="M20.60 16.86 L21.69 17.74 L20.85 19.19 L19.55 18.68 L18.05 19.55 L17.83 20.93 L16.17 20.93 L15.95 19.55 L14.45 18.68 L13.15 19.19 L12.31 17.74 L13.40 16.86 L13.40 15.14 L12.31 14.26 L13.15 12.81 L14.45 13.32 L15.95 12.45 L16.17 11.07 L17.83 11.07 L18.05 12.45 L19.55 13.32 L20.85 12.81 L21.69 14.26 L20.60 15.14Z"/><circle cx="17" cy="16" r="1.5"/>',info:'<path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.5 5l-3 14"/>',lang:'<path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z"/><path d="M8.5 10.5h7"/>',francais:'<path d="M4 6.5c3-1.5 5.5-1.5 8 0v13c-2.5-1.5-5-1.5-8 0zM20 6.5c-3-1.5-5.5-1.5-8 0v13c2.5-1.5 5-1.5 8 0z"/>'};
@@ -721,12 +772,38 @@ V.subject=k=>{
  const act=s.ch.filter(c=>S.progress[c.id]?.s).map(c=>c.id);
  const multi=G.length>1;
  const over=multi?`<div class="tgrid">${G.map((x,i)=>{const [a,b]=pct(x.a.map(c=>c.id));return `<button class="tcard glass" data-sec="dom${i}"><span class="tn">${esc(x.g)}</span><span class="tm">${b} chapitre${b>1?'s':''}${a?' · '+a+' faits':''}</span></button>`}).join('')}</div>`:'';
- const secs=G.map((x,i)=>{const [a,b]=pct(x.a.map(c=>c.id));return `${multi?`<h2 class="dh" id="dom${i}">${esc(x.g)}<span>${a} / ${b}</span></h2>`:''}<div class="list glass">${x.a.map(row).join('')}</div>`}).join('');
+ const secs=`<div class="blkgrid">`+G.map((x,i)=>{const [a,b]=pct(x.a.map(c=>c.id));return `<section class="blk">${multi?`<h2 class="dh" id="dom${i}">${esc(x.g)}<span>${a} / ${b}</span></h2>`:''}<div class="list glass">${x.a.map(row).join('')}</div></section>`}).join('')+`</div>`;
  const train=k==='maths'?`<h2 class="dh">S’entraîner</h2><div class="acts" style="margin:0 4px 10px"><a class="btn" href="#dsblanc">Faire un DS blanc</a><a class="btn g" href="#stats">Statistiques</a></div>${drawBox(act.length?act:s.ch.map(c=>c.id),act.length?'des chapitres que tu as commencés':'de toute l’année')}`:'';
  return `<a class="back" href="#matieres">‹ Matières</a><h1>${s.n}</h1><p class="sub">${n} chapitres faits sur ${t}</p><div class="bar" style="--c:${s.c[0]};margin:0 4px 6px"><i style="width:${t?100*n/t:0}%"></i></div>${over}${secs}${train}${juryBox(k)}${s.extra?[].concat(s.extra).map(x=>fold(x.t,x.items,s.c[0])).join(''):''}${carExtra(k).map(([t,a])=>a.length?fold(t,a,s.c[0]):'').join('')}`;
 };
 
 
+
+/* =============== Trois mises en page : iPhone (barre du bas), iPad (barre latérale, colonnes), Mac (fenêtre de bureau) =============== */
+const DEVP=window.PREPA_PLATFORM||'';if(DEVP)document.documentElement.dataset.native=DEVP;
+const devNow=()=>{const w=innerWidth;if(w<700)return 'iphone';if(DEVP==='mac')return 'mac';if(DEVP)return w>=700?'ipad':'iphone';return w>=1100?'mac':'ipad'};
+const setDev=first=>{const d=devNow(),h=document.documentElement;if(h.dataset.dev!==d){h.dataset.dev=d;if(!first)try{render()}catch(e){}}};
+setDev(true);addEventListener('resize',()=>{clearTimeout(setDev.t);setDev.t=setTimeout(setDev,120)});
+const SIC={accueil:'<path d="M3 9.2 12 4l9 5.2M5.5 10v8M10 10v8M14 10v8M18.5 10v8M3.5 20.5h17"/>',matieres:'<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/>',scan:'<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3.2"/>',erreurs:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.3"/>',stats:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',dsblanc:'<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>',reglages:'<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
+const sico=(d,sm)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sm?1.4:1.6}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const drawSide=p=>{const el=document.getElementById('side');if(!el||document.documentElement.dataset.dev==='iphone'){if(el&&el.innerHTML)el.innerHTML='';return}
+ const h=location.hash||'#accueil',k=p.v==='subject'?p.k:p.v==='chapter'||p.v==='doc'?(findCh(p.id||'')[0]||(p.v==='doc'?findCh(docGet(p.id)?.ch||'')[0]:'')):'';
+ const on=x=>x===h||(x==='#s-'+k)||(x==='#matieres'&&p.v==='matieres')?' on':'';
+ const it=(href,ic,t,sm)=>`<a class="si${on(href)}" href="${href}">${sico(ic,sm)}<span>${t}</span></a>`;
+ const subs=['maths','physique','chimie','info','si'].filter(x=>SUB[x]).map(x=>it('#s-'+x,DOTI[x],SUB[x].n,1)).join('')+it('#francais',DOTI.francais,'Français-philo',1)+LANGS().map(x=>it('#l-'+encodeURIComponent(x.toLowerCase()),DOTI[x.toLowerCase()]||DOTI.lang,esc(x),1)).join('');
+ const html=`<div class="sh-top"></div><nav class="sgrp">${it('#accueil',SIC.accueil,'Accueil')}${it('#matieres',SIC.matieres,'Matières')}${it('#scan',SIC.scan,'Scanner')}</nav>
+ <p class="slab">Matières</p><nav class="sgrp">${subs}</nav>
+ <p class="slab">Travail</p><nav class="sgrp">${it('#erreurs',SIC.erreurs,'Erreurs')}${it('#dsblanc',SIC.dsblanc,'DS blanc')}${it('#stats',SIC.stats,'Statistiques')}</nav>
+ <div style="flex:1"></div><nav class="sgrp">${it('#reglages',SIC.reglages,'Réglages')}</nav>`;
+ if(el.innerHTML!==html)el.innerHTML=html};
+/* Raccourcis clavier (Mac, et iPad avec clavier) */
+addEventListener('keydown',e=>{const m=e.metaKey||e.ctrlKey,t=e.target,typing=t&&t.matches&&t.matches('input,textarea,select');
+ if(m&&!e.shiftKey&&!e.altKey){const map={'1':'accueil','2':'matieres','3':'scan','4':'erreurs',',':'reglages'};if(map[e.key]){e.preventDefault();nav(map[e.key]);return}
+  if(e.key==='f'){e.preventDefault();if(parse().v!=='matieres')nav('matieres');setTimeout(()=>document.getElementById('msearch')?.focus(),60);return}
+  if(e.key==='['){e.preventDefault();history.back();return}}
+ if(e.key==='Escape'&&!typing){if(document.body.classList.contains('imm'))return;const b=app.querySelector('a.back');if(b){e.preventDefault();b.click()}}});
+/* Accueil et pages matière en blocs : une colonne sur iPhone, plusieurs sur iPad et Mac */
+const blocks=html=>{const parts=html.split(/(?=<h2[ >])/);return parts[0]+`<div class="blkgrid">${parts.slice(1).map(x=>`<section class="blk">${x}</section>`).join('')}</div>`};
 /* =============== App native (iPhone, iPad, Mac) : pont vers Swift =============== */
 const NAT=!!window.webkit?.messageHandlers?.prepa;
 const nat=m=>{try{window.webkit.messageHandlers.prepa.postMessage(m)}catch(e){}};
@@ -1088,7 +1165,7 @@ const RECENT=()=>{try{return JSON.parse(localStorage.getItem('prepa-recent')||'[
 const pushRecent=(h,t,sub)=>{try{const r=RECENT().filter(x=>x.h!==h);r.unshift({h,t,s:sub});localStorage.setItem('prepa-recent',JSON.stringify(r.slice(0,6)))}catch(e){}};
 const render=()=>{const p=parse();try{if(p.v==='doc'){const d=docGet(p.id);if(d)pushRecent(location.hash,d.t,d.s||'')}else if(p.v==='chapter'){const [k,c]=findCh(p.id);if(c)pushRecent(location.hash,c.t,SUB[k].n)}}catch(e){}if(p.v==='chapter'&&p.id!==R.id){R={...p,tab:TABM[p.id]||'cours'};EX=null}else if(p.v!==R.v||p.k!==R.k)R={...p};
  const nv=p.v+(p.id||p.k||'');try{sessionStorage.setItem('prepa-last',JSON.stringify({h:location.hash,t:Date.now()}))}catch(e){}if(p.v!=='doc'){render.back=location.hash||'#accueil';if(document.body.classList.contains('imm'))immersive(false)}if(p.v==='doc'&&render.last===nv&&$('#pdfv')){drawDock('matieres');return}keepSegs(()=>{app.innerHTML=p.v==='subject'?V.subject(p.k):p.v==='chapter'?V.chapter(p.id):p.v==='doc'?V.doc(p.id):V[p.v]()});try{const o=JSON.parse(sessionStorage.getItem('prepa-fold')||'{}');app.querySelectorAll('.fold').forEach(d=>{if(o[d.dataset.f])d.open=true})}catch(e){}if(p.v==='doc'){openPdf(p.id);try{if(sessionStorage.getItem('prepa-imm')&&!document.body.classList.contains('imm'))immersive(true)}catch(e){}if(DLS&&$('#pdl'))$('#pdl').hidden=false}if(nv!==render.last){app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');render.last=nv}
- drawDock(['subject','chapter','doc','langues','francais','dsblanc'].includes(p.v)?'matieres':['stats','erreurs','reglages'].includes(p.v)?'accueil':p.v);if(p.v==='dsblanc')dbTick();
+ drawDock(['subject','chapter','doc','langues','francais','dsblanc'].includes(p.v)?'matieres':['stats','erreurs','reglages'].includes(p.v)?'accueil':p.v);drawSide(p);app.dataset.v=p.v;if(p.v==='dsblanc')dbTick();
  if(p.v==='chapter'&&EX&&EX.ch===p.id&&$('#exo'))showExo(EX.step||0);
  if(p.v==='langues'&&L.tab==='quiz'&&!L.shown)$('#qa')?.focus({preventScroll:true});
 };
