@@ -370,6 +370,7 @@ a.back{font-size:17px;font-weight:600}
 [data-dev=mac] a.back,[data-dev=ipad] a.back{font-size:20px}
 [data-dev=mac] main[data-v=chapter] .chhead h1,[data-dev=ipad] main[data-v=chapter] .chhead h1{font-size:48px}
 .scard .sn{font-size:28px}.scard.big .sn{font-size:36px}
+main[data-v=subject] .segw{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -902,7 +903,9 @@ V.subject=k=>{
  const over=multi?`<div class="tgrid">${G.map((x,i)=>{const [a,b]=pct(x.a.map(c=>c.id));return `<button class="tcard glass" data-sec="dom${i}"><span class="tn">${esc(x.g)}</span><span class="tm">${b} chapitre${b>1?'s':''}${a?' · '+a+' faits':''}</span></button>`}).join('')}</div>`:'';
  const secs=`<div class="blkgrid">`+G.map((x,i)=>{const [a,b]=pct(x.a.map(c=>c.id));return `<section class="blk">${multi?`<h2 class="dh" id="dom${i}">${esc(x.g)}<span>${a} / ${b}</span></h2>`:''}<div class="list glass">${x.a.map(row).join('')}</div></section>`}).join('')+`</div>`;
  const train=k==='maths'?`<h2 class="dh">S’entraîner</h2><div class="acts" style="margin:0 4px 10px"><a class="btn" href="#dsblanc">Faire un DS blanc</a><a class="btn g" href="#stats">Statistiques</a></div>${drawBox(act.length?act:s.ch.map(c=>c.id),act.length?'des chapitres que tu as commencés':'de toute l’année')}`:'';
- return `<a class="back" href="#matieres">‹ Matières</a><h1>${s.n}</h1><p class="sub">${n} chapitres faits sur ${t}</p><div class="bar" style="--c:${s.c[0]};margin:0 4px 6px"><i style="width:${t?100*n/t:0}%"></i></div>${over}${secs}${train}<h2 class="dh dhx">Mes documents<button class="g ico" data-tg="maddw" aria-label="Ajouter un document" title="Ajouter un document">${PLUS}</button></h2>${(a=>a.length?`<div class="list glass">${a.map(x=>mineRow(x,s.c[0])).join('')}</div>`:'')(MINE().filter(x=>x.ch===k||s.ch.some(c=>c.id===x.ch)).map(x=>({...x,mine:1})))}<div class="tgw" id="maddw" hidden>${mineAdd(k,k,'ds').replace('<details class="glass card madd">','<details class="glass card madd" open>')}</div>${juryBox(k)}${s.extra?[].concat(s.extra).map(x=>fold(x.t,x.items,s.c[0])).join(''):''}${carExtra(k).map(([t,a])=>a.length?fold(t,a,s.c[0]):'').join('')}`;
+ const stab0=R.stab||'ch',hasJ=!!(JURY[k]&&JURY[k].length),TABS=[['ch','Chapitres'],...(train?[['train','S’entraîner']]:[]),['docs','Documents'],...(hasJ?[['jury','Rapports de jury']]:[])],stab=TABS.some(x=>x[0]===stab0)?stab0:'ch';
+ const docsT=`<h2 class="dh dhx">Mes documents<button class="g ico" data-tg="maddw" aria-label="Ajouter un document" title="Ajouter un document">${PLUS}</button></h2>${(a=>a.length?`<div class="list glass">${a.map(x=>mineRow(x,s.c[0])).join('')}</div>`:'')(MINE().filter(x=>x.ch===k||s.ch.some(c=>c.id===x.ch)).map(x=>({...x,mine:1})))}<div class="tgw" id="maddw" hidden>${mineAdd(k,k,'ds').replace('<details class="glass card madd">','<details class="glass card madd" open>')}</div>${s.extra?[].concat(s.extra).map(x=>fold(x.t,x.items,s.c[0])).join(''):''}${carExtra(k).map(([t,a])=>a.length?fold(t,a,s.c[0]):'').join('')}`;
+ return `<a class="back" href="#matieres">‹ Matières</a><h1>${s.n}</h1><p class="sub">${n} chapitres faits sur ${t}</p><div class="bar" style="--c:${s.c[0]};margin:0 4px 18px"><i style="width:${t?100*n/t:0}%"></i></div>${segB('subj',TABS,stab,'data-stab')}${stab==='ch'?over+secs:stab==='train'?'<div style="height:14px"></div>'+train.replace(/<h2[^>]*>S’entraîner<\/h2>/g,''):stab==='jury'?juryBox(k,true):docsT}`;
 };
 
 
@@ -1350,6 +1353,7 @@ $('#dock').addEventListener('lg-change',e=>nav(e.detail.value));
 const segAct=b=>{const d=b.dataset;
  if(d.go){nav(d.go);return}
  if(d.pref){const k=b.closest('[data-k]').dataset.k;SET[k]=d.pref;saveSet();applySet();if(k==='style')setTimeout(render,250);return}
+ if(d.stab){R.stab=d.stab;render();return}
  if(d.tab){R.tab=d.tab;EX=null;if(R.id){TABM[R.id]=d.tab;try{localStorage.setItem('prepa-tabs',JSON.stringify(TABM))}catch(e){}saveSet();}render()}
  else if(d.ltab){L.tab=d.ltab;L.shown=false;render()}
  else if(d.ftab){F.tab=d.ftab;render()}
@@ -1412,6 +1416,7 @@ app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.clo
  if(t.id==='kfs'){cardFull(!document.body.classList.contains('kfull'));return}
  if(d.kg){cardGrade(d.kg==='1');return}
  if(t.id==='kall'){cardStart(R.id,true);render();return}
+ if(d.stab){R.stab=d.stab;render();return}
  if(d.tab){R.tab=d.tab;EX=null;render()}
  else if(d.gen){genExo(+d.gen)}
  else if(d.step){EX.step=+d.step;showExo(EX.step)}
