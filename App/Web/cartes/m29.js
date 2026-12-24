@@ -1,0 +1,28 @@
+/* Cartes de révision : [clé, type, recto, verso]. Ne jamais changer une clé : la progression en dépend. */
+(window.CARTES=window.CARTES||{}).m29=[
+ ["001", "def", "Que contient la boule ouverte de centre \\(a\\) et de rayon \\(r\\) dans \\(\\mathbb R^2\\) ?", "Les points \\(x\\in\\mathbb R^2\\) tels que \\(\\|x-a\\|\\lt r\\)."],
+ ["002", "def", "Quand dit-on que \\(U\\subset\\mathbb R^2\\) est un ouvert ?", "Quand tout point de \\(U\\) est le centre d’une boule ouverte incluse dans \\(U\\)."],
+ ["003", "def", "Quand \\(f:U\\to\\mathbb R\\) est-elle continue en \\(a\\in U\\subset\\mathbb R^2\\) ?", "\\(\\forall\\varepsilon\\gt 0,\\ \\exists\\alpha\\gt 0,\\ \\forall x\\in U,\\)<br>\\(\\|x-a\\|\\leqslant\\alpha\\Rightarrow|f(x)-f(a)|\\leqslant\\varepsilon\\)"],
+ ["004", "def", "Définir la dérivée partielle \\(\\dfrac{\\partial f}{\\partial x}(a,b)\\).", "\\(\\displaystyle\\lim_{t\\to0}\\frac{f(a+t,b)-f(a,b)}t\\)"],
+ ["005", "methode", "Comment calcule-t-on \\(\\dfrac{\\partial f}{\\partial x}\\) en pratique ?", "On dérive par rapport à \\(x\\) en considérant \\(y\\) comme une constante."],
+ ["006", "def", "Définir le gradient de \\(f\\) en \\((a,b)\\).", "\\(\\nabla f(a,b)=\\left(\\dfrac{\\partial f}{\\partial x}(a,b),\\dfrac{\\partial f}{\\partial y}(a,b)\\right)\\)"],
+ ["007", "def", "Quand dit-on que \\(f\\) est de classe \\(\\mathcal C^1\\) sur l’ouvert \\(U\\) ?", "Quand ses deux dérivées partielles existent et sont continues sur \\(U\\)."],
+ ["008", "piege", "\\(f\\) a deux dérivées partielles en \\((a,b)\\). Est-elle continue en \\((a,b)\\) ?", "Pas forcément.<br><small>C’est vrai si \\(f\\) est de classe \\(\\mathcal C^1\\). Contre-exemple en \\((0,0)\\) : \\(\\frac{xy}{x^2+y^2}\\), prolongée par \\(0\\).</small>"],
+ ["009", "thm", "\\(f\\) est de classe \\(\\mathcal C^1\\). Quel est son développement limité à l’ordre \\(1\\) en \\(a\\) ?", "\\(f(a+h)=f(a)+\\langle\\nabla f(a),h\\rangle+\\underset{h\\to0}o(\\|h\\|)\\)"],
+ ["010", "thm", "Quelle est l’équation du plan tangent à \\(z=f(x,y)\\) au point \\((a,b)\\) ?", "\\(\\begin{gathered}z=f(a,b)+\\dfrac{\\partial f}{\\partial x}(a,b)(x-a)\\\\[.5em]+\\dfrac{\\partial f}{\\partial y}(a,b)(y-b)\\end{gathered}\\)"],
+ ["011", "thm", "\\(f\\) est de classe \\(\\mathcal C^1\\) et \\(x,y\\) sont dérivables. Que vaut la dérivée de \\(t\\mapsto f(x(t),y(t))\\) ?", "\\(\\begin{gathered}x'(t)\\dfrac{\\partial f}{\\partial x}\\big(x(t),y(t)\\big)\\\\[.5em]+y'(t)\\dfrac{\\partial f}{\\partial y}\\big(x(t),y(t)\\big)\\end{gathered}\\)"],
+ ["012", "def", "Définir la dérivée de \\(f\\) en \\(a\\) selon le vecteur \\(v\\).", "\\(D_vf(a)=\\displaystyle\\lim_{t\\to0}\\frac{f(a+tv)-f(a)}t\\)"],
+ ["013", "thm", "\\(f\\) est de classe \\(\\mathcal C^1\\). Exprimer \\(D_vf(a)\\) avec le gradient.", "\\(\\langle\\nabla f(a),v\\rangle\\)"],
+ ["014", "thm", "Dans quelle direction \\(f\\) augmente-t-elle le plus vite près de \\(a\\), si \\(\\nabla f(a)\\neq0\\) ?", "Dans celle de \\(\\nabla f(a)\\)."],
+ ["015", "thm", "Que peut-on dire du gradient par rapport aux lignes de niveau de \\(f\\) ?", "Il leur est orthogonal."],
+ ["016", "thm", "\\(f\\) est de classe \\(\\mathcal C^1\\) sur un ouvert et a un extremum local en \\(a\\). Que peut-on dire de \\(\\nabla f(a)\\) ?", "\\(\\nabla f(a)=0\\)<br><small>On dit que \\(a\\) est un point critique.</small>"],
+ ["017", "piege", "\\(\\nabla f(a)=0\\). \\(f\\) a-t-elle un extremum local en \\(a\\) ?", "Pas forcément.<br><small>\\(f(x,y)=x^2-y^2\\) en \\((0,0)\\) : c’est un point selle.</small>"],
+ ["018", "methode", "\\(a\\) est un point critique de \\(f\\). Comment étudie-t-on à la main si c’est un extremum ?", "On étudie le signe de \\(f(a+h)-f(a)\\) pour \\(h\\) petit."],
+ ["019", "methode", "Comment montre-t-on qu’une fonction n’a pas de limite en \\((0,0)\\) ?", "On trouve deux chemins vers \\((0,0)\\) qui donnent des limites différentes, par exemple \\(y=0\\) et \\(y=x\\)."],
+ ["020", "methode", "Comment montre-t-on que \\(f(x,y)\\to0\\) en \\((0,0)\\) avec les coordonnées polaires ?", "On pose \\(x=r\\cos\\theta\\), \\(y=r\\sin\\theta\\) et on majore \\(|f|\\) par une fonction de \\(r\\) seul qui tend vers \\(0\\)."],
+ ["021", "thm", "\\(f\\) est de classe \\(\\mathcal C^1\\) sur \\(\\mathbb R^2\\) et \\(\\nabla f=0\\) partout. Que peut-on conclure ?", "\\(f\\) est constante."],
+ ["022", "exo", "Quelles sont les fonctions \\(f\\) de classe \\(\\mathcal C^1\\) sur \\(\\mathbb R^2\\) telles que \\(\\dfrac{\\partial f}{\\partial x}=0\\) ?", "Les \\(f(x,y)=g(y)\\), avec \\(g\\) de classe \\(\\mathcal C^1\\) sur \\(\\mathbb R\\)."],
+ ["023", "exo", "Quels sont les points critiques de \\(f(x,y)=x^2+y^2-2x\\) ?", "Un seul : \\((1,0)\\).<br><small>\\(f(x,y)=(x-1)^2+y^2-1\\), donc c’est un minimum global.</small>"],
+ ["024", "thm", "\\(g(r,\\theta)=f(r\\cos\\theta,r\\sin\\theta)\\) avec \\(f\\) de classe \\(\\mathcal C^1\\). Que vaut \\(\\dfrac{\\partial g}{\\partial r}\\) ?", "\\(\\cos\\theta\\,\\dfrac{\\partial f}{\\partial x}+\\sin\\theta\\,\\dfrac{\\partial f}{\\partial y}\\)<br><small>Les dérivées de \\(f\\) sont prises en \\((r\\cos\\theta,r\\sin\\theta)\\).</small>"],
+ ["025", "demo", "<b>Démontrer</b><br>Si \\(f\\) de classe \\(\\mathcal C^1\\) a un extremum local en \\(a\\), à l’intérieur d’un ouvert, alors \\(\\nabla f(a)=0\\).", "<ol><li>On fixe une variable et on fait varier l’autre.</li><li>La fonction d’une variable obtenue a un extremum local en un point intérieur.</li><li>Sa dérivée y est donc nulle : c’est une dérivée partielle de \\(f\\).</li></ol>"]
+];
