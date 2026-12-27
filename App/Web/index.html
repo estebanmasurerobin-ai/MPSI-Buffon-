@@ -678,6 +678,7 @@ html[data-dev] #app>.acts:has(+.glass),html[data-dev] #app[data-v=erreurs]>.acts
 [data-dev=iphone] #app .row.lk .btn.up{margin-left:50px}
 /* iPhone : « Informatique » (petit iPhone) et « Thermodynamique 0 / 5 » (texte Grande) restent dans la marge */
 [data-dev=iphone]{--t1:min(52px,13.2vw)}
+html[data-dev=iphone] #app:is([data-v=subject],[data-v=methode]){--t1:min(50px,11.2vw)}html[data-dev=iphone][data-text=l] #app:is([data-v=subject],[data-v=methode]){--t1:min(46px,10.4vw)} /* « Mathématiques » tient sur une ligne */
 html[data-dev=iphone][data-text=l]{--t1:min(52px,11.4vw);--t2:min(31px,6.6vw)}
 /* iPad couché : « Voir la réponse » visible sans défiler (même hauteur de carte que sur iPhone) */
 @media(max-height:900px){html[data-dev=ipad] body:not(.kfull) .kcard{min-height:200px}}
@@ -861,7 +862,7 @@ const mathsREF=[
  {t:'Poly de cours complet de MPSI',s:'',u:'https://mpsilamartin.github.io/maths/cours/TOU.pdf'},
  {t:'Exercices corrigés et formulaires',s:'',u:'https://www.bibmath.net/'},
  {t:'Exercices de colle niveau X-ENS (MPSI étoile)',s:'',u:'https://www.math.ens.psl.eu/~budzinski/colles.pdf'},
- {t:'Programme officiel de maths MPSI (2021)',s:'',u:'https://cache.media.education.gouv.fr/file/SPE1-MEN-MESRI-4-2-2021/64/8/spe779_annexe_1373648.pdf'}];
+ {t:'Programme officiel de mathématiques MPSI (2021)',s:'',u:'https://cache.media.education.gouv.fr/file/SPE1-MEN-MESRI-4-2-2021/64/8/spe779_annexe_1373648.pdf'}];
 const siREF=[
  {t:'Cours MPSI-PCSI : polys de cours corrigés',s:'',u:'https://sciencesindustrielles.com/cours/mpsi-pcsi/'},
  {t:'Annales de concours',s:'',u:'https://sciencesindustrielles.com/annales/'},
@@ -962,7 +963,7 @@ const infoREF=[
 const infoDS=[w('DS 1 corrigé','ds/ds1_correction/','Corrigé en ligne'),w('DS 2 : énoncé','ds/ds2/','Énoncé'),w('DS 2 : corrigé','ds/DS2corrig%C3%A9/','Corrigé en ligne'),w('DS 3 : corrigé','ds/ds3/ds3_cor/','Corrigé en ligne'),w('DS 4 : coloriage de graphe','ds/ds4/ds_coloring/','Énoncé'),w('DS 4 : corrigé','ds/ds4/ds_coloring_cor/','Corrigé en ligne'),lh('DS Autour des nombres premiers','DS01-nombresPremiers.pdf','DS01-correction.pdf'),lh('DS Gestion de la salle d’étude','DS02-2025-salleEtude.pdf','DS02-2025-correction.pdf'),lh('Fiche de révision DS 1','revisions01.pdf'),lh('Fiche de révision DS 2','revisions02.pdf')];
 
 const SUB={
- maths:{n:'Maths',c:['#2b5bd7','#5ec8ff','#8a6bff'],ic:'∑',ch:maths,extra:[{t:'Les références',items:mathsREF},{t:'Devoirs surveillés',items:mathsDS}],tabs:['Cours','Exercices','DM']},
+ maths:{n:'Mathématiques',c:['#2b5bd7','#5ec8ff','#8a6bff'],ic:'∑',ch:maths,extra:[{t:'Les références',items:mathsREF},{t:'Devoirs surveillés',items:mathsDS}],tabs:['Cours','Exercices','DM']},
  physique:{n:'Physique',c:['#ff7a45','#ffc145','#ff4f8b'],ic:'Φ',ch:physique,extra:[{t:'Devoirs surveillés corrigés',items:physDS},{t:'Les références',items:physREF},{t:'Documents pour toute l’année',items:physDocs}],tabs:['Cours','Exercices','DM']},
  chimie:{n:'Chimie',c:['#c2410c','#ff8f6b','#e0457b'],ic:'⚗',ch:chimie,extra:[{t:'Les références',items:chimREF}],tabs:['Cours','Exercices','DM']},
  si:{n:'Sciences de l’ingénieur',c:['#10a37f','#52d6a0','#2b8cd7'],ic:'⚙',ch:si,extra:{t:'Les références',items:siREF},tabs:['Cours','Exercices','DM']},
@@ -1096,7 +1097,7 @@ const bmHTML=(d,key)=>{const [typ,code]=key.split('/'),ch=bmInfo(key).ch;return 
  <div class="bmen">${x.en}</div>${x.ind?`<details class="bmf"><summary>Indication</summary><div class="bmin">${x.ind}</div></details>`:''}${x.cor?`<details class="bmf"><summary>Corrigé</summary><div class="bmin">${x.cor}</div></details>`:''}
  <div class="bma"><button class="${!r||r.ok?'on':''}" data-bmr="${k}|${ch}|1|${x.n}">${r&&r.ok?'Réussi':'Je l’ai réussi'}</button><button class="${r&&!r.ok?'on':''}" data-bmr="${k}|${ch}|0|${x.n}">À revoir</button></div></section>`}).join('')};
 const vBm=()=>{const id=parse().id,i=bmInfo(id);setSky(SUB.maths.c);setTimeout(()=>openBm(id),0);
- return `<a class="back" href="${i.ch?'#c-'+i.ch:'#s-maths'}">‹ ${esc(i.cht||'Maths')}</a><h1>${esc(KIND[i.typ]||'Exercices')}</h1><div class="bmsrc"><span class="sub">BibMath${i.l?' · '+esc(i.l):''}</span><a class="bmw" href="${esc(bmUrl(id))}" rel="noopener" aria-label="Ouvrir sur le web">${COMPASS}</a></div><div id="bmv" class="bmv"><div class="glass card note">Ouverture…</div></div>`};
+ return `<a class="back" href="${i.ch?'#c-'+i.ch:'#s-maths'}">‹ ${esc(i.cht||'Mathématiques')}</a><h1>${esc(KIND[i.typ]||'Exercices')}</h1><div class="bmsrc"><span class="sub">BibMath${i.l?' · '+esc(i.l):''}</span><a class="bmw" href="${esc(bmUrl(id))}" rel="noopener" aria-label="Ouvrir sur le web">${COMPASS}</a></div><div id="bmv" class="bmv"><div class="glass card note">Ouverture…</div></div>`};
 async function openBm(id){const box=$('#bmv');if(!box)return;const key=id.split('~')[0],n=+(id.split('~')[1]||0);
  try{let d=BMC[key];if(!d){const r=await fetch('prepa-app://app/doc?u='+encodeURIComponent(bmUrl(id)));if(!r.ok)throw 0;d=bmParse(await r.text());if(!d.items.length)throw 0;BMC[key]=d}
   if(!$('#bmv'))return;box.innerHTML=bmHTML(d,key);renderMath(box,{...d.mac});
@@ -1141,7 +1142,7 @@ function makeDB(){const a=maths.filter(c=>S.progress[c.id]?.s).map(c=>c.id);cons
  DB.items=DUR[DB.dur].map(st=>{let c=pool.filter(x=>Math.abs(x.st-st)<=(st>=4?1:0)&&!used.has(x.key)&&!chs.has(x.ch));if(!c.length)c=pool.filter(x=>!used.has(x.key));const x=c[Math.floor(Math.random()*c.length)];used.add(x.key);chs.add(x.ch);return x});
  DB.end=Date.now()+DB.dur*60000;DB.res={}}
 const vDS=()=>{setSky(SUB.maths.c);const it=DB.items;
- const head=`<a class="back" href="#s-maths">‹ Maths</a><h1>DS blanc</h1>`;
+ const head=`<a class="back" href="#s-maths">‹ Mathématiques</a><h1>DS blanc</h1>`;
  if(!it)return head+`<div class="glass card"><label style="display:flex;align-items:center;gap:12px">Durée<select id="dbdur" style="width:auto;margin:0">${[[60,'1 h · 3 exercices'],[120,'2 h · 4 exercices'],[240,'4 h · 5 exercices']].map(([v,l])=>`<option value="${v}"${DB.dur==v?' selected':''}>${l}</option>`).join('')}</select></label><div class="acts" style="margin-top:12px"><button id="dbgo">Commencer</button></div></div>`;
  const done=Object.keys(DB.res).length,ok=Object.values(DB.res).filter(Boolean).length;
  return head+`<div class="glass card" style="text-align:center"><div class="note">Temps restant</div><b id="dbchrono" style="font-size:44px;font-variant-numeric:tabular-nums">--:--</b></div>
@@ -1165,7 +1166,7 @@ const vST=()=>{setSky(SPECIAL.home);
  <div class="tiles">${[['Jours d’affilée',streak(),'#ff9f45'],['Record',best,'#8a6bff'],['Exercices réussis',okN,'#2b5bd7'],['Taux de réussite',tried?Math.round(100*okN/tried)+' %':'–','#10a37f']].map(([l,n,c])=>`<div class="tile glass"><div style="font-size:40px;font-weight:700;color:${c};line-height:1">${n}</div><h3>${l}</h3></div>`).join('')}</div>
  <h2>Les 5 dernières semaines</h2><div class="glass card"><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:520px;margin:0 auto">${last.map(([k,n])=>`<div title="${k} : ${n} action${n>1?'s':''}" style="aspect-ratio:1;border-radius:6px;background:${n?`color-mix(in srgb,#ff9f45 ${Math.min(100,25+n*8)}%,transparent)`:'var(--hair)'}"></div>`).join('')}</div></div>
  <h2>Avancement du programme</h2><div class="list glass">${subjProg}</div>
- ${grp.length?`<h2>Exercices de maths par thème</h2><div class="list glass">${grp.map(([g,o,n])=>bar(g,o,n,'#2b5bd7',o+' réussis sur '+n)).join('')}</div>`:''}
+ ${grp.length?`<h2>Exercices de mathématiques par thème</h2><div class="list glass">${grp.map(([g,o,n])=>bar(g,o,n,'#2b5bd7',o+' réussis sur '+n)).join('')}</div>`:''}
  ${weak.length?`<h2>Chapitres à retravailler</h2><div class="list glass">${weak.map(([c,o,n])=>`<a class="row" href="#c-${c.id}"><span class="tx"><span class="t">${esc(c.t)}</span><br><span class="s">${o} réussis sur ${n}</span></span><span class="chev">›</span></a>`).join('')}</div>`:''}
  ${vl.length?`<h2>Vocabulaire</h2><div class="list glass">${vl.map(([l,m,n,e])=>bar(l,m,n,'#ff4f8b',m+' maîtrisés sur '+n+(e?' · '+e+' en erreur':''))).join('')}</div>`:''}
  <h2>Erreurs</h2><div class="glass card"><div class="q" style="margin:0">${erOpen} à retravailler</div><p class="note">${er.length-erOpen} comprises depuis le début.</p></div>`};
@@ -1382,7 +1383,7 @@ const nat=m=>{try{window.webkit.messageHandlers.prepa.postMessage(m)}catch(e){}}
 let AG=null; // {evenements:[{t,d,f,j,lieu,c}], listes:{nom:[{id,t,d}]}, calendriers:[], listesRappels:[]}
 window.prepaNative={coches(o){setCoche(o.cle,o.choisis)},bm(n,t){BMST=[n,t];const e=document.getElementById('bmst');if(e)e.textContent=n+' / '+t},dl(n,t){DLST=[n,t];const e=document.getElementById('dlst');if(e)e.textContent=n+' / '+t},planifie(ok,rap){calMsg(ok?(rap?'Rappel ajouté à Rappels.':'Ajouté à ton Calendrier.'):'Pas ajouté : autorise '+(rap?'Rappels':'le Calendrier')+' dans les réglages de l’appareil.')},agenda(a){AG=a;if(['accueil','reglages'].includes(parse().v)&&!saisie())render()},go(h){location.hash=h},onglet(v){nav(v)},verresPrets(on){on?document.documentElement.dataset.verres='1':delete document.documentElement.dataset.verres},verre(id,v){verres.choisi(id,v)},reponses(l){for(const r of l||[]){const v=S.vocab[r.id];if(v)grade(v,r.su==='1','')}render()}};
 /* Tous les documents à garder sur l'appareil (app native) : PDF des sites et notebooks, sauf Bertault et BibMath */
-let DLST=null,BMST=null,AGI=0;const APPV='27 déc. 22 h 31';
+let DLST=null,BMST=null,AGI=0;const APPV='27 déc. 22 h 59';
 const allDocs=()=>{const out=new Set(),add=x=>{if(!x)return;if(x.nb){out.add(nbSrc(x.nb));return}for(const u of [x.u,x.u2]){if(!u||!/^https?:/.test(u)||/bertault|bibmath/i.test(u))continue;const m=u.match(/drive\.google\.com\/file\/d\/([^/]+)/);if(m)out.add('https://drive.usercontent.google.com/download?id='+m[1]+'&export=download');else if(/\.pdf($|\?)/i.test(u))out.add(u)}};
  for(const k in SUB){const s=SUB[k];for(const c of s.ch){for(const t of ['cours','exos','dm'])(c[t]||[]).forEach(add);for(const t of ['cours','exos'])carFor(c.id,t).forEach(add)}[].concat(s.extra||[]).forEach(e=>(e.items||[]).forEach(add));carExtra(k).forEach(([t,a])=>a.forEach(add))}
  try{(THEME.l||[]).forEach(add);LMETH.forEach(add)}catch(e){}return [...out]};
@@ -1556,13 +1557,13 @@ const LMETH=[{t:'Sujet d’anglais X-ENS 2024 (écrit)',u:XU+'2024%20MP-MPI-PC-P
 const JR={
  mpE:['Rapport du jury, écrits Mines-Ponts 2025','https://concoursminesponts.fr/wp-content/uploads/2025/10/Rapport-Ecrit-2025-VF.pdf'],
  mpO:['Rapport du jury, oraux Mines-Ponts 2025','https://mpi-lamartin.github.io/assets/files/2025_rapport_minesponts_oral-2db8774015a755f85761b4ee095c3989.pdf'],
- ceO:['Rapport du jury, oraux de maths Centrale 2025','https://mpi-lamartin.github.io/assets/files/2025_rapport_centrale_oral-806475ff741e9c415edcf229446714ad.pdf'],
- ce1:['Rapport du jury, maths 1 Centrale MP 2025','https://bibmath.net/pbs/centrale/centralemp_2025_1_rapport.pdf'],
- ce2:['Rapport du jury, maths 2 Centrale MP 2025','https://bibmath.net/pbs/centrale/centralemp_2025_2_rapport.pdf'],
+ ceO:['Rapport du jury, oraux de mathématiques Centrale 2025','https://mpi-lamartin.github.io/assets/files/2025_rapport_centrale_oral-806475ff741e9c415edcf229446714ad.pdf'],
+ ce1:['Rapport du jury, mathématiques 1 Centrale MP 2025','https://bibmath.net/pbs/centrale/centralemp_2025_1_rapport.pdf'],
+ ce2:['Rapport du jury, mathématiques 2 Centrale MP 2025','https://bibmath.net/pbs/centrale/centralemp_2025_2_rapport.pdf'],
  cP1:['Rapport du jury, physique-chimie 1 Centrale MP 2025','https://www.doc-solus.fr/prepa/sci/adc/pdf/rapports.pdf/2025/MP_PHYSIQUE_CENTRALE_1_2025.rapport.pdf'],
  e3P:['Rapport du jury, physique-chimie e3a MP 2025','https://www.doc-solus.fr/prepa/sci/adc/pdf/rapports.pdf/2025/MP_PHYSIQUE_E3A_1_2025.rapport.pdf'],
  ccP:['Rapport du jury, physique-chimie CCINP MP 2025','https://www.doc-solus.fr/prepa/sci/adc/pdf/rapports.pdf/2025/MP_PHYSIQUE_CCP_1_2025.rapport.pdf'],
- xMo:['Rapport du jury, oral de maths X MP 2025',XU+'Oral_MP_Maths%20OK.pdf'],
+ xMo:['Rapport du jury, oral de mathématiques X MP 2025',XU+'Oral_MP_Maths%20OK.pdf'],
  xPo:['Rapport du jury, oral de physique X MP 2025',XU+'Oral_MP_%20Phys%20OK.pdf'],
  xCo:['Rapport du jury, oral de chimie X MP 2024',XU+'2024%20MP%20RAPPORT%20ORAL%20DE%20CHIMIE.pdf'],
  xPS:['Rapport du jury, écrit de physique et SI X MP 2025',XU+'Ecrits_MP_Physique%20et%20SI%20OK.pdf'],

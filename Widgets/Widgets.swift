@@ -239,7 +239,7 @@ enum MatiereChoisie: String, AppEnum {
     case maths, physique, chimie, info, si, francais, anglais = "l-anglais", espagnol = "l-espagnol"
     static var typeDisplayRepresentation: TypeDisplayRepresentation = "Matière"
     static var caseDisplayRepresentations: [MatiereChoisie: DisplayRepresentation] = [
-        .maths: "Maths", .physique: "Physique", .chimie: "Chimie", .info: "Informatique",
+        .maths: "Mathématiques", .physique: "Physique", .chimie: "Chimie", .info: "Informatique",
         .si: "Sciences de l’ingénieur", .francais: "Français-philo", .anglais: "Anglais", .espagnol: "Espagnol"]
 }
 struct ChoixMatiere: WidgetConfigurationIntent {

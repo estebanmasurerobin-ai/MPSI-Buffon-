@@ -50,7 +50,7 @@ struct Instantane: Codable {
         citationDuJour: Citation(texte: "Un chef-d’œuvre, c’est une victoire sur l’impossible.",
                                  auteur: "Zola", oeuvre: "L’Œuvre"),
         reprendre: Reprise(titre: "Réactions acido-basiques", sousTitre: "Chimie", lien: "prepa://c-p-C3"),
-        matieres: [Matiere(id: "maths", nom: "Maths", faits: 8, total: 30, symbole: "sum"),
+        matieres: [Matiere(id: "maths", nom: "Mathématiques", faits: 8, total: 30, symbole: "sum"),
                    Matiere(id: "physique", nom: "Physique", faits: 6, total: 26, symbole: "atom"),
                    Matiere(id: "chimie", nom: "Chimie", faits: 2, total: 9, symbole: "flask"),
                    Matiere(id: "info", nom: "Informatique", faits: 4, total: 14, symbole: "chevron.left.forwardslash.chevron.right"),
