@@ -185,7 +185,11 @@ struct Vide: View {
 struct Fond: ViewModifier {
     func body(content: Content) -> some View {
         content.containerBackground(for: .widget) {
+            #if os(macOS)
+            Charte.nuit      // Mac : couleurs unies
+            #else
             LinearGradient(colors: [Charte.carte, Charte.nuit], startPoint: .top, endPoint: .bottom)
+            #endif
         }
     }
 }
