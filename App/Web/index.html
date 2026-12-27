@@ -540,6 +540,7 @@ html.etroit #app[data-v=accueil] .dhead{flex-wrap:wrap}
 .mtab b{font-weight:600;display:block;line-height:1.35}.mtab td span{color:var(--mute);font-size:15px}
 .mtab .mc{width:26%;padding:0 14px}.mc i{display:block;height:5px;border-radius:5px;background:var(--acc)}
 .mtab .mk{width:1%;text-align:right;font-weight:600;color:var(--acc);white-space:nowrap;padding-left:12px}
+html[data-dev=iphone][data-text=l] .mtab .mk{white-space:normal;width:26%}html[data-dev=iphone][data-text=l] .mtab .mc{padding:0 8px}
 .mtl{list-style:none;margin:0;padding:0}.mtl li{position:relative;padding:0 0 18px 24px;display:flex;flex-direction:column;gap:3px;font-size:17px;line-height:1.45}
 .mtl li::before{content:'';position:absolute;left:0;top:7px;width:9px;height:9px;border-radius:50%;background:var(--acc)}
 .mtl li:not(:last-child)::after{content:'';position:absolute;left:4px;top:22px;bottom:-3px;width:1px;background:rgba(242,193,78,.35)}
@@ -1383,7 +1384,7 @@ const nat=m=>{try{window.webkit.messageHandlers.prepa.postMessage(m)}catch(e){}}
 let AG=null; // {evenements:[{t,d,f,j,lieu,c}], listes:{nom:[{id,t,d}]}, calendriers:[], listesRappels:[]}
 window.prepaNative={coches(o){setCoche(o.cle,o.choisis)},bm(n,t){BMST=[n,t];const e=document.getElementById('bmst');if(e)e.textContent=n+' / '+t},dl(n,t){DLST=[n,t];const e=document.getElementById('dlst');if(e)e.textContent=n+' / '+t},planifie(ok,rap){calMsg(ok?(rap?'Rappel ajouté à Rappels.':'Ajouté à ton Calendrier.'):'Pas ajouté : autorise '+(rap?'Rappels':'le Calendrier')+' dans les réglages de l’appareil.')},agenda(a){AG=a;if(['accueil','reglages'].includes(parse().v)&&!saisie())render()},go(h){location.hash=h},onglet(v){nav(v)},verresPrets(on){on?document.documentElement.dataset.verres='1':delete document.documentElement.dataset.verres},verre(id,v){verres.choisi(id,v)},reponses(l){for(const r of l||[]){const v=S.vocab[r.id];if(v)grade(v,r.su==='1','')}render()}};
 /* Tous les documents à garder sur l'appareil (app native) : PDF des sites et notebooks, sauf Bertault et BibMath */
-let DLST=null,BMST=null,AGI=0;const APPV='27 déc. 22 h 59';
+let DLST=null,BMST=null,AGI=0;const APPV='27 déc. 23 h 00';
 const allDocs=()=>{const out=new Set(),add=x=>{if(!x)return;if(x.nb){out.add(nbSrc(x.nb));return}for(const u of [x.u,x.u2]){if(!u||!/^https?:/.test(u)||/bertault|bibmath/i.test(u))continue;const m=u.match(/drive\.google\.com\/file\/d\/([^/]+)/);if(m)out.add('https://drive.usercontent.google.com/download?id='+m[1]+'&export=download');else if(/\.pdf($|\?)/i.test(u))out.add(u)}};
  for(const k in SUB){const s=SUB[k];for(const c of s.ch){for(const t of ['cours','exos','dm'])(c[t]||[]).forEach(add);for(const t of ['cours','exos'])carFor(c.id,t).forEach(add)}[].concat(s.extra||[]).forEach(e=>(e.items||[]).forEach(add));carExtra(k).forEach(([t,a])=>a.forEach(add))}
  try{(THEME.l||[]).forEach(add);LMETH.forEach(add)}catch(e){}return [...out]};
