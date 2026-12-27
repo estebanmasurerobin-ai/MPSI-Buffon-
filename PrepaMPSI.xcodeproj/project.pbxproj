@@ -76,6 +76,7 @@
 		DACB94F417F6BF8D22AB6CE8 /* Widgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widgets.entitlements; sourceTree = "<group>"; };
 		E14BB47400BDB045A1D0B8AC /* PrepaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrepaApp.swift; sourceTree = "<group>"; };
 		F947ABDB6067C8825AE798E7 /* Organisation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Organisation.swift; sourceTree = "<group>"; };
+		A1C0F16E5167E0A7E1D0C0F1 /* Signature.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signature.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -141,10 +142,19 @@
 			isa = PBXGroup;
 			children = (
 				66647A68F291F77B1C6794FB /* App */,
+				A1C0F16E5167E0A7E1D0C0F2 /* Config */,
 				8575E18052542955C904C5B1 /* Shared */,
 				7D73D680A56EC1BC3E2D0D82 /* Widgets */,
 				83981CEB2B294A82A146EA09 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		A1C0F16E5167E0A7E1D0C0F2 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				A1C0F16E5167E0A7E1D0C0F1 /* Signature.xcconfig */,
+			);
+			path = Config;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -199,11 +209,9 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					5638735A43B0F3827B8236D1 = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 					9DE5361ED507CAE887A47CA6 = {
-						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -358,6 +366,7 @@
 		};
 		BB50D1FEC84FC4466CC93641 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A1C0F16E5167E0A7E1D0C0F1 /* Signature.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -393,7 +402,6 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -419,6 +427,7 @@
 		};
 		BFC3BD5976116CCDDFE0D6E5 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A1C0F16E5167E0A7E1D0C0F1 /* Signature.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -454,7 +463,6 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;

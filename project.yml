@@ -7,13 +7,16 @@ options:
     iOS: "17.0"
     macOS: "14.0"
   createIntermediateGroups: true
+# L'équipe (Team) : voir Config/Signature.xcconfig
+configFiles:
+  Debug: Config/Signature.xcconfig
+  Release: Config/Signature.xcconfig
 settings:
   base:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "4.0"
     CURRENT_PROJECT_VERSION: "1"
     CODE_SIGN_STYLE: Automatic
-    DEVELOPMENT_TEAM: ""          # ton équipe : Xcode > Signing & Capabilities
 targets:
   PrepaMPSI:
     type: application
