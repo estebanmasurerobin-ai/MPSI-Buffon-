@@ -123,21 +123,20 @@ struct ChoixVerre: View {
     }
     /// Barre du haut (menu de côté fermé), comme celle d'Apple sur iPad : bouton du menu, onglets en mots, loupe
     private func barreDuHaut(_ w: CGFloat, _ h: CGFloat) -> some View {
-        let c: CGFloat = 50
+        let c1 = 1.3 * h, c2 = 1.15 * h      // proportions de la barre d'Apple
         return HStack(spacing: 0) {
-            bouton(etat.gauche, "Afficher le menu", "menu", c, h)
-            barre(w - 2 * c, h, fond: false).zIndex(1)
-            bouton(etat.droite, "Rechercher", "chercher", c, h)
+            bouton(etat.gauche, "Afficher le menu", "menu", c1, h).zIndex(2)
+            barre(w - c1 - c2, h, avant: c1, apres: c2).zIndex(1)     // la pilule passe sous les deux boutons
+            bouton(etat.droite, "Rechercher", "chercher", c2, h).zIndex(2)
         }
-        .background { pilule }
     }
-    /// La pilule sous la bulle, en verre d'Apple elle aussi (une seule couche : une de plus la rendrait grise)
-    @ViewBuilder private var pilule: some View {
-        if sansTransparence { Capsule().fill(Color(red: 0.086, green: 0.149, blue: 0.259)) } else { Color.clear.glassEffect(.regular, in: Capsule()) }
+    /// La pilule sous la bulle, en verre d'Apple elle aussi (une seule couche : une de plus la rendrait grise). Son bord suit la bulle qui appuie.
+    @ViewBuilder private func pilule(_ f: Pilule) -> some View {
+        if sansTransparence { f.fill(Color(red: 0.086, green: 0.149, blue: 0.259)) } else { Color.clear.glassEffect(.regular, in: f) }
     }
     private func bouton(_ d: Dessin?, _ nom: String, _ valeur: String, _ l: CGFloat, _ h: CGFloat) -> some View {
         Button { etat.agir(valeur) } label: {
-            Group { if let d { image(d).renderingMode(.template).resizable().frame(width: 22, height: 22) } else { Color.clear } }
+            Group { if let d { image(d).renderingMode(.template).resizable().frame(width: 0.45 * h, height: 0.45 * h) } else { Color.clear } }
                 .foregroundStyle(clair).frame(width: l, height: h).contentShape(Rectangle())
         }
         .buttonStyle(.plain).help(nom).accessibilityLabel(nom)
@@ -159,14 +158,14 @@ struct ChoixVerre: View {
     }
     private func elastique(_ d: CGFloat) -> CGFloat { 28 * (1 - exp(-d / 45)) }
 
-    private func barre(_ w: CGFloat, _ h: CGFloat, fond: Bool = true) -> some View {
-        let n = etat.verre.choix.count, b: CGFloat = 3
+    private func barre(_ w: CGFloat, _ h: CGFloat, avant: CGFloat = 0, apres: CGFloat = 0) -> some View {
+        let n = etat.verre.choix.count, b: CGFloat = etat.verre.fixe ? 0.065 * h : 3
         let iw = (w - 2 * b) / CGFloat(n), maxX = iw * CGFloat(n - 1)
         let aucun = etat.choisi < 0 && glisse == nil
         let brut = glisse ?? CGFloat(max(0, etat.choisi)) * iw
         let x = brut < 0 ? -elastique(-brut) : (brut > maxX ? maxX + elastique(brut - maxX) : brut)
         let actif = appuie || glisse != nil
-        let hRepos = h - 2 * b, hAppui = h + 9
+        let hRepos = h - 2 * b, hAppui = h + 12
         let bw = iw + (actif ? min(iw * 0.28, 26) : 0)
         let l = b + x + iw / 2 - bw / 2
         let cible = Goutte.Cible(l: l, r: l + bw, h: actif ? hAppui : hRepos, glisse: glisse != nil)
@@ -177,6 +176,7 @@ struct ChoixVerre: View {
             let r = CGRect(x: d.l, y: h / 2 - d.h / 2, width: max(1, d.r - d.l), height: d.h)
             let k = min(1, max(0, (d.h - hRepos) / (hAppui - hRepos)))
             ZStack(alignment: .topLeading) {
+                pilule(Pilule(bulle: r.offsetBy(dx: avant, dy: 0), force: aucun ? 0 : k)).frame(width: w + avant + apres, height: h).offset(x: -avant)
                 if !aucun {
                     ZStack {
                         Capsule().fill(Color.white.opacity(0.24 * (1 - k)))
@@ -195,7 +195,6 @@ struct ChoixVerre: View {
             }
             .frame(width: w, height: h, alignment: .topLeading)
         }
-        .background { if fond { pilule } }     // hors de l'animation : le verre n'est pas refait à chaque image
         .contentShape(Capsule())
         .gesture(DragGesture(minimumDistance: 0, coordinateSpace: .local)
             .updating($appuie) { _, s, _ in if !s { s = true } }
@@ -214,7 +213,7 @@ struct ChoixVerre: View {
                     if etat.images.indices.contains(i), let im = etat.images[i] {
                         image(im).renderingMode(.template).resizable().frame(width: 26 * z, height: 26 * z)
                     } else {
-                        Text(c.nom).font(.system(size: 16 * z, weight: colore ? .semibold : .medium)).lineLimit(1).minimumScaleFactor(0.7)
+                        Text(c.nom).font(.system(size: etat.verre.fixe ? 0.36 * h : 16 * z, weight: colore ? .semibold : .medium)).lineLimit(1).minimumScaleFactor(0.7)
                     }
                 }
                 .foregroundStyle(colore ? jaune : clair)
@@ -229,6 +228,38 @@ struct ChoixVerre: View {
             }
         }
         .padding(.horizontal, b)
+    }
+}
+
+/// La pilule : une capsule dont le bord se déforme en haut et en bas là où la bulle appuie, comme sur la barre d'Apple
+private struct Pilule: Shape {
+    var bulle: CGRect, force: CGFloat
+    func path(in r: CGRect) -> Path {
+        guard force > 0.01, bulle.width > 0 else { return Path(roundedRect: r, cornerRadius: r.height / 2) }
+        let m = r.midY, c = r.height / 2, monte = max(0, bulle.height / 2 - c - 2.5) * force, creux = 2.2 * force
+        // de combien le bord bouge à cet endroit : il monte sous la bulle et se creuse juste à côté
+        func ecart(_ x: CGFloat) -> CGFloat {
+            let d = min(x - bulle.minX, bulle.maxX - x) - 6      // positif : sous la bulle
+            if d >= 14 { return monte }
+            if d >= 0 { let t = d / 14; return monte * t * t * (3 - 2 * t) }
+            if d > -22 { let s = sin(.pi * -d / 22); return -creux * s * s }
+            return 0
+        }
+        func bord(_ x: CGFloat) -> CGFloat {       // demi-hauteur de la capsule, déformée
+            let e = min(x - r.minX, r.maxX - x)
+            let y = e >= c ? c : sqrt(max(0, c * c - (c - e) * (c - e)))
+            return y * (1 + ecart(x) / c)
+        }
+        // points resserrés aux deux bouts ronds
+        var xs: [CGFloat] = (0...24).map { r.minX + c * (1 - cos(.pi / 2 * CGFloat($0) / 24)) }
+        xs += stride(from: r.minX + c + 1.5, to: r.maxX - c, by: 1.5)
+        xs += (0...24).map { r.maxX - c * (1 - sin(.pi / 2 * CGFloat($0) / 24)) }
+        var p = Path()
+        p.move(to: CGPoint(x: xs[0], y: m))
+        for x in xs { p.addLine(to: CGPoint(x: x, y: m - bord(x))) }
+        for x in xs.reversed() { p.addLine(to: CGPoint(x: x, y: m + bord(x))) }
+        p.closeSubpath()
+        return p
     }
 }
 
