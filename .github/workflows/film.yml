@@ -1,0 +1,56 @@
+name: Film des verres
+on:
+  push:
+    branches: [claude/project-thread-gd51zg]
+permissions: {contents: write}
+jobs:
+  iphone:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shader de la bulle (iPhone, iPad, simulateur)
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"; xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
+          f() { xcrun -sdk $1 metal $2 -c Outils/Lentille.metal -o /tmp/$3.air && xcrun -sdk $1 metallib /tmp/$3.air -o App/$3.metallib; }
+          f iphoneos -mios-version-min=17.0 LentilleIOS; f iphonesimulator -mios-simulator-version-min=17.0 LentilleSim; ls -la App/*.metallib
+          brew install xcodegen; mv App/LentilleSim.metallib /tmp/; xcodegen; mkdir -p .github/film/sortie; cp PrepaMPSI.xcodeproj/project.pbxproj .github/film/sortie/projet.txt; mv /tmp/LentilleSim.metallib App/
+      - name: Projet de test (sans téléchargement des documents des sites)
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"; xcodebuild -version
+          brew install xcodegen || true
+          sed -i '' 's/{ prechargerTout(l) }/{ _ = l }/' App/Pont.swift
+          cp .github/film/film.yml film.yml && xcodegen --spec film.yml
+      - name: Compiler
+        run: xcodebuild -project PrepaMPSI.xcodeproj -scheme Film -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO build-for-testing -quiet
+      - name: Filmer
+        run: |
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];l=[(k,x) for k in sorted(d) if 'iOS-26' in k for x in d[k] if x['name'] in('iPhone 17','iPhone 17 Pro')];print(l[-1][1]['udid'])")
+          xcrun simctl boot $ID; xcrun simctl bootstatus $ID -b
+          xcrun simctl status_bar $ID override --time 9:41 --batteryState charged --batteryLevel 100
+          xcrun simctl install $ID "$(ls -d /tmp/dd/Build/Products/*iphonesimulator/*.app | grep -v Runner | head -1)"; xcrun simctl launch $ID fr.prepa-mpsi.app; sleep 40; xcrun simctl terminate $ID fr.prepa-mpsi.app
+          (xcrun simctl io $ID recordVideo --codec h264 --force /tmp/film.mov & echo $! > /tmp/pid)
+          xcodebuild -project PrepaMPSI.xcodeproj -scheme Film -destination "id=$ID" -derivedDataPath /tmp/dd -resultBundlePath /tmp/r.xcresult CODE_SIGNING_ALLOWED=NO -only-testing:Film/Film/testFilm test-without-building 2>&1 | grep -E "SEG|GRANDE|JURY|error|passed|failed" ; S=${PIPESTATUS[0]}
+          IP=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];l=[x for k in sorted(d) if 'iOS-26' in k for x in d[k] if x['name'].startswith('iPad Air 13') or x['name'].startswith('iPad Pro 11')];print(l[-1]['udid'])")
+          kill -INT $(cat /tmp/pid); sleep 5; xcrun simctl shutdown $ID
+          xcrun simctl boot $IP; xcrun simctl bootstatus $IP -b
+          xcodebuild -project PrepaMPSI.xcodeproj -scheme Film -destination "id=$IP" -derivedDataPath /tmp/dd -resultBundlePath /tmp/ri.xcresult CODE_SIGNING_ALLOWED=NO -only-testing:Film/Film/testIPad test-without-building 2>&1 | grep -E "error:|passed|failed"; exit $S
+      - if: always()
+        run: bash .github/film/deposer.sh /tmp/r.xcresult /tmp/film.mov iphone.mov
+  mac:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Projet de test
+        run: |
+          brew install xcodegen || true
+          sed -i '' 's/{ prechargerTout(l) }/{ _ = l }/' App/Pont.swift
+          cp .github/film/film.yml film.yml && xcodegen --spec film.yml
+      - name: Compiler
+        run: xcodebuild -project PrepaMPSI.xcodeproj -scheme FilmMac -destination 'platform=macOS' -derivedDataPath /tmp/dd CODE_SIGN_IDENTITY=- CODE_SIGN_ENTITLEMENTS= CODE_SIGN_STYLE=Manual build-for-testing -quiet
+      - name: Filmer
+        run: |
+
+          xcodebuild -project PrepaMPSI.xcodeproj -scheme FilmMac -destination 'platform=macOS' -derivedDataPath /tmp/dd -resultBundlePath /tmp/r.xcresult CODE_SIGN_IDENTITY=- CODE_SIGN_ENTITLEMENTS= CODE_SIGN_STYLE=Manual test-without-building 2>&1 | grep -E "SEG|error|passed|failed"; S=${PIPESTATUS[0]}
+          sleep 30; exit $S
+      - if: always()
+        run: bash .github/film/deposer.sh /tmp/r.xcresult /tmp/mac.mov mac.mov
