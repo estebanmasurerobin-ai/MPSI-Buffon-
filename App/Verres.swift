@@ -47,7 +47,28 @@ private let jaune = UIColor(red: 0.949, green: 0.757, blue: 0.306, alpha: 1)
         }
     }
     final class Voile: UIView {
-        override class var layerClass: AnyClass { CAGradientLayer.self }
+        // Même bleu que le fond de la page (--ciel dans index.html) : bleu nuit et lueur ovale de 900 × 520 en haut à droite
+        private let lueur = CAGradientLayer(), fondu = CAGradientLayer()
+        override init(frame: CGRect) {
+            super.init(frame: frame)
+            backgroundColor = UIColor(red: 10 / 255, green: 22 / 255, blue: 40 / 255, alpha: 1)
+            clipsToBounds = true
+            let bleu = UIColor(red: 40 / 255, green: 78 / 255, blue: 150 / 255, alpha: 1)
+            lueur.type = .radial
+            lueur.startPoint = CGPoint(x: 0.5, y: 0.5); lueur.endPoint = CGPoint(x: 1, y: 1)
+            lueur.colors = [bleu.withAlphaComponent(0.28).cgColor, bleu.withAlphaComponent(0).cgColor]; lueur.locations = [0, 0.7]
+            layer.addSublayer(lueur)
+            fondu.colors = [UIColor.black.cgColor, UIColor.black.cgColor, UIColor.clear.cgColor]; fondu.locations = [0, 0.78, 1]
+            layer.mask = fondu
+        }
+        required init?(coder: NSCoder) { fatalError("init(coder:) non utilisé") }
+        override func layoutSubviews() {
+            super.layoutSubviews()
+            CATransaction.begin(); CATransaction.setDisableActions(true)
+            lueur.frame = CGRect(x: bounds.width - 900, y: -0.08 * (superview?.bounds.height ?? bounds.height) - 520, width: 1800, height: 1040)
+            fondu.frame = bounds
+            CATransaction.commit()
+        }
     }
 
     private weak var web: WKWebView?
@@ -74,8 +95,6 @@ private let jaune = UIColor(red: 0.949, green: 0.757, blue: 0.306, alpha: 1)
         web.addSubview(plateauFixe)
         // Le fondu sous la barre d'état passe au-dessus des boutons, comme il passe au-dessus de la page
         voile.isUserInteractionEnabled = false
-        let nuit = UIColor(red: 0.039, green: 0.086, blue: 0.157, alpha: 1), g = voile.layer as? CAGradientLayer
-        g?.colors = [nuit.cgColor, nuit.cgColor, nuit.withAlphaComponent(0).cgColor]; g?.locations = [0, 0.78, 1]
         voile.isHidden = true
         voile.autoresizingMask = [.flexibleWidth]
         web.addSubview(voile)

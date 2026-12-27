@@ -107,8 +107,10 @@ html:root:root[data-style=nuit]{--bg:#0a1628;--panel:#12223d;--fg:#f3f1ea;--acce
  --serif:"Fraunces","Iowan Old Style","Palatino",Georgia,serif;color-scheme:dark}
 [data-style=nuit] body{background:#0a1628}
 [data-style=nuit] .sky i{opacity:0!important}
-[data-style=nuit] .sky{background:radial-gradient(900px 520px at 100% -8%,rgba(40,78,150,.28),transparent 70%),radial-gradient(700px 500px at -10% 105%,rgba(242,193,78,.06),transparent 70%)}
-html[data-dev=mac][data-style=nuit] .sky{background:none}html[data-dev=mac][data-style=nuit]{--glass:#0f1f38}html[data-dev=mac][data-style=nuit] #side{background:#091425;-webkit-backdrop-filter:none;backdrop-filter:none} /* Mac : couleurs unies, son moniteur montre les dégradés en anneaux */
+/* --ciel : la lueur bleue du haut, reprise par les bandes qui couvrent le haut de l'écran pour garder exactement le même bleu que le fond */
+:root{--ciel:radial-gradient(900px 520px at 100% -8%,rgba(40,78,150,.28),transparent 70%)}
+[data-style=nuit] .sky{background:var(--ciel),radial-gradient(700px 500px at -10% 105%,rgba(242,193,78,.06),transparent 70%)}
+html[data-dev=mac][data-style=nuit] .sky{background:none}html[data-dev=mac][data-style=nuit]{--glass:#0f1f38;--ciel:linear-gradient(#0a1628,#0a1628)}html[data-dev=mac][data-style=nuit] #side{background:#091425;-webkit-backdrop-filter:none;backdrop-filter:none} /* Mac : couleurs unies, son moniteur montre les dégradés en anneaux */
 [data-style=nuit] h1{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;font-variation-settings:"opsz" 96}
 [data-style=nuit] h2{font-family:var(--serif);font-weight:500;font-size:21px;letter-spacing:0}
 [data-style=nuit] h1::after{content:"";display:block;width:34px;height:2px;background:var(--gold);margin:12px 0 2px;border-radius:2px}
@@ -558,7 +560,7 @@ html[data-dev=iphone][data-text=l] .mtab .mk{white-space:normal;width:26%}html[d
 /* iPhone (app) : rien sous la barre d'état, codes iOS */
 [data-dev=iphone]{--st:max(env(safe-area-inset-top,0px),20px)}html[data-native=iphone]{--st:max(env(safe-area-inset-top,0px),59px);--ks:var(--st)}
 [data-dev=iphone] body:not(.kfull):not(.imm) #app{padding-top:calc(var(--st) + 20px)!important;position:relative}[data-dev=iphone] body:not(.kfull):not(.imm) #app:has(>.back){padding-top:calc(var(--st) + 74px)!important}[data-dev=iphone] #app>h1:first-of-type{margin-top:0!important;padding-right:64px}
-html[data-native=iphone] body:not(.kfull):not(.imm)::after{content:'';position:fixed;left:0;right:0;top:0;height:calc(var(--st) + 6px);background:linear-gradient(#0a1628 78%,rgba(10,22,40,0));z-index:40;pointer-events:none}
+html[data-native=iphone] body:not(.kfull):not(.imm)::after{content:'';position:fixed;left:0;right:0;top:0;height:calc(var(--st) + 6px);background:var(--ciel) 0 0/100vw 100vh no-repeat #0a1628;-webkit-mask-image:linear-gradient(#000 78%,#0000);mask-image:linear-gradient(#000 78%,#0000);z-index:40;pointer-events:none}
 [data-dev=iphone] .lg-capsule.gear{position:absolute!important;float:none!important;top:calc(var(--st) + 22px);right:16px;margin:0!important}
 [data-dev=iphone] #app>.back{position:absolute;top:calc(var(--st) + 22px);left:20px;margin:0}html[data-dev=iphone] #app h1{font-size:46px!important;line-height:1.08}html[data-dev=iphone] #app .chhead h1,html[data-dev=iphone] #app h1[style]{font-size:36px!important}
 [data-dev=iphone] .scard .sn{font-size:21px!important;overflow-wrap:anywhere;hyphens:manual;max-width:100%}[data-dev=iphone] .sgrid>.scard.big .sn{font-size:30px!important}
@@ -636,9 +638,9 @@ html.sideoff:is([data-dev=ipad],[data-dev=mac]) body:not(.kfull):not(.imm) #haut
 html[data-verres] #haut{opacity:0;pointer-events:none}
 /* Page défilée : les titres se fondent avant de passer sous la barre du haut */
 #voileh{display:none}
-html.sideoff:is([data-dev=ipad],[data-dev=mac]) body:not(.kfull):not(.imm) #voileh{display:block;position:fixed;z-index:5;top:0;left:0;right:0;height:calc(var(--ht) + var(--hb) + 34px);background:linear-gradient(#0a1628 72%,#0a162800);opacity:0;transition:opacity .2s;pointer-events:none}
+html.sideoff:is([data-dev=ipad],[data-dev=mac]) body:not(.kfull):not(.imm) #voileh{display:block;position:fixed;z-index:5;top:0;left:0;right:0;height:calc(var(--ht) + var(--hb) + 34px);background:var(--ciel) 0 0/100vw 100vh no-repeat #0a1628;-webkit-mask-image:linear-gradient(#000 72%,#0000);mask-image:linear-gradient(#000 72%,#0000);opacity:0;transition:opacity .2s;pointer-events:none}
 html.sideoff body.defile #voileh{opacity:1!important}
-html:not(.sideoff)[data-dev=ipad] body:not(.kfull):not(.imm) #voileh{display:block;position:fixed;z-index:4;top:0;left:var(--sw);right:0;height:calc(var(--ht) + 14px);background:linear-gradient(#0a1628 62%,#0a162800);opacity:0;transition:opacity .2s;pointer-events:none}
+html:not(.sideoff)[data-dev=ipad] body:not(.kfull):not(.imm) #voileh{display:block;position:fixed;z-index:4;top:0;left:var(--sw);right:0;height:calc(var(--ht) + 14px);background:var(--ciel) calc(-1 * var(--sw)) 0/100vw 100vh no-repeat #0a1628;-webkit-mask-image:linear-gradient(#000 62%,#0000);mask-image:linear-gradient(#000 62%,#0000);opacity:0;transition:opacity .2s;pointer-events:none}
 html:not(.sideoff)[data-dev=ipad] body.defile #voileh{opacity:1!important}
 #haut .hb{all:unset;box-sizing:border-box;flex:none;width:calc(var(--hb) * 1.3);height:var(--hb);display:grid;place-items:center;cursor:pointer;color:var(--ink);background:none!important}#haut .hb[data-h=chercher]{width:calc(var(--hb) * 1.15)}#haut .hb svg{width:calc(var(--hb) * .45);height:calc(var(--hb) * .45);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#haut .hb:focus-visible{outline:2px solid var(--gold);border-radius:999px}
 #haut .segw{flex:1 1 0;margin:0!important;max-width:none!important;background:none!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}#haut .segw::before,#haut .segw::after{display:none!important}
@@ -1439,7 +1441,7 @@ const nat=m=>{try{window.webkit.messageHandlers.prepa.postMessage(m)}catch(e){}}
 let AG=null; // {evenements:[{t,d,f,j,lieu,c}], listes:{nom:[{id,t,d}]}, calendriers:[], listesRappels:[]}
 window.prepaNative={coches(o){setCoche(o.cle,o.choisis)},bm(n,t){BMST=[n,t];const e=document.getElementById('bmst');if(e)e.textContent=n+' / '+t},dl(n,t){DLST=[n,t];const e=document.getElementById('dlst');if(e)e.textContent=n+' / '+t},planifie(ok,rap){calMsg(ok?(rap?'Rappel ajouté à Rappels.':'Ajouté à ton Calendrier.'):'Pas ajouté : autorise '+(rap?'Rappels':'le Calendrier')+' dans les réglages de l’appareil.')},agenda(a){AG=a;if(['accueil','reglages'].includes(parse().v)&&!saisie())render()},go(h){location.hash=h},onglet(v){nav(v)},verresPrets(on){on?document.documentElement.dataset.verres='1':delete document.documentElement.dataset.verres},verre(id,v){verres.choisi(id,v)},reponses(l){for(const r of l||[]){const v=S.vocab[r.id];if(v)grade(v,r.su==='1','')}render()}};
 /* Tous les documents à garder sur l'appareil (app native) : PDF des sites et notebooks, sauf Bertault et BibMath */
-let DLST=null,BMST=null,AGI=0;const APPV='27 déc. 23 h 16';
+let DLST=null,BMST=null,AGI=0;const APPV='27 déc. 23 h 32';
 const allDocs=()=>{const out=new Set(),add=x=>{if(!x)return;if(x.nb){out.add(nbSrc(x.nb));return}for(const u of [x.u,x.u2]){if(!u||!/^https?:/.test(u)||/bertault|bibmath/i.test(u))continue;const m=u.match(/drive\.google\.com\/file\/d\/([^/]+)/);if(m)out.add('https://drive.usercontent.google.com/download?id='+m[1]+'&export=download');else if(/\.pdf($|\?)/i.test(u))out.add(u)}};
  for(const k in SUB){const s=SUB[k];for(const c of s.ch){for(const t of ['cours','exos','dm'])(c[t]||[]).forEach(add);for(const t of ['cours','exos'])carFor(c.id,t).forEach(add)}[].concat(s.extra||[]).forEach(e=>(e.items||[]).forEach(add));carExtra(k).forEach(([t,a])=>a.forEach(add))}
  try{(THEME.l||[]).forEach(add);LMETH.forEach(add)}catch(e){}return [...out]};
