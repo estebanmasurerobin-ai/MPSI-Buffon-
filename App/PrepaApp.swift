@@ -19,6 +19,7 @@ struct PrepaApp: App {
                 .background(Color(red: 0.039, green: 0.086, blue: 0.157).ignoresSafeArea())
                 .onOpenURL { url in pont.ouvrir(url) }   // liens prepa:// des widgets
                 #if os(macOS)
+                .handlesExternalEvents(preferring: ["*"], allowing: ["*"])   // un widget réutilise la fenêtre ouverte
                 .frame(minWidth: 760, minHeight: 560)
                 #endif
         }

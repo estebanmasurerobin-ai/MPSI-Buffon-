@@ -26,7 +26,8 @@ struct VueAujourdhui: View {
     var body: some View {
         switch Forme(famille) {
         case .rond:
-            JaugeRonde(valeur: progres, texte: "\(d.faitsAujourdhui)")
+            if d.objectif > 0 { JaugeRonde(valeur: progres, texte: "\(d.faitsAujourdhui)") }
+            else { FondRond { Text("\(d.faitsAujourdhui)").font(.title2.weight(.semibold)) } }
         case .ligne:
             Text("◆ \(d.compte) · \(d.serie) j")
         case .rect:
@@ -196,7 +197,7 @@ struct WidgetAujourdhui: Widget {
             VueAujourdhui(d: e.d).modifier(Fond()).widgetURL(URL(string: "prepa://accueil"))
         }
         .configurationDisplayName("Aujourd’hui")
-        .description("Ton objectif, ta série et ce qu’il reste à faire.")
+        .description("Tes activités du jour, ta série et ce qu’il reste à faire.")
         .supportedFamilies(familles([.systemSmall, .systemMedium, .systemLarge, .systemExtraLarge],
                                     verrou: [.rond, .rect, .ligne]))
     }

@@ -209,6 +209,7 @@ struct ChoixVerre: View {
             .updating($appuie) { _, s, _ in if !s { s = true } }
             .onChanged { g in if glisse != nil || abs(g.translation.width) > 6 { glisse = g.location.x - b - iw / 2 } }
             .onEnded { g in
+                if glisse == nil && abs(g.translation.height) > 10 { return }   // geste vertical : c'est un défilement, pas un choix
                 let p = glisse.map { $0 + iw / 2 } ?? g.location.x - b
                 glisse = nil
                 etat.prendre(min(n - 1, max(0, Int((p / iw).rounded(.down)))))

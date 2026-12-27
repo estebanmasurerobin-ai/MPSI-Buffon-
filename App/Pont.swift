@@ -41,6 +41,7 @@ final class Pont: NSObject, ObservableObject {
 
     func creer() -> WKWebView {
         if let w = web { return w }
+        pagePrete = false          // fenêtre rouverte : attendre la nouvelle page
         let config = WKWebViewConfiguration()
         config.setURLSchemeHandler(self, forURLScheme: "prepa-app")
         config.websiteDataStore = .default()
@@ -100,7 +101,7 @@ final class Pont: NSObject, ObservableObject {
     // Liens prepa://c-p-C3, prepa://s-maths… venus des widgets.
     func ouvrir(_ url: URL) {
         guard url.scheme == "prepa" else { return }
-        guard pagePrete else { lienEnAttente = url; return }
+        guard pagePrete, web != nil else { lienEnAttente = url; return }
         let route = (url.host ?? "") + url.path
         appelerJS("prepaNative.go(\(texteJS("#" + route)))")
     }
