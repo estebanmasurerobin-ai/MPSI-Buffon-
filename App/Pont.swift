@@ -16,6 +16,7 @@ final class Pont: NSObject, ObservableObject {
     #if os(iOS) && compiler(>=6.2)
     let barre = EtatBarre()                // barre d'onglets d'Apple (iOS 26), voir BarreApple.swift
     #endif
+    private var verres: AnyObject?         // choix à bulle et roue en verre d'Apple (iOS 26, macOS 26), voir Verres.swift
     private(set) weak var web: WKWebView?
     private var pagePrete = false          // la page a envoyé « pret »
     private var lienEnAttente: URL?        // lien d'un widget reçu avant que la page soit prête
@@ -58,6 +59,11 @@ final class Pont: NSObject, ObservableObject {
             barre.allerA = { [weak self] id in self?.appelerJS("prepaNative.onglet('\(id)')") }
         }
         #endif
+        #if compiler(>=6.2)
+        if #available(iOS 26.0, macOS 26.0, *) {
+            ucc.addUserScript(WKUserScript(source: "window.PREPA_VERRE_NATIF=true;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
+        #endif
         // Données gardées par Swift (en plus du stockage de la page) : rendues à la page avant tout.
         if let u = fichierDonnees, let d = try? Data(contentsOf: u), let json = String(data: d, encoding: .utf8) {
             ucc.addUserScript(WKUserScript(source: "window.PREPA_RESTORE=\(json);", injectionTime: .atDocumentStart, forMainFrameOnly: true))
@@ -66,6 +72,15 @@ final class Pont: NSObject, ObservableObject {
         config.allowsInlineMediaPlayback = true
         #endif
         let w = WKWebView(frame: .zero, configuration: config)
+        #if compiler(>=6.2)
+        let agir: (String, String) -> Void = { [weak self] id, v in guard let self else { return }; self.appelerJS("prepaNative.verre(\(self.texteJS(id)),\(self.texteJS(v)))") }
+        let prets: (Bool) -> Void = { [weak self] oui in self?.appelerJS("prepaNative.verresPrets(\(oui))") }
+        #if os(iOS)
+        if #available(iOS 26.0, *) { verres = Verres(web: w, agir: agir, prets: prets) }
+        #else
+        if #available(macOS 26.0, *) { verres = VerresMac(web: w, agir: agir, prets: prets) }
+        #endif
+        #endif
         w.navigationDelegate = self
         w.uiDelegate = self
         #if os(iOS)
@@ -123,11 +138,26 @@ extension Pont: WKScriptMessageHandler {
     private func traiter(_ type: String, _ m: [String: Any]) async {
         switch type {
         case "pret":
+            #if os(iOS) && compiler(>=6.2)
+            if #available(iOS 26.0, *) { (verres as? Verres)?.recommencer() }
+            #elseif compiler(>=6.2)
+            if #available(macOS 26.0, *) { (verres as? VerresMac)?.recommencer() }
+            #endif
             if EKEventStore.authorizationStatus(for: .event) == .fullAccess { orga.acces = true }
             await envoyerAgenda()
             envoyerReponsesWidget()
             pagePrete = true
             if let u = lienEnAttente { lienEnAttente = nil; ouvrir(u) }
+        case "verres", "verresHaut":
+            #if os(iOS) && compiler(>=6.2)
+            if #available(iOS 26.0, *), let v = verres as? Verres {
+                if type == "verres" { v.recevoir(m) } else { v.defiler(CGFloat((m["haut"] as? NSNumber)?.doubleValue ?? 0)) }
+            }
+            #elseif compiler(>=6.2)
+            if #available(macOS 26.0, *), let v = verres as? VerresMac {
+                if type == "verres" { v.recevoir(m) } else { v.defiler(CGFloat((m["haut"] as? NSNumber)?.doubleValue ?? 0)) }
+            }
+            #endif
         case "barre":
             #if os(iOS) && compiler(>=6.2)
             barre.pageDit(section: m["section"] as? String ?? "", visible: m["visible"] as? Bool ?? false)

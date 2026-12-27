@@ -292,6 +292,7 @@ button.tcard.tcard.tcard{align-items:flex-start;text-align:left;justify-content:
 .row.set{align-items:center;gap:12px}.row.set select,.row.set input{width:auto;max-width:52%;margin:0}.row.set .tx{flex:1}
 :root[data-text=s] #app{zoom:.9}:root[data-text=l] #app{zoom:1.15}
 :root.calm #app.enter{animation:none}:root.calm .sky i{transition:none}
+html[data-verres] :is([data-lg-seg].segw,.lg-capsule.gear){opacity:0;pointer-events:none}html[data-verres][data-native=iphone] body::after{display:none!important}
 .lg-seg.segw{display:flex;width:100%;margin:10px 0 16px}
 .lg-seg.segw>.mi{flex:1 1 0;min-width:0;padding:0 6px}
 .lg-seg.segw .lg-tint-o{padding:0 6px}
@@ -520,7 +521,7 @@ html.etroit #side::-webkit-scrollbar{display:none}
 html.etroit #side .si{justify-content:center;padding:11px 0!important;gap:0}
 html.etroit #side .si span{display:none}
 html.etroit #side .slab{font-size:0!important;margin:12px 10px!important;padding:0!important}
-@media(max-height:900px){html.etroit #side .si{padding:8px 0!important}html.etroit #side .slab{margin:7px 10px!important}html.etroit #side{padding-top:12px;padding-bottom:12px}}
+html.etroit[data-native=mac] #side{padding-top:42px}/* sous les boutons de la fenêtre */
 html.etroit #app{padding-left:32px;padding-right:32px}
 html.etroit #app h1{font-size:44px}
 html.etroit #app[data-v=accueil] h1{font-size:clamp(40px,7vw,60px)}
@@ -580,10 +581,20 @@ html[data-native=iphone] body:not(.kfull):not(.imm)::after{content:'';position:f
 [data-dev=iphone] .cbtn .btn{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%!important;line-height:24px}
 [data-dev=iphone] .planf{grid-template-columns:1fr 1fr}[data-dev=iphone] .planf label:first-child{grid-column:1/-1}
 [data-dev=iphone] #app .row.lk:has(.btn.up){flex-wrap:wrap}[data-dev=iphone] #app .row.lk:has(.btn.up) .tx{flex:1 1 calc(100% - 150px)}[data-dev=iphone] #app .row.lk .btn.up{order:9;margin-left:44px}
-@media(max-height:1030px){[data-dev=mac] #side .si,[data-dev=ipad] #side .si{padding-top:7px;padding-bottom:7px}[data-dev=mac] #side .slab,[data-dev=ipad] #side .slab{margin:14px 12px 6px;padding-bottom:5px}}
-@media(max-height:900px){[data-dev=ipad] #side .si{padding-top:6px;padding-bottom:6px}}
-@media(max-height:760px){[data-dev=mac] #side .si{padding-top:4px;padding-bottom:4px;font-size:15px}[data-dev=mac] #side .slab{margin:9px 12px 4px;font-size:18px}}
-@media(max-height:640px){html.etroit #side .si{padding:5px 0!important}}
+/* Barre latérale : aérée, elle défile ; Réglages reste en bas, les bords s'estompent quand il y a une suite */
+[data-dev=ipad] #side,[data-dev=mac] #side{overflow:hidden;padding-bottom:0}
+#side .sdef{flex:1 1 0;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:18px;--h:0px;--b:0px;-webkit-mask-image:linear-gradient(#0000,#000 var(--h),#000 calc(100% - var(--b)),#0000);mask-image:linear-gradient(#0000,#000 var(--h),#000 calc(100% - var(--b)),#0000)}
+#side .sdef::-webkit-scrollbar{display:none}#side .sdef.sh{--h:34px}#side .sdef.sb{--b:44px}
+#side .sbas{flex:none;padding:10px 0 max(14px,env(safe-area-inset-bottom,0px));border-top:1px solid rgba(142,155,180,.16)}
+#side .sgrp{gap:8px}
+#side .si{min-height:54px;box-sizing:border-box}
+html:not(.etroit)[data-dev=ipad] #side .si,html:not(.etroit)[data-dev=mac] #side .si{font-size:20px;line-height:1.2;gap:18px;padding:8px 12px;min-height:61px}
+html:not(.etroit)[data-dev=ipad] #side .si svg,html:not(.etroit)[data-dev=mac] #side .si svg{width:40px;height:40px;stroke-width:1.5}
+html:not(.etroit)[data-dev=ipad]{--sw:328px}html:not(.etroit)[data-dev=mac]{--sw:calc(308px * var(--mz,1))}
+html:not(.etroit)[data-dev=ipad] #side .slab,html:not(.etroit)[data-dev=mac] #side .slab{font-size:24px;margin:32px 12px 13px;padding-bottom:9px}
+html.etroit.etroit{--sw:88px}
+html.etroit #side .si{min-height:60px;border-radius:14px}html.etroit #side .si svg{width:38px;height:38px;stroke-width:1.5}
+html.etroit #side .slab{margin:20px 14px!important}
 .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}[data-dev=iphone] .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:600px){.stack tr+tr{border-top:1px solid var(--hair)}}
 @media(max-height:720px){html body:not(.kfull) .kcard{min-height:180px}}
@@ -592,6 +603,31 @@ html[data-native=iphone] body:not(.kfull):not(.imm)::after{content:'';position:f
 /* Accueil iPad/Mac : blocs rangés en colonnes qui se remplissent, sans trou */
 html[data-dev=ipad] [data-v=accueil] .blkgrid,html[data-dev=mac] [data-v=accueil] .blkgrid{display:block!important;columns:3 360px;column-gap:26px}
 html[data-dev=ipad] [data-v=accueil] .blkgrid>*,html[data-dev=mac] [data-v=accueil] .blkgrid>*{break-inside:avoid;-webkit-column-break-inside:avoid;display:inline-block;width:100%;margin:0 0 26px!important;box-sizing:border-box}
+/* Échelle des tailles, la même sur toutes les pages (27/12) : --t1 titre de page, --t2 catégorie, --t3 sous-catégorie, --t4 élément, --t5 détail.
+   Changer une taille ici, pas dans les règles plus haut. La barre latérale (#side) et les choix à bulle ont leurs propres tailles. */
+:root{--t1:52px;--t1c:38px;--t2:31px;--t3:22px;--t4:17px;--t5:13px}
+[data-dev=ipad],[data-dev=mac]{--t1:min(96px,6.3vw);--t1c:66px;--t2:46px;--t3:27px;--t4:19px;--t5:14px}
+html.etroit.etroit{--t1:64px;--t1c:50px;--t2:36px;--t3:24px}
+html[data-dev] #app h1{font-size:var(--t1)!important;line-height:1.04!important;font-weight:700;text-wrap:balance}
+html[data-dev] #app[data-v=chapter] h1,html[data-dev] #app h1[style]{font-size:var(--t1c)!important;line-height:1.1!important}
+html[data-dev=iphone] #app[data-v=accueil] h1{padding-right:64px;line-height:1.12!important}
+html[data-dev=iphone] body:not(.kfull) #app[data-v=chapter] .kcard{min-height:200px}
+html[data-dev] #app .dring .dst b{font-size:calc(var(--t2)*1.15)}
+html[data-dev] #app h2{font-size:var(--t2)!important;line-height:1.15;font-weight:600}
+html[data-dev] #app .scard .sn,html[data-dev] #app .tcard .tn,html[data-dev] #app .rub b,html[data-dev] #app .bmh h3,html[data-dev] #app .jury>summary,html[data-dev] #app .met b{font-size:var(--t3)!important;line-height:1.2}
+html[data-dev] #app .scard.big .sn{font-size:calc(var(--t3)*1.35)!important}
+html[data-dev=iphone] #app .tcard{min-width:0}html[data-dev=iphone] #app .tcard .tn{font-size:min(4.7vw,20px)!important;max-width:100%;overflow-wrap:anywhere}
+html[data-dev] #app .lab{font-size:var(--t4)!important;color:var(--ink);text-transform:none;letter-spacing:0;margin:18px 4px 10px}
+html[data-dev] #app .row .t{font-size:var(--t4)!important;font-weight:600;line-height:1.3}
+html[data-dev] #app .sub{font-size:calc(var(--t5) + 3px)!important}
+html[data-dev] #app :is(.row .s,.note,.scard .sm,.tcard .tm,.rub span:last-child,.agb .s,.agb b,h2.dh span,.mbox h2 em,.mcle span,.mtab td span,.today .cap,.dring .dst span,.msrc a,.jsrc,.planf label){font-size:var(--t5)!important}
+html[data-dev] #app .mcle b{font-size:calc(var(--t3)*1.4)}
+html[data-dev] #app .q:not([style]){font-size:calc(var(--t2)*.95)}
+html[data-dev] #app .tile>div:first-child{font-size:calc(var(--t2)*1.5)!important}
+html[data-dev] #app .tile h3{font:500 calc(var(--t5) + 1px)/1.3 var(--ui);color:var(--mute)}
+html[data-dev] #app h1:has(+.segw),html[data-dev] #app h1:has(+.acts),html[data-dev] #app h1:has(+.tiles),html[data-dev] #app h1:has(+.glass){margin-bottom:24px}
+html[data-dev] #app .row .tx{text-wrap:pretty}
+html[data-dev] #app .nbmd h2{font-size:var(--t2)!important}html[data-dev] #app .nbmd h3{font-size:var(--t3)}html[data-dev] #app .nbmd h4{font-size:var(--t4)}
 </style>
 </head>
 <body>
@@ -924,12 +960,37 @@ const drawDock=r=>{$('#dock').querySelectorAll(':scope>.mi').forEach(b=>{const v
 /* Barre d'onglets d'Apple : lui dire la section, et la masquer là où #dock le serait (plein écran, barre latérale) */
 const barreApple=()=>{if(!window.PREPA_BARRE_NATIVE)return;const c=document.body.classList,visible=document.documentElement.dataset.dev==='iphone'&&!c.contains('imm')&&!c.contains('kfull'),m=JSON.stringify([barreApple.s,visible]);if(m===barreApple.m)return;barreApple.m=m;window.webkit?.messageHandlers?.prepa?.postMessage({type:'barre',section:barreApple.s||'',visible})};
 if(window.PREPA_BARRE_NATIVE){const o=new MutationObserver(barreApple);o.observe(document.body,{attributes:true,attributeFilter:['class']});o.observe(document.documentElement,{attributes:true,attributeFilter:['data-dev']})}
+/* Choix à bulle et roue des réglages : dessinés par Apple (Verres.swift) à la place exacte de ceux de la page, qui deviennent invisibles mais restent lus par VoiceOver */
+const verres=(()=>{
+ if(!window.PREPA_VERRE_NATIF)return{envoyer(){},choisi(){}};
+ const cont=$('#content'),IMG=new Map(),h=document.documentElement;let der='',t=0;
+ const image=svg=>{const k=svg.innerHTML;if(!IMG.has(k)){IMG.set(k,null);const s=svg.cloneNode(true),i=new Image();s.setAttribute('xmlns','http://www.w3.org/2000/svg');s.setAttribute('width',96);s.setAttribute('height',96);s.setAttribute('style','fill:none;stroke:#000;color:#000;stroke-width:'+(getComputedStyle(svg).strokeWidth||'1.6')+';stroke-linecap:round;stroke-linejoin:round');
+  i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;c.getContext('2d').drawImage(i,0,0,96,96);IMG.set(k,c.toDataURL().split(',')[1]);bientot()};i.onerror=()=>{IMG.set(k,'');bientot()};i.src='data:image/svg+xml,'+encodeURIComponent(new XMLSerializer().serializeToString(s))}return IMG.get(k)};
+ /* Taille du texte et grand écran agrandissent #app (zoom) : selon la version, le navigateur donne les mesures avant ou après */
+ const echelle=z=>{if(z===1)return 1;const p=document.createElement('i');p.style.cssText='position:absolute;width:100px;height:0';app.append(p);const w=p.getBoundingClientRect().width;p.remove();return Math.abs(w-100)<.5?z:1};
+ let ob=null;
+ const envoyer=()=>{t=0;const c=document.body.classList,items=[];
+  if(!c.contains('imm')&&!c.contains('kfull')){const z=parseFloat(getComputedStyle(app).zoom)||1,f=echelle(z),o=cont.getBoundingClientRect();if(ob)ob.takeRecords();
+   for(const e of app.querySelectorAll('[data-lg-seg][data-k],.lg-capsule.gear')){const r=e.getBoundingClientRect();if(!r.width)continue;const seg=e.dataset.k,ops=seg?[...e.querySelectorAll(':scope>.mi')]:[e.querySelector('.lg-btn')];
+    const it={id:seg||'roue',x:r.left*f-o.left+cont.scrollLeft,y:r.top*f-o.top+cont.scrollTop,w:r.width*f,h:r.height*f,z,sel:ops.findIndex(b=>b.getAttribute('aria-checked')==='true'),ops:ops.map(b=>{const s=b.querySelector('svg.tgi')||(seg?null:b.querySelector('svg'));return{v:b.dataset.value||'',l:b.getAttribute('aria-label')||b.textContent,img:s?image(s):''}})};
+    if(!it.ops.some(x=>x.img===null))items.push(it)}}
+  const m={type:'verres',items,haut:cont.scrollTop,cadre:[cont.offsetLeft,cont.clientWidth,cont.clientHeight],voile:h.dataset.native==='iphone'&&!c.contains('imm')&&!c.contains('kfull')},j=JSON.stringify(m.items)+m.cadre+m.voile;
+  if(j===der)return;der=j;nat(m)};
+ const bientot=()=>{if(!t)t=setTimeout(envoyer,0)};
+ ob=new MutationObserver(bientot);ob.observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-checked','open','hidden']});ob.observe(document.body,{attributes:true,attributeFilter:['class']});ob.observe(h,{attributes:true,attributeFilter:['data-dev','data-text','class','style']});
+ const ro=new ResizeObserver(bientot);ro.observe(app);ro.observe(cont);document.fonts?.ready.then(bientot);
+ cont.addEventListener('scroll',()=>nat({type:'verresHaut',haut:cont.scrollTop}),{passive:true});
+ /* Logos préparés d'avance : aucun trou à la première ouverture d'une page */
+ setTimeout(()=>{for(const d of new Set(Object.values(TIC))){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.innerHTML=d;image(s)}},0);
+ return{envoyer:bientot,choisi(id,v){if(id==='roue'){nav('reglages');return}const e=[...app.querySelectorAll('[data-lg-seg][data-k]')].find(x=>x.dataset.k===id),b=e&&[...e.querySelectorAll(':scope>.mi')].find(x=>x.dataset.value===v);if(!b||b.getAttribute('aria-checked')==='true')return;
+  e.querySelectorAll(':scope>.mi').forEach(x=>x.setAttribute('aria-checked',x===b?'true':'false'));segAct(b)}};
+})();
 /* Choix à bulle (moteur liquid-glass-complet.js) : on garde les mêmes éléments d'un rendu à l'autre pour que la bulle glisse */
 /* Onglets en logos : un même logo garde le même sens partout */
 const TIC={ch:'<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/>',train:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r=".9" fill="currentColor"/>',docs:'<path d="M3.5 18V6.5A1.5 1.5 0 0 1 5 5h4.2l2 2.5H19A1.5 1.5 0 0 1 20.5 9v9a1.5 1.5 0 0 1-1.5 1.500H5A1.5 1.5 0 0 1 3.5 18z"/>',jury:'<path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6.500a2.7 2.7 0 0 0 5 0zM19 7l-2.5 6.500a2.7 2.7 0 0 0 5 0z"/>',exos:'<path d="M14.5 5.500l4 4L8.5 19.500l-5 1 1-5zM12.5 7.500l4 4"/>',dm:'<path d="M6 3.500h8l4.5 4.500v11a1.5 1.5 0 0 1-1.5 1.500H6A1.5 1.5 0 0 1 4.5 19V5A1.5 1.5 0 0 1 6 3.500zM14 3.500V8h4.500M8 14.500l2.3 2.3 4.7-4.8"/>',cartes:'<rect x="3.5" y="8" width="12.5" height="12" rx="2"/><path d="M8 5.500A1.5 1.5 0 0 1 9.5 4H19a1.5 1.5 0 0 1 1.5 1.500V15a1.5 1.5 0 0 1-1.5 1.5"/>',err:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.500v5.500M12 16.200v.3"/>',add:'<path d="M12 5v14M5 12h14"/>',list:'<path d="M9 6.500h11M9 12h11M9 17.500h11M4.5 6.500h.01M4.5 12h.01M4.5 17.500h.01"/>',res:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.700l1-1"/>',quote:'<path d="M9.5 7C6.5 8 5 10.3 5 13.500V17h5v-5H7.500M18.5 7c-3 1-4.5 3.3-4.5 6.500V17h5v-5h-2.5"/>',vocab:'<path d="M3.5 18.500L8 6l4.5 12.500M5 14.500h6"/><circle cx="17" cy="15.5" r="3"/><path d="M20 12.200v6.3"/>'};
 TIC.entretien='<path d="M4 5.5h10.5a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5H9l-3.5 3v-3H4A1.5 1.5 0 0 1 2.5 12V7A1.5 1.5 0 0 1 4 5.5zM18.5 9.5H20a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5h-1.5v3l-3.5-3h-4"/>';
 TIC.cours=TIC.oeuvres=TIC.ch;TIC.quiz=TIC.rev=TIC.cartes;TIC.ds=TIC.dm;
-const segB=(k,items,cur,attr)=>{const ic={subj:1,chap:1,ltab:1,ftab:1,sk:1}[k];return `<div data-lg-seg class="segw${ic?' segi':''}" data-k="${k}" aria-label="Choix">${items.map(([v,l])=>{const d=ic&&TIC[k==='ftab'&&v==='list'?'quote':v];return `<button class="mi" type="button" data-value="${esc(v)}" ${attr}="${esc(v)}" aria-checked="${v===cur}"${d?` aria-label="${esc(l)}" title="${esc(l)}"`:''}>${d?`<svg class="tgi" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`:esc(l)}</button>`}).join('')}</div>`};
+const segB=(k,items,cur,attr)=>{const ic={subj:1,chap:1,ltab:1,ftab:1,sk:1}[k];return `<div data-lg-seg class="segw${ic?' segi':''}" data-k="${k}" aria-label="Choix">${items.map(([v,l])=>{const d=ic&&TIC[k==='ftab'&&v==='list'?'quote':v];return `<button class="mi" type="button" data-value="${esc(v)}" ${attr}="${esc(v)}" aria-checked="${v===cur}" aria-label="${esc(l)}"${d?` title="${esc(l)}"`:''}>${d?`<svg class="tgi" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`:esc(l)}</button>`}).join('')}</div>`};
 const keepSegs=fn=>{const old={};app.querySelectorAll('[data-lg-seg][data-k]').forEach(x=>old[x.dataset.k]=x);fn();
  app.querySelectorAll('[data-lg-seg][data-k]').forEach(n=>{const o=old[n.dataset.k];if(!o||!o.classList.contains('lg-seg'))return;
   const nb=[...n.querySelectorAll(':scope>.mi')],ob=[...o.querySelectorAll(':scope>.mi')];if(nb.length!==ob.length||nb.some((b,i)=>b.dataset.value!==ob[i].dataset.value))return;
@@ -1232,17 +1293,21 @@ const sico=(d,sm)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
  try{if(localStorage.getItem('prepa-side')==='off')document.documentElement.classList.add('sideoff')}catch(e){}
  b.addEventListener('click',()=>set(!document.documentElement.classList.contains('sideoff')));
  document.addEventListener('keydown',e=>{if(e.metaKey&&e.ctrlKey&&e.key.toLowerCase()==='s'||(e.metaKey&&e.key==='\\')){e.preventDefault();set(!document.documentElement.classList.contains('sideoff'))}});})();
-const drawSide=p=>{const el=document.getElementById('side');if(!el||document.documentElement.dataset.dev==='iphone'){if(el&&el.innerHTML)el.innerHTML='';return}
+const drawSide=p=>{const el=document.getElementById('side');if(!el||document.documentElement.dataset.dev==='iphone'){if(el&&el.innerHTML){el.innerHTML='';el._h=''}return}
  const h=location.hash||'#accueil',k=p.v==='subject'?p.k:p.v==='chapter'||p.v==='doc'?(findCh(p.id||'')[0]||(p.v==='doc'?findCh(docGet(p.id)?.ch||'')[0]:'')):'';
  const on=x=>x===h||(x==='#methode'&&p.v==='methode')||(x==='#s-'+k)||(x==='#matieres'&&p.v==='matieres')?' on':'';
  const it=(href,ic,t,sm)=>`<a class="si${on(href)}" href="${href}" title="${t}">${sico(ic,sm)}<span>${t}</span></a>`;
  const subs=['maths','physique','chimie','info','si'].filter(x=>SUB[x]).map(x=>it('#s-'+x,DOTI[x],SUB[x].n,1)).join('')+it('#francais',DOTI.francais,'Français-philo',1)+LANGS().map(x=>it('#l-'+encodeURIComponent(x.toLowerCase()),DOTI[x.toLowerCase()]||DOTI.lang,esc(x),1)).join('');
  const mac=document.documentElement.dataset.dev==='mac';
- const html=`<div class="sh-top"></div><nav class="sgrp">${it('#accueil',SIC.accueil,'Accueil')}${it('#matieres',SIC.matieres,'Matières')}${mac?'':it('#scan',SIC.scan,'Scanner')}</nav>
+ const html=`<div class="sh-top"></div><div class="sdef"><nav class="sgrp">${it('#accueil',SIC.accueil,'Accueil')}${it('#matieres',SIC.matieres,'Matières')}${mac?'':it('#scan',SIC.scan,'Scanner')}</nav>
  <p class="slab">Matières</p><nav class="sgrp">${subs}</nav>
  <p class="slab">Travail</p><nav class="sgrp">${it('#erreurs',SIC.erreurs,'Erreurs')}${it('#dsblanc',SIC.dsblanc,'DS blanc')}${it('#stats',SIC.stats,'Statistiques')}${it('#methode',SIC.methode,'Méthode')}${mac?it('#scan',SIC.scan,'Importer une photo',1):''}</nav>
- <div style="flex:1"></div><nav class="sgrp">${it('#reglages',SIC.reglages,'Réglages')}</nav>`;
- if(el.innerHTML!==html)el.innerHTML=html};
+ </div><nav class="sgrp sbas">${it('#reglages',SIC.reglages,'Réglages')}</nav>`;
+ if(el._h!==html){const y=el.querySelector('.sdef')?.scrollTop||0;el._h=html;el.innerHTML=html;const d=el.querySelector('.sdef');d.scrollTop=y;d.addEventListener('scroll',bordSide,{passive:true});
+  const a=d.querySelector('.si.on');if(a){const r=a.getBoundingClientRect(),c=d.getBoundingClientRect();if(r.top<c.top+34)d.scrollTop-=c.top+34-r.top;else if(r.bottom>c.bottom-44)d.scrollTop+=r.bottom-c.bottom+44}}
+ bordSide()};
+const bordSide=()=>{const d=document.querySelector('#side .sdef');if(!d)return;d.classList.toggle('sh',d.scrollTop>4);d.classList.toggle('sb',d.scrollTop+d.clientHeight<d.scrollHeight-4)};
+addEventListener('resize',bordSide);
 /* Raccourcis clavier (Mac, et iPad avec clavier) */
 addEventListener('keydown',e=>{const m=e.metaKey||e.ctrlKey,t=e.target,typing=t&&t.matches&&t.matches('input,textarea,select');
  if(m&&!e.shiftKey&&!e.altKey){const map={'1':'accueil','2':'matieres','3':'scan','4':'erreurs',',':'reglages'};if(map[e.key]){e.preventDefault();nav(map[e.key]);return}
@@ -1255,9 +1320,9 @@ const blocks=html=>{const parts=html.split(/(?=<h2[ >])/);return parts[0]+`<div 
 const NAT=!!window.webkit?.messageHandlers?.prepa;
 const nat=m=>{try{window.webkit.messageHandlers.prepa.postMessage(m)}catch(e){}};
 let AG=null; // {evenements:[{t,d,f,j,lieu,c}], listes:{nom:[{id,t,d}]}, calendriers:[], listesRappels:[]}
-window.prepaNative={coches(o){setCoche(o.cle,o.choisis)},bm(n,t){BMST=[n,t];const e=document.getElementById('bmst');if(e)e.textContent=n+' / '+t},dl(n,t){DLST=[n,t];const e=document.getElementById('dlst');if(e)e.textContent=n+' / '+t},planifie(ok,rap){calMsg(ok?(rap?'Rappel ajouté à Rappels.':'Ajouté à ton Calendrier.'):'Pas ajouté : autorise '+(rap?'Rappels':'le Calendrier')+' dans les réglages de l’appareil.')},agenda(a){AG=a;if(['accueil','reglages'].includes(parse().v)&&!saisie())render()},go(h){location.hash=h},onglet(v){nav(v)},reponses(l){for(const r of l||[]){const v=S.vocab[r.id];if(v)grade(v,r.su==='1','')}render()}};
+window.prepaNative={coches(o){setCoche(o.cle,o.choisis)},bm(n,t){BMST=[n,t];const e=document.getElementById('bmst');if(e)e.textContent=n+' / '+t},dl(n,t){DLST=[n,t];const e=document.getElementById('dlst');if(e)e.textContent=n+' / '+t},planifie(ok,rap){calMsg(ok?(rap?'Rappel ajouté à Rappels.':'Ajouté à ton Calendrier.'):'Pas ajouté : autorise '+(rap?'Rappels':'le Calendrier')+' dans les réglages de l’appareil.')},agenda(a){AG=a;if(['accueil','reglages'].includes(parse().v)&&!saisie())render()},go(h){location.hash=h},onglet(v){nav(v)},verresPrets(on){on?document.documentElement.dataset.verres='1':delete document.documentElement.dataset.verres},verre(id,v){verres.choisi(id,v)},reponses(l){for(const r of l||[]){const v=S.vocab[r.id];if(v)grade(v,r.su==='1','')}render()}};
 /* Tous les documents à garder sur l'appareil (app native) : PDF des sites et notebooks, sauf Bertault et BibMath */
-let DLST=null,BMST=null,AGI=0;const APPV='27 déc. 15 h 45';
+let DLST=null,BMST=null,AGI=0;const APPV='27 déc. 19 h 00';
 const allDocs=()=>{const out=new Set(),add=x=>{if(!x)return;if(x.nb){out.add(nbSrc(x.nb));return}for(const u of [x.u,x.u2]){if(!u||!/^https?:/.test(u)||/bertault|bibmath/i.test(u))continue;const m=u.match(/drive\.google\.com\/file\/d\/([^/]+)/);if(m)out.add('https://drive.usercontent.google.com/download?id='+m[1]+'&export=download');else if(/\.pdf($|\?)/i.test(u))out.add(u)}};
  for(const k in SUB){const s=SUB[k];for(const c of s.ch){for(const t of ['cours','exos','dm'])(c[t]||[]).forEach(add);for(const t of ['cours','exos'])carFor(c.id,t).forEach(add)}[].concat(s.extra||[]).forEach(e=>(e.items||[]).forEach(add));carExtra(k).forEach(([t,a])=>a.forEach(add))}
  try{(THEME.l||[]).forEach(add);LMETH.forEach(add)}catch(e){}return [...out]};
