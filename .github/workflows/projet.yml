@@ -9,7 +9,7 @@ permissions:
   contents: write
 jobs:
   projet:
-    runs-on: macos-15
+    runs-on: macos-26   # Xcode 26 : barre d'onglets d'Apple (BarreApple.swift)
     steps:
       - uses: actions/checkout@v4
       - name: XcodeGen

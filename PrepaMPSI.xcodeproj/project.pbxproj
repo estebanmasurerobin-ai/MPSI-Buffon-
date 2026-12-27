@@ -11,6 +11,7 @@
 		2ABAA151AD226D9391A64ED5 /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 56CC5DE6E35FCA778BE08894 /* OFL.txt */; };
 		37E3468D6728437DBFA09349 /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 56CC5DE6E35FCA778BE08894 /* OFL.txt */; };
 		45BA3CD50DAB39F9B63C65A7 /* PrepaWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 113438468845737B2FBE6CEC /* PrepaWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		71435008843FB8CDDA5561F7 /* BarreApple.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD6F3325375B48C86B8BE10F /* BarreApple.swift */; };
 		73E04A4821607866434866AD /* Partage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A34D631D8B421E4422C51A11 /* Partage.swift */; };
 		9E6DD59CDCAEFFCBBBA27792 /* Intentions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65EA7C95D20C16D20361CFED /* Intentions.swift */; };
 		A58992E09670C34760424DA6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AB4D6FC497741521435B505A /* Assets.xcassets */; };
@@ -61,6 +62,7 @@
 		9C9A7E5869FD207895F35539 /* Pont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pont.swift; sourceTree = "<group>"; };
 		A34D631D8B421E4422C51A11 /* Partage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Partage.swift; sourceTree = "<group>"; };
 		AB4D6FC497741521435B505A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AD6F3325375B48C86B8BE10F /* BarreApple.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarreApple.swift; sourceTree = "<group>"; };
 		B0356E9BE128A00CF673B5F6 /* Widgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Widgets.swift; sourceTree = "<group>"; };
 		C864A3C6009AC13E6D61BD00 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
 		DACB94F417F6BF8D22AB6CE8 /* Widgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widgets.entitlements; sourceTree = "<group>"; };
@@ -74,6 +76,7 @@
 			children = (
 				C864A3C6009AC13E6D61BD00 /* App.entitlements */,
 				AB4D6FC497741521435B505A /* Assets.xcassets */,
+				AD6F3325375B48C86B8BE10F /* BarreApple.swift */,
 				075408CFFA1490BB4E896DBE /* Info.plist */,
 				F947ABDB6067C8825AE798E7 /* Organisation.swift */,
 				9C9A7E5869FD207895F35539 /* Pont.swift */,
@@ -264,6 +267,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				71435008843FB8CDDA5561F7 /* BarreApple.swift in Sources */,
 				C76F87C6AB1E60603FF6CB12 /* Organisation.swift in Sources */,
 				73E04A4821607866434866AD /* Partage.swift in Sources */,
 				E9C3273EA03DCFEEBD598DE3 /* Pont.swift in Sources */,

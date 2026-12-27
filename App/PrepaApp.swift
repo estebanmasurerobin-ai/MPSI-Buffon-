@@ -9,9 +9,14 @@ struct PrepaApp: App {
 
     var body: some Scene {
         WindowGroup {
-            VueWeb(pont: pont)
-                .ignoresSafeArea()
-                .background(Color(red: 0.039, green: 0.086, blue: 0.157))
+            ZStack {
+                VueWeb(pont: pont)
+                    .ignoresSafeArea()
+                #if os(iOS) && compiler(>=6.2)
+                if #available(iOS 26.0, *) { BarreAppleVue(etat: pont.barre) }
+                #endif
+            }
+                .background(Color(red: 0.039, green: 0.086, blue: 0.157).ignoresSafeArea())
                 .onOpenURL { url in pont.ouvrir(url) }   // liens prepa:// des widgets
                 #if os(macOS)
                 .frame(minWidth: 760, minHeight: 560)

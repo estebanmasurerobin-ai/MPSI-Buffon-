@@ -13,6 +13,9 @@ import UniformTypeIdentifiers
 final class Pont: NSObject, ObservableObject {
     static var cochesMenu: [String: [String]] = [:]   // choix en cours des menus à coches (Mac)
     let orga = Organisation()
+    #if os(iOS) && compiler(>=6.2)
+    let barre = EtatBarre()                // barre d'onglets d'Apple (iOS 26), voir BarreApple.swift
+    #endif
     private(set) weak var web: WKWebView?
     private var pagePrete = false          // la page a envoyé « pret »
     private var lienEnAttente: URL?        // lien d'un widget reçu avant que la page soit prête
@@ -49,6 +52,12 @@ final class Pont: NSObject, ObservableObject {
         let appareil = UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone"
         #endif
         ucc.addUserScript(WKUserScript(source: "window.PREPA_PLATFORM='\(appareil)';", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        #if os(iOS) && compiler(>=6.2)
+        if #available(iOS 26.0, *) {
+            ucc.addUserScript(WKUserScript(source: "window.PREPA_BARRE_NATIVE=true;", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+            barre.allerA = { [weak self] id in self?.appelerJS("prepaNative.onglet('\(id)')") }
+        }
+        #endif
         // Données gardées par Swift (en plus du stockage de la page) : rendues à la page avant tout.
         if let u = fichierDonnees, let d = try? Data(contentsOf: u), let json = String(data: d, encoding: .utf8) {
             ucc.addUserScript(WKUserScript(source: "window.PREPA_RESTORE=\(json);", injectionTime: .atDocumentStart, forMainFrameOnly: true))
@@ -119,6 +128,10 @@ extension Pont: WKScriptMessageHandler {
             envoyerReponsesWidget()
             pagePrete = true
             if let u = lienEnAttente { lienEnAttente = nil; ouvrir(u) }
+        case "barre":
+            #if os(iOS) && compiler(>=6.2)
+            barre.pageDit(section: m["section"] as? String ?? "", visible: m["visible"] as? Bool ?? false)
+            #endif
         case "acces":
             await orga.demanderAcces()
             await envoyerAgenda()
