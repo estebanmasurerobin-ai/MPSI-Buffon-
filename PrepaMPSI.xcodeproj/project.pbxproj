@@ -13,11 +13,11 @@
 		37E3468D6728437DBFA09349 /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 56CC5DE6E35FCA778BE08894 /* OFL.txt */; };
 		45BA3CD50DAB39F9B63C65A7 /* PrepaWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 113438468845737B2FBE6CEC /* PrepaWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		4C132DBB94A176749D5DB865 /* Lentille.metallib in Resources */ = {isa = PBXBuildFile; fileRef = 0782992E38C19C176D542AC9 /* Lentille.metallib */; };
-		4C132DBB94A176749D5DB8A1 /* LentilleIOS.metallib in Resources */ = {isa = PBXBuildFile; fileRef = 0782992E38C19C176D542AA1 /* LentilleIOS.metallib */; };
 		71435008843FB8CDDA5561F7 /* BarreApple.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD6F3325375B48C86B8BE10F /* BarreApple.swift */; };
 		73E04A4821607866434866AD /* Partage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A34D631D8B421E4422C51A11 /* Partage.swift */; };
 		9E6DD59CDCAEFFCBBBA27792 /* Intentions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65EA7C95D20C16D20361CFED /* Intentions.swift */; };
 		A58992E09670C34760424DA6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AB4D6FC497741521435B505A /* Assets.xcassets */; };
+		BEC52DA1232D2F59CE3D36C1 /* LentilleIOS.metallib in Resources */ = {isa = PBXBuildFile; fileRef = B6A0CD7FD386BDFD4205FFEB /* LentilleIOS.metallib */; };
 		C76F87C6AB1E60603FF6CB12 /* Organisation.swift in Sources */ = {isa = PBXBuildFile; fileRef = F947ABDB6067C8825AE798E7 /* Organisation.swift */; };
 		D749577676E8CD27FBA03F37 /* Verres.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75F29136F7CE2C8A67BE89DE /* Verres.swift */; };
 		DA7E2686A87AB0DF1A99FE64 /* Web in Resources */ = {isa = PBXBuildFile; fileRef = 27D531670D3E608B1BB6350D /* Web */; };
@@ -56,7 +56,6 @@
 /* Begin PBXFileReference section */
 		075408CFFA1490BB4E896DBE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		0782992E38C19C176D542AC9 /* Lentille.metallib */ = {isa = PBXFileReference; lastKnownFileType = "archive.metal-library"; path = Lentille.metallib; sourceTree = "<group>"; };
-		0782992E38C19C176D542AA1 /* LentilleIOS.metallib */ = {isa = PBXFileReference; lastKnownFileType = "archive.metal-library"; path = LentilleIOS.metallib; sourceTree = "<group>"; };
 		09DD63D20AA0D0EAD385DA0F /* PrepaMPSI.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PrepaMPSI.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		113438468845737B2FBE6CEC /* PrepaWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PrepaWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		168BE4745505B13E3107A101 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -69,14 +68,15 @@
 		97E6C28683951610D8E8E467 /* Fraunces.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Fraunces.ttf; sourceTree = "<group>"; };
 		9C9A7E5869FD207895F35539 /* Pont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pont.swift; sourceTree = "<group>"; };
 		A34D631D8B421E4422C51A11 /* Partage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Partage.swift; sourceTree = "<group>"; };
+		A5E81D8DD151AD4EDDE4D397 /* Signature.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signature.xcconfig; sourceTree = "<group>"; };
 		AB4D6FC497741521435B505A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AD6F3325375B48C86B8BE10F /* BarreApple.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarreApple.swift; sourceTree = "<group>"; };
 		B0356E9BE128A00CF673B5F6 /* Widgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Widgets.swift; sourceTree = "<group>"; };
+		B6A0CD7FD386BDFD4205FFEB /* LentilleIOS.metallib */ = {isa = PBXFileReference; lastKnownFileType = "archive.metal-library"; path = LentilleIOS.metallib; sourceTree = "<group>"; };
 		C864A3C6009AC13E6D61BD00 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
 		DACB94F417F6BF8D22AB6CE8 /* Widgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widgets.entitlements; sourceTree = "<group>"; };
 		E14BB47400BDB045A1D0B8AC /* PrepaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrepaApp.swift; sourceTree = "<group>"; };
 		F947ABDB6067C8825AE798E7 /* Organisation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Organisation.swift; sourceTree = "<group>"; };
-		A1C0F16E5167E0A7E1D0C0F1 /* Signature.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signature.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -88,7 +88,7 @@
 				AD6F3325375B48C86B8BE10F /* BarreApple.swift */,
 				075408CFFA1490BB4E896DBE /* Info.plist */,
 				0782992E38C19C176D542AC9 /* Lentille.metallib */,
-				0782992E38C19C176D542AA1 /* LentilleIOS.metallib */,
+				B6A0CD7FD386BDFD4205FFEB /* LentilleIOS.metallib */,
 				F947ABDB6067C8825AE798E7 /* Organisation.swift */,
 				9C9A7E5869FD207895F35539 /* Pont.swift */,
 				E14BB47400BDB045A1D0B8AC /* PrepaApp.swift */,
@@ -129,6 +129,14 @@
 			path = Shared;
 			sourceTree = "<group>";
 		};
+		A0ADA8572D014C0B8F68EAFA /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				A5E81D8DD151AD4EDDE4D397 /* Signature.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
 		D7BC3AE91ECE35B79EFDED4F /* Fonts */ = {
 			isa = PBXGroup;
 			children = (
@@ -142,19 +150,11 @@
 			isa = PBXGroup;
 			children = (
 				66647A68F291F77B1C6794FB /* App */,
-				A1C0F16E5167E0A7E1D0C0F2 /* Config */,
+				A0ADA8572D014C0B8F68EAFA /* Config */,
 				8575E18052542955C904C5B1 /* Shared */,
 				7D73D680A56EC1BC3E2D0D82 /* Widgets */,
 				83981CEB2B294A82A146EA09 /* Products */,
 			);
-			sourceTree = "<group>";
-		};
-		A1C0F16E5167E0A7E1D0C0F2 /* Config */ = {
-			isa = PBXGroup;
-			children = (
-				A1C0F16E5167E0A7E1D0C0F1 /* Signature.xcconfig */,
-			);
-			path = Config;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -244,7 +244,7 @@
 				A58992E09670C34760424DA6 /* Assets.xcassets in Resources */,
 				198AF11B93D0FD79B69A7A75 /* Fraunces.ttf in Resources */,
 				4C132DBB94A176749D5DB865 /* Lentille.metallib in Resources */,
-				4C132DBB94A176749D5DB8A1 /* LentilleIOS.metallib in Resources */,
+				BEC52DA1232D2F59CE3D36C1 /* LentilleIOS.metallib in Resources */,
 				2ABAA151AD226D9391A64ED5 /* OFL.txt in Resources */,
 				DA7E2686A87AB0DF1A99FE64 /* Web in Resources */,
 			);
@@ -366,7 +366,7 @@
 		};
 		BB50D1FEC84FC4466CC93641 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = A1C0F16E5167E0A7E1D0C0F1 /* Signature.xcconfig */;
+			baseConfigurationReference = A5E81D8DD151AD4EDDE4D397 /* Signature.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -427,7 +427,7 @@
 		};
 		BFC3BD5976116CCDDFE0D6E5 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = A1C0F16E5167E0A7E1D0C0F1 /* Signature.xcconfig */;
+			baseConfigurationReference = A5E81D8DD151AD4EDDE4D397 /* Signature.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
