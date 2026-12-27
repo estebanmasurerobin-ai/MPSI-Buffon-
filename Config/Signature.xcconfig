@@ -1,0 +1,6 @@
+// L'équipe de signature (Team) n'est pas dans le dépôt, qui est public.
+// Elle se lit dans Config/Equipe.xcconfig, présent seulement sur le Mac et ignoré par Git :
+//   DEVELOPMENT_TEAM = XXXXXXXXXX
+// Un second fichier, à côté du dossier du projet, sert si on clone de nouveau.
+#include? "../../Equipe-Prepa.xcconfig"
+#include? "Equipe.xcconfig"
