@@ -12,7 +12,7 @@ jobs:
         run: |
           sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"; xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
           f() { xcrun -sdk $1 metal $2 -c Outils/Lentille.metal -o /tmp/$3.air && xcrun -sdk $1 metallib /tmp/$3.air -o App/$3.metallib; }
-          f iphoneos -mios-version-min=17.0 LentilleIOS; f iphonesimulator -mios-simulator-version-min=17.0 LentilleSim; ls -la App/*.metallib
+          f macosx -mmacosx-version-min=14.0 Lentille; f iphoneos -mios-version-min=17.0 LentilleIOS; f iphonesimulator -mios-simulator-version-min=17.0 LentilleSim; ls -la App/*.metallib
           brew install xcodegen; mv App/LentilleSim.metallib /tmp/; xcodegen; mkdir -p .github/film/sortie; cp PrepaMPSI.xcodeproj/project.pbxproj .github/film/sortie/projet.txt; mv /tmp/LentilleSim.metallib App/
       - name: Projet de test (sans téléchargement des documents des sites)
         run: |
@@ -40,6 +40,10 @@ jobs:
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
+      - name: Shader du Mac
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"; xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
+          xcrun -sdk macosx metal -mmacosx-version-min=14.0 -c Outils/Lentille.metal -o /tmp/l.air && xcrun -sdk macosx metallib /tmp/l.air -o App/Lentille.metallib
       - name: Projet de test
         run: |
           brew install xcodegen || true
