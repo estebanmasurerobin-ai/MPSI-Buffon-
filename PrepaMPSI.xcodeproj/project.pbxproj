@@ -13,6 +13,7 @@
 		37E3468D6728437DBFA09349 /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 56CC5DE6E35FCA778BE08894 /* OFL.txt */; };
 		45BA3CD50DAB39F9B63C65A7 /* PrepaWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 113438468845737B2FBE6CEC /* PrepaWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		4C132DBB94A176749D5DB865 /* Lentille.metallib in Resources */ = {isa = PBXBuildFile; fileRef = 0782992E38C19C176D542AC9 /* Lentille.metallib */; };
+		4C132DBB94A176749D5DB8A1 /* LentilleIOS.metallib in Resources */ = {isa = PBXBuildFile; fileRef = 0782992E38C19C176D542AA1 /* LentilleIOS.metallib */; };
 		71435008843FB8CDDA5561F7 /* BarreApple.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD6F3325375B48C86B8BE10F /* BarreApple.swift */; };
 		73E04A4821607866434866AD /* Partage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A34D631D8B421E4422C51A11 /* Partage.swift */; };
 		9E6DD59CDCAEFFCBBBA27792 /* Intentions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65EA7C95D20C16D20361CFED /* Intentions.swift */; };
@@ -55,6 +56,7 @@
 /* Begin PBXFileReference section */
 		075408CFFA1490BB4E896DBE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		0782992E38C19C176D542AC9 /* Lentille.metallib */ = {isa = PBXFileReference; lastKnownFileType = "archive.metal-library"; path = Lentille.metallib; sourceTree = "<group>"; };
+		0782992E38C19C176D542AA1 /* LentilleIOS.metallib */ = {isa = PBXFileReference; lastKnownFileType = "archive.metal-library"; path = LentilleIOS.metallib; sourceTree = "<group>"; };
 		09DD63D20AA0D0EAD385DA0F /* PrepaMPSI.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PrepaMPSI.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		113438468845737B2FBE6CEC /* PrepaWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PrepaWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		168BE4745505B13E3107A101 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -85,6 +87,7 @@
 				AD6F3325375B48C86B8BE10F /* BarreApple.swift */,
 				075408CFFA1490BB4E896DBE /* Info.plist */,
 				0782992E38C19C176D542AC9 /* Lentille.metallib */,
+				0782992E38C19C176D542AA1 /* LentilleIOS.metallib */,
 				F947ABDB6067C8825AE798E7 /* Organisation.swift */,
 				9C9A7E5869FD207895F35539 /* Pont.swift */,
 				E14BB47400BDB045A1D0B8AC /* PrepaApp.swift */,
@@ -233,6 +236,7 @@
 				A58992E09670C34760424DA6 /* Assets.xcassets in Resources */,
 				198AF11B93D0FD79B69A7A75 /* Fraunces.ttf in Resources */,
 				4C132DBB94A176749D5DB865 /* Lentille.metallib in Resources */,
+				4C132DBB94A176749D5DB8A1 /* LentilleIOS.metallib in Resources */,
 				2ABAA151AD226D9391A64ED5 /* OFL.txt in Resources */,
 				DA7E2686A87AB0DF1A99FE64 /* Web in Resources */,
 			);
@@ -311,7 +315,7 @@
 		48E9C1A7A2DCA98AACD0641B /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = LogoPrepa;
 				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
@@ -333,7 +337,7 @@
 		B1CBAB8D7C5653A405BBFE55 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = LogoPrepa;
 				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;

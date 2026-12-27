@@ -633,6 +633,10 @@ html[data-dev] #app .nbmd h2{font-size:var(--t2)!important}html[data-dev] #app .
 html{--ht:max(env(safe-area-inset-top,0px),24px)}html[data-dev=mac]{--ht:32px}/* Mac : sous les boutons de la fenêtre, dont la bande prend les clics */
 html.sideoff:is([data-dev=ipad],[data-dev=mac]) body:not(.kfull):not(.imm) #haut{display:flex;align-items:center;position:fixed;z-index:6;top:calc(var(--ht) + 4px);left:0;right:0;margin:0 auto;width:min(520px,calc(100vw - 40px));height:44px;box-sizing:border-box;border-radius:999px;background:rgba(22,38,66,.72);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 8px 26px rgba(0,0,0,.28)}
 html[data-verres] #haut{opacity:0;pointer-events:none}
+/* Page défilée : les titres se fondent avant de passer sous la barre du haut */
+#voileh{display:none}
+html.sideoff:is([data-dev=ipad],[data-dev=mac]) body:not(.kfull):not(.imm) #voileh{display:block;position:fixed;z-index:5;top:0;left:0;right:0;height:calc(var(--ht) + 78px);background:linear-gradient(#0a1628 72%,#0a162800);opacity:0;transition:opacity .2s;pointer-events:none}
+html.sideoff body.defile #voileh{opacity:1!important}
 #haut .hb{all:unset;box-sizing:border-box;flex:none;width:50px;height:44px;display:grid;place-items:center;cursor:pointer;color:var(--ink);background:none!important}#haut .hb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#haut .hb:focus-visible{outline:2px solid var(--gold);border-radius:999px}
 #haut .segw{flex:1 1 0;margin:0!important;max-width:none!important;background:none!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}#haut .segw::before,#haut .segw::after{display:none!important}
 #haut .segw>.mi{min-height:38px!important;font-size:16px}
@@ -659,7 +663,7 @@ html[data-dev] #app label:has(>select,>input:not([type=checkbox],[type=file])){m
 <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
 <aside id="side" aria-label="Navigation"></aside>
 <div id="content"><main id="app"><h1>Prépa MPSI</h1><p class="sub">Chargement…</p></main></div>
-<div id="haut"><button class="hb" type="button" data-h="menu" aria-label="Afficher le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="3"/><path d="M9.200 4.500v15"/></svg></button><nav class="segw" data-lg-seg data-k="haut" aria-label="Sections"><button class="mi" type="button" data-value="accueil" aria-checked="true">Accueil</button><button class="mi" type="button" data-value="matieres" aria-checked="false">Matières</button><button class="mi" type="button" data-value="scan" aria-checked="false">Scanner</button></nav><button class="hb" type="button" data-h="chercher" aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.800" cy="10.800" r="6.300"/><path d="M15.500 15.500 20.500 20.500"/></svg></button></div>
+<div id="voileh" aria-hidden="true"></div><div id="haut"><button class="hb" type="button" data-h="menu" aria-label="Afficher le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="3"/><path d="M9.200 4.500v15"/></svg></button><nav class="segw" data-lg-seg data-k="haut" aria-label="Sections"><button class="mi" type="button" data-value="accueil" aria-checked="true">Accueil</button><button class="mi" type="button" data-value="matieres" aria-checked="false">Matières</button><button class="mi" type="button" data-value="scan" aria-checked="false">Scanner</button></nav><button class="hb" type="button" data-h="chercher" aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.800" cy="10.800" r="6.300"/><path d="M15.500 15.500 20.500 20.500"/></svg></button></div>
 <nav class="lg-tabbar" id="dock" data-lg-scroller="#content" aria-label="Sections">
   <button class="mi" data-value="accueil" data-c="1" aria-checked="true"><svg class="tab-ic tab-s" viewBox="0 0 24 24"><path d="M3 9.2 12 4l9 5.2M5.5 10v8M10 10v8M14 10v8M18.5 10v8M3.5 20.5h17"/></svg><span class="tab-l">Accueil</span></button>
   <button class="mi" data-value="matieres" data-c="2"><svg class="tab-ic tab-s" viewBox="0 0 24 24"><path d="M3 5.6c3-1.4 6-1.3 9 .6v13.2c-3-1.9-6-2-9-.6zM21 5.6c-3-1.4-6-1.3-9 .6v13.2c3-1.9 6-2 9-.6z"/></svg><span class="tab-l">Matières</span></button>
@@ -1002,7 +1006,7 @@ const verres=(()=>{
     if(!it.ops.some(x=>x.img===null))items.push(it)}
    const b=$('#haut'),r=b.getBoundingClientRect(),l=[...b.querySelectorAll('.segw>.mi')],[g,d]=[...b.querySelectorAll('.hb svg')].map(image);
    if(r.width&&g!==null&&d!==null)items.push({id:'haut',fixe:true,gauche:g,droite:d,x:r.left-o.left,y:r.top-o.top,w:r.width,h:r.height,z:1,sel:l.findIndex(x=>x.getAttribute('aria-checked')==='true'),ops:l.map(x=>({v:x.dataset.value,l:x.textContent,img:''}))})}
-  const m={type:'verres',items,haut:cont.scrollTop,cadre:[cont.offsetLeft,cont.clientWidth,cont.clientHeight],voile:h.dataset.native==='iphone'&&!c.contains('imm')&&!c.contains('kfull')},j=JSON.stringify(m.items)+m.cadre+m.voile;
+  const m={type:'verres',items,haut:cont.scrollTop,cadre:[cont.offsetLeft,cont.clientWidth,cont.clientHeight],voile:h.dataset.native==='iphone'&&!c.contains('imm')&&!c.contains('kfull'),voileHaut:c.contains('defile')?$('#voileh').offsetHeight:0},j=JSON.stringify(m.items)+m.cadre+m.voile+m.voileHaut;
   if(j===der)return;der=j;nat(m)};
  const bientot=()=>{if(!t)t=setTimeout(envoyer,0)};
  ob=new MutationObserver(bientot);ob.observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-checked','open','hidden']});ob.observe($('#haut'),{subtree:true,attributes:true,attributeFilter:['aria-checked']});ob.observe(document.body,{attributes:true,attributeFilter:['class']});ob.observe(h,{attributes:true,attributeFilter:['data-dev','data-text','class','style']});
@@ -1831,6 +1835,7 @@ const segAct=b=>{const d=b.dataset;
  else if(d.sk){SC.kind=d.sk;SC.res=null;render()}};
 app.addEventListener('lg-change',e=>{if(e.detail.button)segAct(e.detail.button)});
 const allerHaut=v=>{if(v==='menu'){$('#sidetg').click();return}if(v==='chercher'){nav('matieres');app.querySelector('.search')?.focus();return}nav(v)};
+{const c=$('#content'),f=()=>document.body.classList.toggle('defile',c.scrollTop>12);c.addEventListener('scroll',f,{passive:true});new ResizeObserver(f).observe($('#app'))}
 $('#haut').addEventListener('lg-change',e=>{if(e.detail.button)allerHaut(e.detail.button.dataset.value)});
 $('#haut').addEventListener('click',e=>{const b=e.target.closest('.mi,.hb')||[...$('#haut').querySelectorAll('.segw>.mi')].find(x=>{const r=x.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right});if(b)allerHaut(b.dataset.h||b.dataset.value)});
 /* Un simple toucher change d'onglet (en plus du glissé) : on agit dès que le doigt se lève, sans attendre le clic */

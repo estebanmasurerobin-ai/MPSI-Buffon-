@@ -28,7 +28,7 @@ using namespace metal;
         float band = min(14.0, half_.y * 0.4);
         float t = clamp(1.0 + d / band, 0.0, 1.0);
         if (t <= 0) return layer.sample(p);
-        float s = band * 1.15 * k * (1.0 - sqrt(max(0.0, 1.0 - t * t)));
+        float s = band * 0.55 * k * (1.0 - sqrt(max(0.0, 1.0 - t * t)));
         return layer.sample(p - n * s);
     }
     return layer.sample(p);
