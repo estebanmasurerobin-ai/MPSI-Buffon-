@@ -4,6 +4,16 @@ on:
     branches: [claude/project-thread-gd51zg]
 permissions: {contents: write}
 jobs:
+  shader:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"; xcrun metal --version || xcodebuild -downloadComponent MetalToolchain
+          f() { xcrun -sdk $1 metal $2 -c Outils/Lentille.metal -o /tmp/$3.air && xcrun -sdk $1 metallib /tmp/$3.air -o App/$3.metallib; }
+          set -e; f macosx -mmacosx-version-min=14.0 Lentille; f iphoneos -mios-version-min=17.0 LentilleIOS
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git add App/Lentille.metallib App/LentilleIOS.metallib; git commit -m "Shaders [skip ci]"; git pull --rebase origin claude/project-thread-gd51zg; git push origin HEAD:claude/project-thread-gd51zg
   iphone:
     runs-on: macos-26
     steps:

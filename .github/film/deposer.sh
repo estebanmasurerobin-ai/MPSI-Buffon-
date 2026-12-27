@@ -15,6 +15,6 @@ done
 find ~/Library/Containers /private/var/folders -name 'rafale-*.png' -exec cp {} .github/film/sortie/ \; 2>/dev/null
 [ -f "$2" ] && cp "$2" ".github/film/sortie/$3"
 git config user.name Claude; git config user.email noreply@anthropic.com
-git add -f .github/film/sortie; if [ -f App/LentilleIOS.metallib ]; then git add -f App/LentilleIOS.metallib App/Lentille.metallib; fi
+git add -f .github/film/sortie
 git commit -m "Film de contrôle [skip ci]"; git stash -u || true
 for i in 1 2 3 4; do git pull --rebase origin claude/project-thread-gd51zg && git push origin HEAD:claude/project-thread-gd51zg && break; sleep 5; done
