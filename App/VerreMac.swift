@@ -1,11 +1,20 @@
 import SwiftUI
 import WebKit
-#if os(macOS) && compiler(>=6.2)
+// La bulle Liquid Glass de Plume (partie B) : seul ce qui est sous la bulle prend la couleur. Dessinée ici pour l'iPhone, l'iPad et le Mac.
+// En bas : EtatChoix et ChoixVerre, communs. En haut : VerresMac, qui les pose sur la page sur Mac (iPhone et iPad : Verres.swift).
+#if compiler(>=6.2)
+#if os(macOS)
 import AppKit
+typealias Dessin = NSImage
+#else
+import UIKit
+typealias Dessin = UIImage
+#endif
 
 private let jaune = Color(red: 0.949, green: 0.757, blue: 0.306)
 private let clair = Color(red: 0.953, green: 0.945, blue: 0.918)
 
+#if os(macOS)
 /// Les choix à bulle de la page, sur Mac : la bulle Liquid Glass de Plume (partie B), en verre d'Apple.
 @available(macOS 26.0, *)
 @MainActor final class VerresMac {
@@ -51,7 +60,7 @@ private let clair = Color(red: 0.953, green: 0.945, blue: 0.918)
                 let etat = EtatChoix(v) { [weak self] val in self?.agir(v.id, val) }
                 let h = Hote(rootView: ChoixVerre(etat: etat))
                 h.sizingOptions = []
-                plateau.addSubview(h)
+                plateau.addSubview(h, positioned: v.fixe ? .above : .below, relativeTo: nil)   // la barre du haut passe devant
                 vues[v.id] = (etat, h)
             }
         }
@@ -62,16 +71,20 @@ private let clair = Color(red: 0.953, green: 0.945, blue: 0.918)
     private func placer() {
         for (_, e) in vues {
             // la bulle dépasse un peu de la capsule quand on la touche
-            let f = e.etat.verre.cadre.offsetBy(dx: 0, dy: -haut).insetBy(dx: -ChoixVerre.marge, dy: -ChoixVerre.marge)
+            let f = e.etat.verre.cadre.offsetBy(dx: 0, dy: e.etat.verre.fixe ? 0 : -haut).insetBy(dx: -ChoixVerre.marge, dy: -ChoixVerre.marge)
             if e.vue.frame != f { e.vue.frame = f }
         }
     }
 }
 
+#endif
+
 @MainActor final class EtatChoix: ObservableObject {
     @Published private(set) var verre: Verre
     @Published var choisi: Int
-    private(set) var images: [NSImage?]
+    private(set) var images: [Dessin?]
+    var gauche: Dessin? { verre.gauche.flatMap(Dessin.init(data:)) }
+    var droite: Dessin? { verre.droite.flatMap(Dessin.init(data:)) }
     let agir: (String) -> Void
     init(_ v: Verre, agir: @escaping (String) -> Void) { verre = v; choisi = v.choisi; self.agir = agir; images = Self.lire(v) }
     func mettre(_ v: Verre) {
@@ -80,17 +93,17 @@ private let clair = Color(red: 0.953, green: 0.945, blue: 0.918)
         verre = v
         if choisi != v.choisi { choisi = v.choisi }
     }
-    private static func lire(_ v: Verre) -> [NSImage?] {
-        v.choix.map { c in c.image.flatMap(NSImage.init(data:)).map { $0.isTemplate = true; return $0 } }
+    private static func lire(_ v: Verre) -> [Dessin?] {
+        v.choix.map { c in c.image.flatMap(Dessin.init(data:)) }
     }
     func prendre(_ i: Int) {
-        guard i != choisi, verre.choix.indices.contains(i) else { return }
+        guard i != choisi || verre.fixe, verre.choix.indices.contains(i) else { return }
         choisi = i; verre.choisi = i
         agir(verre.choix[i].valeur)
     }
 }
 
-@available(macOS 26.0, *)
+@available(iOS 26.0, macOS 26.0, *)
 struct ChoixVerre: View {
     @ObservedObject var etat: EtatChoix
     static let marge: CGFloat = 16
@@ -103,8 +116,29 @@ struct ChoixVerre: View {
     var body: some View {
         GeometryReader { g in
             let w = g.size.width - 2 * Self.marge, h = g.size.height - 2 * Self.marge
-            if w > 20, h > 10 { barre(w, h).padding(Self.marge) }
+            if w > 20, h > 10 {
+                if etat.verre.fixe { barreDuHaut(w, h).padding(Self.marge) } else { barre(w, h).padding(Self.marge) }
+            }
         }
+    }
+    /// Barre du haut (menu de côté fermé), comme celle d'Apple sur iPad : bouton du menu, onglets en mots, loupe
+    private func barreDuHaut(_ w: CGFloat, _ h: CGFloat) -> some View {
+        let c: CGFloat = 50
+        return HStack(spacing: 0) {
+            bouton(etat.gauche, "Afficher le menu", "menu", c, h)
+            barre(w - 2 * c, h, fond: false).zIndex(1)
+            bouton(etat.droite, "Rechercher", "chercher", c, h)
+        }
+        .background {
+            if sansTransparence { Capsule().fill(Color(red: 0.086, green: 0.149, blue: 0.259)) } else { Color.clear.glassEffect(.regular, in: Capsule()) }
+        }
+    }
+    private func bouton(_ d: Dessin?, _ nom: String, _ valeur: String, _ l: CGFloat, _ h: CGFloat) -> some View {
+        Button { etat.agir(valeur) } label: {
+            Group { if let d { image(d).renderingMode(.template).resizable().frame(width: 22, height: 22) } else { Color.clear } }
+                .foregroundStyle(clair).frame(width: l, height: h).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain).help(nom).accessibilityLabel(nom)
     }
     /// Verre d'Apple ; si « Réduire la transparence » est activé, il deviendrait un bloc noir : on dessine alors la bulle.
     @ViewBuilder private var goutte: some View {
@@ -114,9 +148,16 @@ struct ChoixVerre: View {
                                                                startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1))
         } else { Color.clear.glassEffect(.clear, in: Capsule()) }
     }
+    private func image(_ d: Dessin) -> Image {
+        #if os(macOS)
+        Image(nsImage: d)
+        #else
+        Image(uiImage: d)
+        #endif
+    }
     private func elastique(_ d: CGFloat) -> CGFloat { 28 * (1 - exp(-d / 45)) }
 
-    private func barre(_ w: CGFloat, _ h: CGFloat) -> some View {
+    private func barre(_ w: CGFloat, _ h: CGFloat, fond: Bool = true) -> some View {
         let n = etat.verre.choix.count, b: CGFloat = 3
         let iw = (w - 2 * b) / CGFloat(n), maxX = iw * CGFloat(n - 1)
         let aucun = etat.choisi < 0 && glisse == nil
@@ -134,7 +175,7 @@ struct ChoixVerre: View {
             let r = CGRect(x: d.l, y: h / 2 - d.h / 2, width: max(1, d.r - d.l), height: d.h)
             let k = min(1, max(0, (d.h - hRepos) / (hAppui - hRepos)))
             ZStack(alignment: .topLeading) {
-                Capsule().fill(Color.white.opacity(0.13)).frame(width: w, height: h)   // même fond que sur iPhone
+                Capsule().fill(Color.white.opacity(fond ? 0.13 : 0)).frame(width: w, height: h)   // même fond que sur iPhone
                 if !aucun {
                     ZStack {
                         Capsule().fill(Color.white.opacity(0.24 * (1 - k)))
@@ -169,7 +210,7 @@ struct ChoixVerre: View {
             ForEach(Array(etat.verre.choix.enumerated()), id: \.offset) { i, c in
                 Group {
                     if etat.images.indices.contains(i), let im = etat.images[i] {
-                        Image(nsImage: im).resizable().frame(width: 26 * z, height: 26 * z)
+                        image(im).renderingMode(.template).resizable().frame(width: 26 * z, height: 26 * z)
                     } else {
                         Text(c.nom).font(.system(size: 16 * z, weight: colore ? .semibold : .medium)).lineLimit(1).minimumScaleFactor(0.7)
                     }
@@ -204,7 +245,15 @@ private struct SaufBulle: Shape {
 private struct Lentille: ViewModifier {
     var rect: CGRect, force: CGFloat, taille: CGSize
     static let marge: CGFloat = 16
-    static let bibliotheque = Bundle.main.url(forResource: "Lentille", withExtension: "metallib").map { ShaderLibrary(url: $0) }
+    // Un shader compilé ne vaut que pour son système
+    #if os(macOS)
+    private static let fichier = "Lentille"
+    #elseif targetEnvironment(simulator)
+    private static let fichier = "LentilleSim"
+    #else
+    private static let fichier = "LentilleIOS"
+    #endif
+    static let bibliotheque = Bundle.main.url(forResource: fichier, withExtension: "metallib").map { ShaderLibrary(url: $0) }
     func body(content: Content) -> some View {
         if let b = Self.bibliotheque {
             let v = [rect.minX + Self.marge, rect.minY + Self.marge, rect.width, rect.height, min(1, max(0, force))].map { Float($0) }
