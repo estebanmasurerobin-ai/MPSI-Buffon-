@@ -142,12 +142,18 @@ struct ChoixVerre: View {
         .buttonStyle(.plain).help(nom).accessibilityLabel(nom)
     }
     /// Verre d'Apple ; si « Réduire la transparence » est activé, il deviendrait un bloc noir : on dessine alors la bulle.
-    @ViewBuilder private var goutte: some View {
+    @ViewBuilder private func goutte(_ h: CGFloat, _ k: CGFloat) -> some View {
         if sansTransparence {
-            Capsule().fill(Color.white.opacity(0.1))
-                .overlay(Capsule().strokeBorder(LinearGradient(colors: [.white.opacity(0.5), .white.opacity(0.12), .white.opacity(0.35)],
-                                                               startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1))
-        } else { Color.clear.glassEffect(.clear, in: Capsule()) }
+            Capsule(style: .circular).fill(Color.white.opacity(0.1 * k))
+                .overlay(Capsule(style: .circular).strokeBorder(LinearGradient(colors: [.white.opacity(0.5 * k), .white.opacity(0.12 * k), .white.opacity(0.35 * k)],
+                                                                               startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1))
+        } else {
+            // le verre s'arrête au bord enfoncé de la pilule : au-dessus et en dessous, on voit la page dans l'épaisseur de la bulle
+            Color.clear.glassEffect(.clear, in: Creux(barre: h)).opacity(0.7 * k)
+                .overlay(Capsule(style: .circular).stroke(Color.black.opacity(0.35 * k), lineWidth: 1))
+                .overlay(Capsule(style: .circular).strokeBorder(LinearGradient(colors: [.white.opacity(0.42 * k), .white.opacity(0.1 * k), .white.opacity(0.1 * k), .white.opacity(0.42 * k)],
+                                                                               startPoint: .top, endPoint: .bottom), lineWidth: 0.8))
+        }
     }
     private func image(_ d: Dessin) -> Image {
         #if os(macOS)
@@ -165,10 +171,12 @@ struct ChoixVerre: View {
         let brut = glisse ?? CGFloat(max(0, etat.choisi)) * iw
         let x = brut < 0 ? -elastique(-brut) : (brut > maxX ? maxX + elastique(brut - maxX) : brut)
         let actif = appuie || glisse != nil
-        let hRepos = h - 2 * b, hAppui = h + 12
+        let hRepos = h - 2 * b, hAppui = h + 8
         let bw = iw + (actif ? min(iw * 0.28, 26) : 0)
         let l = b + x + iw / 2 - bw / 2
-        let cible = Goutte.Cible(l: l, r: l + bw, h: actif ? hAppui : hRepos, glisse: glisse != nil)
+        // aux deux bouts, la bulle s'arrête au bord de la barre (le bout de la pilule ne se voit pas en double) et le dépasse un peu si on tire
+        let gauche = etat.verre.fixe ? l : max(l, 0.35 * min(0, x) - 1), droite = etat.verre.fixe ? l + bw : min(l + bw, w + 1 + 0.35 * max(0, x - maxX))
+        let cible = Goutte.Cible(l: gauche, r: droite, h: actif ? hAppui : hRepos, glisse: glisse != nil)
         let _ = tic
         return TimelineView(.animation(minimumInterval: nil, paused: sim.posee(cible))) { ctx in
             let d = sim.avancer(cible, ctx.date)
@@ -176,11 +184,12 @@ struct ChoixVerre: View {
             let r = CGRect(x: d.l, y: h / 2 - d.h / 2, width: max(1, d.r - d.l), height: d.h)
             let k = min(1, max(0, (d.h - hRepos) / (hAppui - hRepos)))
             ZStack(alignment: .topLeading) {
-                pilule(Pilule(bulle: r.offsetBy(dx: avant, dy: 0), force: aucun ? 0 : k)).frame(width: w + avant + apres, height: h).offset(x: -avant)
+                pilule(Pilule(bulle: r.offsetBy(dx: avant, dy: 0), force: aucun ? 0 : 1)).frame(width: w + avant + apres, height: h).offset(x: -avant)
                 if !aucun {
                     ZStack {
-                        Capsule().fill(Color.white.opacity(0.24 * (1 - k)))
-                        if k > 0.01 { goutte.opacity(k) }
+                        // jamais deux couches séparées : en mouvement, le verre a une image d'écart et la bulle se verrait en double
+                        let repos = Capsule(style: .circular).fill(Color.white.opacity(0.24 * (1 - k)))
+                        if k > 0.01 { goutte(h, k).overlay(repos) } else { repos }
                     }
                     .frame(width: r.width, height: r.height).offset(x: r.minX, y: r.minY)
                 }
@@ -189,7 +198,7 @@ struct ChoixVerre: View {
                 if !aucun {
                     rangee(iw, h, b, colore: true, grossi: 1 + 0.05 * k)
                         .modifier(Lentille(rect: r, force: k, taille: CGSize(width: w, height: h)))
-                        .mask(alignment: .topLeading) { Capsule().frame(width: r.width, height: r.height).offset(x: r.minX, y: r.minY) }
+                        .mask(alignment: .topLeading) { Capsule(style: .circular).frame(width: r.width, height: r.height).offset(x: r.minX, y: r.minY) }
                         .allowsHitTesting(false).accessibilityHidden(true)
                 }
             }
@@ -231,24 +240,16 @@ struct ChoixVerre: View {
     }
 }
 
-/// La pilule : une capsule dont le bord se déforme en haut et en bas là où la bulle appuie, comme sur la barre d'Apple
+/// La pilule : une capsule droite, dont le bord s'enfonce en haut et en bas à l'intérieur de la bulle qui appuie, comme sur la barre d'Apple
 private struct Pilule: Shape {
     var bulle: CGRect, force: CGFloat
     func path(in r: CGRect) -> Path {
-        guard force > 0.01, bulle.width > 0 else { return Path(roundedRect: r, cornerRadius: r.height / 2) }
-        let m = r.midY, c = r.height / 2, monte = max(0, bulle.height / 2 - c - 2.5) * force, creux = 2.2 * force
-        // de combien le bord bouge à cet endroit : il monte sous la bulle et se creuse juste à côté
-        func ecart(_ x: CGFloat) -> CGFloat {
-            let d = min(x - bulle.minX, bulle.maxX - x) - 6      // positif : sous la bulle
-            if d >= 14 { return monte }
-            if d >= 0 { let t = d / 14; return monte * t * t * (3 - 2 * t) }
-            if d > -22 { let s = sin(.pi * -d / 22); return -creux * s * s }
-            return 0
-        }
-        func bord(_ x: CGFloat) -> CGFloat {       // demi-hauteur de la capsule, déformée
+        let m = r.midY, c = r.height / 2, R = bulle.height / 2
+        func ecart(_ x: CGFloat) -> CGFloat { force * enfonce(min(x - bulle.minX, bulle.maxX - x), R, c) }
+        func bord(_ x: CGFloat) -> CGFloat {       // demi-hauteur de la capsule, enfoncée
             let e = min(x - r.minX, r.maxX - x)
             let y = e >= c ? c : sqrt(max(0, c * c - (c - e) * (c - e)))
-            return y * (1 + ecart(x) / c)
+            return y * (1 - ecart(x) / c)
         }
         // points resserrés aux deux bouts ronds
         var xs: [CGFloat] = (0...24).map { r.minX + c * (1 - cos(.pi / 2 * CGFloat($0) / 24)) }
@@ -263,12 +264,39 @@ private struct Pilule: Shape {
     }
 }
 
+/// De combien le bord de la pilule s'enfonce à la distance d du bout de la bulle : rien tant que la bulle ne dépasse pas de la pilule (R <= c)
+private func enfonce(_ d: CGFloat, _ R: CGFloat, _ c: CGFloat) -> CGFloat {
+    guard R > c else { return 0 }
+    let t = min(1, max(0, (d - R + sqrt(R * R - c * c)) / 14))      // 0 là où les deux bords se croisent
+    return 0.12 * c * min(1, (R - c) / 4) * sin(.pi / 2 * t)
+}
+/// Le verre de la bulle touchée : une capsule dont le haut et le bas suivent le bord enfoncé de la pilule
+private struct Creux: Shape {
+    var barre: CGFloat
+    func path(in r: CGRect) -> Path {
+        let R = r.height / 2, c = barre / 2
+        func bord(_ x: CGFloat) -> CGFloat {
+            let d = min(x - r.minX, r.maxX - x), y = d >= R ? R : sqrt(max(0, R * R - (R - d) * (R - d)))
+            return R > c ? min(y, c - enfonce(d, R, c)) : y
+        }
+        var xs: [CGFloat] = (0...30).map { r.minX + R * (1 - cos(.pi / 2 * CGFloat($0) / 30)) }
+        xs += stride(from: r.minX + R + 1.5, to: r.maxX - R, by: 1.5)
+        xs += (0...30).map { r.maxX - R * (1 - sin(.pi / 2 * CGFloat($0) / 30)) }
+        var p = Path()
+        p.move(to: CGPoint(x: xs[0], y: r.midY))
+        for x in xs { p.addLine(to: CGPoint(x: x, y: r.midY - bord(x))) }
+        for x in xs.reversed() { p.addLine(to: CGPoint(x: x, y: r.midY + bord(x))) }
+        p.closeSubpath()
+        return p
+    }
+}
+
 /// Tout sauf la bulle : les icônes normales ne se voient pas dessous
 private struct SaufBulle: Shape {
     var rect: CGRect
     func path(in r: CGRect) -> Path {
         var p = Path(r.insetBy(dx: -300, dy: -300))
-        if rect.width > 0 { p.addPath(Path(roundedRect: rect, cornerRadius: rect.height / 2, style: .continuous)) }
+        if rect.width > 0 { p.addPath(Path(roundedRect: rect, cornerRadius: rect.height / 2, style: .circular)) }
         return p
     }
 }
