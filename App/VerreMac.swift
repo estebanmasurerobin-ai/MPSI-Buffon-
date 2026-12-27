@@ -129,9 +129,11 @@ struct ChoixVerre: View {
             barre(w - 2 * c, h, fond: false).zIndex(1)
             bouton(etat.droite, "Rechercher", "chercher", c, h)
         }
-        .background {
-            if sansTransparence { Capsule().fill(Color(red: 0.086, green: 0.149, blue: 0.259)) } else { Color.clear.glassEffect(.regular, in: Capsule()) }
-        }
+        .background { pilule }
+    }
+    /// La pilule sous la bulle, en verre d'Apple elle aussi (une seule couche : une de plus la rendrait grise)
+    @ViewBuilder private var pilule: some View {
+        if sansTransparence { Capsule().fill(Color(red: 0.086, green: 0.149, blue: 0.259)) } else { Color.clear.glassEffect(.regular, in: Capsule()) }
     }
     private func bouton(_ d: Dessin?, _ nom: String, _ valeur: String, _ l: CGFloat, _ h: CGFloat) -> some View {
         Button { etat.agir(valeur) } label: {
@@ -175,7 +177,6 @@ struct ChoixVerre: View {
             let r = CGRect(x: d.l, y: h / 2 - d.h / 2, width: max(1, d.r - d.l), height: d.h)
             let k = min(1, max(0, (d.h - hRepos) / (hAppui - hRepos)))
             ZStack(alignment: .topLeading) {
-                Capsule().fill(Color.white.opacity(fond ? 0.13 : 0)).frame(width: w, height: h)   // même fond que sur iPhone
                 if !aucun {
                     ZStack {
                         Capsule().fill(Color.white.opacity(0.24 * (1 - k)))
@@ -194,6 +195,7 @@ struct ChoixVerre: View {
             }
             .frame(width: w, height: h, alignment: .topLeading)
         }
+        .background { if fond { pilule } }     // hors de l'animation : le verre n'est pas refait à chaque image
         .contentShape(Capsule())
         .gesture(DragGesture(minimumDistance: 0, coordinateSpace: .local)
             .updating($appuie) { _, s, _ in if !s { s = true } }
