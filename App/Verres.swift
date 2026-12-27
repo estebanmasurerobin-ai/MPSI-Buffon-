@@ -6,14 +6,14 @@ import WebKit
 #if compiler(>=6.2)
 
 struct Verre: Equatable {
-    struct Choix: Equatable { var valeur: String; var nom: String; var image: Data? }
+    struct Choix: Equatable { var valeur: String; var nom: String; var image: Data?; var largeur: CGFloat = 0 }
     var id: String
     var cadre: CGRect          // dans le contenu qui défile
     var echelle: CGFloat       // taille du texte, grand écran
     var choisi: Int
     var choix: [Choix]
     var fixe: Bool             // ne défile pas avec la page (barre du haut, menu fermé)
-    var gauche: Data?, droite: Data?   // boutons de la barre du haut : menu de côté, recherche
+    var gauche: Data?          // bouton de la barre du haut : menu de côté
     var estRoue: Bool { id == "roue" }
 
     init?(_ o: [String: Any]) {
@@ -24,9 +24,9 @@ struct Verre: Equatable {
         echelle = n("z") > 0 ? n("z") : 1
         fixe = o["fixe"] as? Bool ?? false
         func dessin(_ k: String) -> Data? { (o[k] as? String).flatMap { $0.isEmpty ? nil : Data(base64Encoded: $0) } }
-        gauche = dessin("gauche"); droite = dessin("droite")
+        gauche = dessin("gauche")
         choisi = (o["sel"] as? NSNumber)?.intValue ?? -1
-        choix = l.map { Choix(valeur: $0["v"] as? String ?? "", nom: $0["l"] as? String ?? "", image: ($0["img"] as? String).flatMap { $0.isEmpty ? nil : Data(base64Encoded: $0) }) }
+        choix = l.map { Choix(valeur: $0["v"] as? String ?? "", nom: $0["l"] as? String ?? "", image: ($0["img"] as? String).flatMap { $0.isEmpty ? nil : Data(base64Encoded: $0) }, largeur: CGFloat(($0["b"] as? NSNumber)?.doubleValue ?? 0)) }
     }
 }
 

@@ -84,7 +84,6 @@ private let clair = Color(red: 0.953, green: 0.945, blue: 0.918)
     @Published var choisi: Int
     private(set) var images: [Dessin?]
     var gauche: Dessin? { verre.gauche.flatMap(Dessin.init(data:)) }
-    var droite: Dessin? { verre.droite.flatMap(Dessin.init(data:)) }
     let agir: (String) -> Void
     init(_ v: Verre, agir: @escaping (String) -> Void) { verre = v; choisi = v.choisi; self.agir = agir; images = Self.lire(v) }
     func mettre(_ v: Verre) {
@@ -121,13 +120,12 @@ struct ChoixVerre: View {
             }
         }
     }
-    /// Barre du haut (menu de côté fermé), comme celle d'Apple sur iPad : bouton du menu, onglets en mots, loupe
+    /// Barre du haut (menu de côté fermé), comme celle d'Apple sur iPad : bouton du menu, onglets en mots, loupe où la bulle glisse aussi
     private func barreDuHaut(_ w: CGFloat, _ h: CGFloat) -> some View {
-        let c1 = 1.3 * h, c2 = 1.15 * h      // proportions de la barre d'Apple
+        let c1 = 1.38 * h      // proportions de la barre d'Apple
         return HStack(spacing: 0) {
             bouton(etat.gauche, "Afficher le menu", "menu", c1, h).zIndex(2)
-            barre(w - c1 - c2, h, avant: c1, apres: c2).zIndex(1)     // la pilule passe sous les deux boutons
-            bouton(etat.droite, "Rechercher", "chercher", c2, h).zIndex(2)
+            barre(w - c1, h, avant: c1).zIndex(1)     // la pilule passe sous le bouton ; la loupe est le dernier choix, la bulle y va
         }
     }
     /// La pilule sous la bulle, en verre d'Apple elle aussi (une seule couche : une de plus la rendrait grise). Son bord suit la bulle qui appuie.
@@ -136,10 +134,10 @@ struct ChoixVerre: View {
     }
     private func bouton(_ d: Dessin?, _ nom: String, _ valeur: String, _ l: CGFloat, _ h: CGFloat) -> some View {
         Button { etat.agir(valeur) } label: {
-            Group { if let d { image(d).renderingMode(.template).resizable().frame(width: 0.45 * h, height: 0.45 * h) } else { Color.clear } }
-                .foregroundStyle(clair).frame(width: l, height: h).contentShape(Rectangle())
+            Group { if let d { image(d).renderingMode(.template).resizable().frame(width: 0.55 * h, height: 0.55 * h) } else { Color.clear } }
+                .frame(width: l, height: h).contentShape(Rectangle())
         }
-        .buttonStyle(.plain).help(nom).accessibilityLabel(nom)
+        .buttonStyle(Eclaire(h: h)).help(nom).accessibilityLabel(nom)
     }
     /// Verre d'Apple ; si « Réduire la transparence » est activé, il deviendrait un bloc noir : on dessine alors la bulle.
     @ViewBuilder private func goutte(_ creux: Creux, _ k: CGFloat) -> some View {
@@ -164,18 +162,20 @@ struct ChoixVerre: View {
     }
     private func elastique(_ d: CGFloat) -> CGFloat { 28 * (1 - exp(-d / 45)) }
 
-    private func barre(_ w: CGFloat, _ h: CGFloat, avant: CGFloat = 0, apres: CGFloat = 0) -> some View {
-        let n = etat.verre.choix.count, b: CGFloat = etat.verre.fixe ? 0.065 * h : 3
-        let iw = (w - 2 * b) / CGFloat(n), maxX = iw * CGFloat(n - 1)
+    private func barre(_ w: CGFloat, _ h: CGFloat, avant: CGFloat = 0) -> some View {
+        let n = etat.verre.choix.count, b: CGFloat = etat.verre.fixe ? 0.09 * h : 3
+        let cases = largeurs(w - 2 * b), debuts = cases.indices.map { cases[..<$0].reduce(0, +) }, milieux = zip(debuts, cases).map { $0 + $1 / 2 }
         let aucun = etat.choisi < 0 && glisse == nil
-        let brut = glisse ?? CGFloat(max(0, etat.choisi)) * iw
-        let x = brut < 0 ? -elastique(-brut) : (brut > maxX ? maxX + elastique(brut - maxX) : brut)
+        let premier = milieux[0], dernier = milieux[n - 1]
+        let brut = glisse ?? milieux[min(n - 1, max(0, etat.choisi))]
+        let x = brut < premier ? premier - elastique(premier - brut) : (brut > dernier ? dernier + elastique(brut - dernier) : brut)   // milieu de la bulle
+        let iw = largeur(x, milieux, cases)
         let actif = appuie || glisse != nil
         let hRepos = h - 2 * b, hAppui = h + 8
         let bw = iw + (actif ? min(iw * 0.28, 26) : 0)
-        let l = b + x + iw / 2 - bw / 2
+        let l = b + x - bw / 2
         // aux deux bouts, la bulle s'arrête au bord de la barre (le bout de la pilule ne se voit pas en double) et le dépasse un peu si on tire
-        let gauche = etat.verre.fixe ? l : max(l, 0.35 * min(0, x) - 1), droite = etat.verre.fixe ? l + bw : min(l + bw, w + 1 + 0.35 * max(0, x - maxX))
+        let gauche = etat.verre.fixe ? l : max(l, 0.35 * min(0, x - premier) - 1), droite = min(l + bw, w + 1 + 0.35 * max(0, x - dernier))
         let cible = Goutte.Cible(l: gauche, r: droite, h: actif ? hAppui : hRepos, glisse: glisse != nil)
         let _ = tic
         return TimelineView(.animation(minimumInterval: nil, paused: sim.posee(cible))) { ctx in
@@ -184,20 +184,20 @@ struct ChoixVerre: View {
             let r = CGRect(x: d.l, y: h / 2 - d.h / 2, width: max(1, d.r - d.l), height: d.h)
             let k = min(1, max(0, (d.h - hRepos) / (hAppui - hRepos)))
             ZStack(alignment: .topLeading) {
-                pilule(Pilule(bulle: r.offsetBy(dx: avant, dy: 0), force: aucun ? 0 : 1)).frame(width: w + avant + apres, height: h).offset(x: -avant)
+                pilule(Pilule(bulle: r.offsetBy(dx: avant, dy: 0), force: aucun ? 0 : 1)).frame(width: w + avant, height: h).offset(x: -avant)
                 if !aucun {
                     ZStack {
                         // jamais deux couches séparées : en mouvement, le verre a une image d'écart et la bulle se verrait en double
-                        let creux = Creux(pilule: CGRect(x: -avant - r.minX, y: -r.minY, width: w + avant + apres, height: h))
+                        let creux = Creux(pilule: CGRect(x: -avant - r.minX, y: -r.minY, width: w + avant, height: h))
                         let repos = creux.fill(Color.white.opacity(0.24 * (1 - k)))
                         if k > 0.01 { goutte(creux, k).overlay(repos) } else { repos }
                     }
                     .frame(width: r.width, height: r.height).offset(x: r.minX, y: r.minY)
                 }
-                rangee(iw, h, b, colore: false)
+                rangee(cases, h, b, colore: false)
                     .mask(alignment: .topLeading) { SaufBulle(rect: aucun ? .zero : r).fill(style: FillStyle(eoFill: true)) }
                 if !aucun {
-                    rangee(iw, h, b, colore: true, grossi: 1 + 0.05 * k)
+                    rangee(cases, h, b, colore: true, grossi: 1 + 0.05 * k)
                         .modifier(Lentille(rect: r, force: k, taille: CGSize(width: w, height: h)))
                         .mask(alignment: .topLeading) { Capsule(style: .circular).frame(width: r.width, height: r.height).offset(x: r.minX, y: r.minY) }
                         .allowsHitTesting(false).accessibilityHidden(true)
@@ -208,28 +208,39 @@ struct ChoixVerre: View {
         .contentShape(Capsule())
         .gesture(DragGesture(minimumDistance: 0, coordinateSpace: .local)
             .updating($appuie) { _, s, _ in if !s { s = true } }
-            .onChanged { g in if glisse != nil || abs(g.translation.width) > 6 { glisse = g.location.x - b - iw / 2 } }
+            .onChanged { g in if glisse != nil || abs(g.translation.width) > 6 { glisse = g.location.x - b } }
             .onEnded { g in
                 if glisse == nil && abs(g.translation.height) > 10 { return }   // geste vertical : c'est un défilement, pas un choix
-                let p = glisse.map { $0 + iw / 2 } ?? g.location.x - b
+                let p = glisse ?? g.location.x - b
                 glisse = nil
-                etat.prendre(min(n - 1, max(0, Int((p / iw).rounded(.down)))))
+                etat.prendre(debuts.lastIndex { p >= $0 } ?? 0)
             })
     }
-    private func rangee(_ iw: CGFloat, _ h: CGFloat, _ b: CGFloat, colore: Bool, grossi: CGFloat = 1) -> some View {
+    /// Largeur de chaque case : celle de son mot dans la barre du haut (mesurée par la page), sinon toutes égales
+    private func largeurs(_ total: CGFloat) -> [CGFloat] {
+        let l = etat.verre.choix.map(\.largeur), s = l.reduce(0, +)
+        return l.allSatisfy { $0 > 0 } ? l.map { $0 * total / s } : l.map { _ in total / CGFloat(l.count) }
+    }
+    /// Largeur de la bulle quand son milieu est en x : elle passe d'une case à l'autre
+    private func largeur(_ x: CGFloat, _ milieux: [CGFloat], _ cases: [CGFloat]) -> CGFloat {
+        guard let i = milieux.lastIndex(where: { x >= $0 }) else { return cases[0] }
+        guard i + 1 < cases.count else { return cases[i] }
+        return cases[i] + (cases[i + 1] - cases[i]) * (x - milieux[i]) / (milieux[i + 1] - milieux[i])
+    }
+    private func rangee(_ cases: [CGFloat], _ h: CGFloat, _ b: CGFloat, colore: Bool, grossi: CGFloat = 1) -> some View {
         let z = etat.verre.echelle
         return HStack(spacing: 0) {
             ForEach(Array(etat.verre.choix.enumerated()), id: \.offset) { i, c in
                 Group {
                     if etat.images.indices.contains(i), let im = etat.images[i] {
-                        image(im).renderingMode(.template).resizable().frame(width: 26 * z, height: 26 * z)
+                        image(im).renderingMode(.template).resizable().frame(width: etat.verre.fixe ? 0.55 * h : 26 * z, height: etat.verre.fixe ? 0.55 * h : 26 * z)
                     } else {
-                        Text(c.nom).font(.system(size: etat.verre.fixe ? 0.36 * h : 16 * z, weight: colore ? .semibold : .medium)).lineLimit(1).minimumScaleFactor(0.7)
+                        Text(c.nom).font(.system(size: etat.verre.fixe ? 0.386 * h : 16 * z, weight: colore || etat.verre.fixe ? .semibold : .medium)).lineLimit(1).minimumScaleFactor(0.7)
                     }
                 }
                 .foregroundStyle(colore ? jaune : clair)
                 .scaleEffect(grossi)
-                .frame(width: iw, height: h)
+                .frame(width: cases[i], height: h)
                 .contentShape(Rectangle())
                 .help(c.nom)
                 .accessibilityElement(children: .ignore)
@@ -239,6 +250,24 @@ struct ChoixVerre: View {
             }
         }
         .padding(.horizontal, b)
+    }
+}
+
+/// Bouton de la barre du haut : une bulle claire et l'icône en jaune au survol, plus forte à l'appui
+private struct Eclaire: ButtonStyle {
+    var h: CGFloat
+    func makeBody(configuration: Configuration) -> some View { Fond(etiquette: configuration.label, appuye: configuration.isPressed, h: h) }
+    private struct Fond<E: View>: View {
+        let etiquette: E, appuye: Bool, h: CGFloat
+        @State private var dessus = false
+        var body: some View {
+            etiquette
+                .foregroundStyle(dessus || appuye ? jaune : clair)
+                .background { Capsule(style: .circular).fill(Color.white.opacity(appuye ? 0.34 : dessus ? 0.18 : 0)).padding(0.09 * h) }
+                .onHover { dessus = $0 }
+                .animation(.easeOut(duration: 0.12), value: dessus)
+                .animation(.easeOut(duration: 0.12), value: appuye)
+        }
     }
 }
 
