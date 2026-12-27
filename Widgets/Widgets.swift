@@ -264,10 +264,10 @@ struct VueMatiere: View {
     var body: some View {
         let m = d.matieres.first { $0.id == id } ?? Matiere(id: id, nom: id.capitalized, faits: 0, total: 0, symbole: "book")
         if Forme(famille) == .rond {
-            FondRond { Image(systemName: m.symbole).font(.title2) }
+            FondRond { LogoMatiere(m.symbole, 22) }
         } else {
             VStack(alignment: .leading, spacing: 6) {
-                Image(systemName: m.symbole).font(.system(size: 18, weight: .light)).foregroundStyle(Charte.or).frame(width: 40, height: 40).overlay(Circle().stroke(Charte.or.opacity(0.45), lineWidth: 1))
+                LogoMatiere(m.symbole, 18).foregroundStyle(Charte.or).frame(width: 40, height: 40).overlay(Circle().stroke(Charte.or.opacity(0.45), lineWidth: 1))
                 Spacer(minLength: 0)
                 Text(m.nom).font(Charte.titre(22)).foregroundStyle(Charte.encre).minimumScaleFactor(0.6).lineLimit(2)
                 if m.total > 0 {
@@ -290,13 +290,13 @@ struct VueToutesMatieres: View {
                     Link(destination: lienMatiere(m.id)) {
                         if famille == .systemMedium {
                             VStack(spacing: 6) {
-                                Image(systemName: m.symbole).font(.system(size: 16, weight: .light)).foregroundStyle(Charte.or).frame(width: 36, height: 36).overlay(Circle().stroke(Charte.or.opacity(0.45), lineWidth: 1))
+                                LogoMatiere(m.symbole, 16).foregroundStyle(Charte.or).frame(width: 36, height: 36).overlay(Circle().stroke(Charte.or.opacity(0.45), lineWidth: 1))
                                 Text(m.nom).font(.caption).foregroundStyle(Charte.encre).lineLimit(1).minimumScaleFactor(0.7)
                             }.frame(maxWidth: .infinity, minHeight: 70)
                             .background(Charte.nuit.opacity(0.6), in: RoundedRectangle(cornerRadius: 14))
                         } else {
                             HStack(spacing: 8) {
-                                Image(systemName: m.symbole).font(.system(size: 12, weight: .light)).foregroundStyle(Charte.or).frame(width: 26, height: 26).overlay(Circle().stroke(Charte.or.opacity(0.45), lineWidth: 1))
+                                LogoMatiere(m.symbole, 12).foregroundStyle(Charte.or).frame(width: 26, height: 26).overlay(Circle().stroke(Charte.or.opacity(0.45), lineWidth: 1))
                                 Text(m.nom).font(.subheadline).foregroundStyle(Charte.encre).lineLimit(1).minimumScaleFactor(0.7)
                                 Spacer(minLength: 0)
                             }.padding(10).background(Charte.nuit.opacity(0.6), in: RoundedRectangle(cornerRadius: 12))
@@ -394,5 +394,15 @@ struct PrepaWidgets: WidgetBundle {
         WidgetReprendre()
         WidgetMatiere()
         WidgetMatieres()
+    }
+}
+
+/// Logo d'une matière : le Σ de l'appli pour les maths, un symbole d'Apple pour les autres
+private struct LogoMatiere: View {
+    let symbole: String, taille: CGFloat
+    init(_ s: String, _ t: CGFloat) { symbole = s; taille = t }
+    var body: some View {
+        if symbole == "sum" { Image("Sigma").renderingMode(.template).resizable().scaledToFit().frame(width: 1.25 * taille, height: 1.25 * taille) }
+        else { Image(systemName: symbole).font(.system(size: taille, weight: .light)) }
     }
 }

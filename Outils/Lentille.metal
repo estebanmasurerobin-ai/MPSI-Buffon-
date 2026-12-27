@@ -25,10 +25,12 @@ using namespace metal;
         float2 n = len > 1e-3 ? o / len : (e.x > e.y ? float2(1, 0) : float2(0, 1));
         n *= float2(q.x < 0 ? -1 : 1, q.y < 0 ? -1 : 1);
         // force : nulle au centre, de plus en plus vive vers la paroi (profil d'un bord de verre arrondi)
-        float band = min(14.0, half_.y * 0.4);
+        // plus large en haut et en bas, pour que logos et lettres s'y étirent aussi ; douce sur les côtés, où elle dédoublait les logos
+        float haut = n.y * n.y;
+        float band = mix(min(14.0, half_.y * 0.4), half_.y * 0.8, haut);
         float t = clamp(1.0 + d / band, 0.0, 1.0);
         if (t <= 0) return layer.sample(p);
-        float s = band * 0.55 * k * (1.0 - sqrt(max(0.0, 1.0 - t * t)));
+        float s = band * mix(0.55, 0.5, haut) * k * (1.0 - sqrt(max(0.0, 1.0 - t * t)));
         return layer.sample(p - n * s);
     }
     return layer.sample(p);
