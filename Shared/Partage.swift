@@ -30,7 +30,7 @@ struct Instantane: Codable {
 
     static func lire() -> Instantane {
         guard let u = fichier, let d = try? Data(contentsOf: u),
-              var i = try? JSONDecoder().decode(Instantane.self, from: d) else { return .exemple }
+              var i = try? JSONDecoder().decode(Instantane.self, from: d) else { return .vierge }
         if !Calendar.current.isDateInToday(i.date) { i.faitsAujourdhui = 0 }   // nouvelle journée
         return i
     }
@@ -41,6 +41,11 @@ struct Instantane: Codable {
     var compte: String { objectif > 0 ? "\(faitsAujourdhui)/\(objectif)" : "\(faitsAujourdhui)" }
     var jours: String { serie > 1 ? "\(serie) jours d’affilée" : "\(serie) jour d’affilée" }
     var aFaire: Int { motsDus.count + citationsDues + erreursOuvertes + chapitresARevoir }
+
+    // Appli jamais ouverte : les matières restent touchables, sans faux chiffres.
+    static var vierge: Instantane {
+        Instantane(matieres: exemple.matieres.map { Matiere(id: $0.id, nom: $0.nom, faits: 0, total: 0, symbole: $0.symbole) })
+    }
 
     static let exemple = Instantane(
         faitsAujourdhui: 3, objectif: 5, serie: 12,

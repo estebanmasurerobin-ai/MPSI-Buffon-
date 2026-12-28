@@ -11,6 +11,7 @@ import UniformTypeIdentifiers
 /// - messages « prepa » envoyés par la page (voir NAT dans index.html).
 @MainActor
 final class Pont: NSObject, ObservableObject {
+    static let partage = Pont()
     static var cochesMenu: [String: [String]] = [:]   // choix en cours des menus à coches (Mac)
     let orga = Organisation()
     #if os(iOS) && compiler(>=6.2)
@@ -93,7 +94,10 @@ final class Pont: NSObject, ObservableObject {
         w.setValue(false, forKey: "drawsBackground")
         #endif
         if #available(iOS 16.4, macOS 13.3, *) { w.isInspectable = true }
-        w.load(URLRequest(url: URL(string: "prepa-app://app/index.html")!))
+        // Lancée par un widget : la page s'ouvre directement sur la matière.
+        let depart = lienEnAttente.map { "#" + route($0) } ?? ""
+        lienEnAttente = nil
+        w.load(URLRequest(url: URL(string: "prepa-app://app/index.html" + depart) ?? URL(string: "prepa-app://app/index.html")!))
         web = w
         return w
     }
@@ -101,10 +105,14 @@ final class Pont: NSObject, ObservableObject {
     // Liens prepa://c-p-C3, prepa://s-maths… venus des widgets.
     func ouvrir(_ url: URL) {
         guard url.scheme == "prepa" else { return }
-        guard pagePrete, web != nil else { lienEnAttente = url; return }
-        let route = (url.host ?? "") + url.path
-        appelerJS("prepaNative.go(\(texteJS("#" + route)))")
+        guard pagePrete, let web else { lienEnAttente = url; return }
+        web.evaluateJavaScript("prepaNative.go(\(texteJS("#" + route(url))))") { [weak self] _, erreur in
+            // Page déchargée par le système pendant que l'appli dormait : le lien repart dès son retour.
+            if erreur != nil { self?.pagePrete = false; self?.lienEnAttente = url }
+        }
     }
+    // Tel quel après « prepa:// » : url.host décoderait les adresses de notebooks.
+    private func route(_ url: URL) -> String { String(url.absoluteString.dropFirst("prepa://".count)) }
 
     // MARK: Vers la page
     private func appelerJS(_ code: String) { web?.evaluateJavaScript(code, completionHandler: nil) }
@@ -145,10 +153,11 @@ extension Pont: WKScriptMessageHandler {
             if #available(macOS 26.0, *) { (verres as? VerresMac)?.recommencer() }
             #endif
             if EKEventStore.authorizationStatus(for: .event) == .fullAccess { orga.acces = true }
-            await envoyerAgenda()
-            envoyerReponsesWidget()
+            // Le lien d'abord : l'agenda peut être long à lire.
             pagePrete = true
             if let u = lienEnAttente { lienEnAttente = nil; ouvrir(u) }
+            await envoyerAgenda()
+            envoyerReponsesWidget()
         case "verres", "verresHaut":
             #if os(iOS) && compiler(>=6.2)
             if #available(iOS 26.0, *), let v = verres as? Verres {
@@ -407,6 +416,12 @@ extension Pont: WKURLSchemeHandler {
 
 // MARK: - Liens externes (boussole « Ouvrir sur le web ») et sélection de fichiers sur Mac
 extension Pont: WKNavigationDelegate, WKUIDelegate {
+    // Le système a déchargé la page (mémoire) : la recharger, et garder les liens en attendant.
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        pagePrete = false
+        webView.reload()
+    }
+
     func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction,
                  decisionHandler: @escaping @MainActor @Sendable (WKNavigationActionPolicy) -> Void) {
         if let u = action.request.url, ["http", "https", "mailto"].contains(u.scheme ?? "") {

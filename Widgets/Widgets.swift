@@ -283,34 +283,54 @@ struct VueMatiere: View {
         }
     }
 }
+/// Les huit matières, chacune dans sa case qui ouvre sa page.
 struct VueToutesMatieres: View {
     @Environment(\.widgetFamily) var famille
     let d: Instantane
+    var body: some View { GrilleMatieres(matieres: d.matieres, large: famille != .systemMedium) }
+}
+struct GrilleMatieres: View {
+    let matieres: [Matiere]; let large: Bool
     var body: some View {
-        let liste = Array(d.matieres.prefix(famille == .systemMedium ? 4 : 8))
-        VStack(alignment: .leading, spacing: 10) {
-            Etiquette("MATIÈRES")
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: famille == .systemMedium ? 4 : 2), spacing: 10) {
-                ForEach(Array(liste.enumerated()), id: \.element.id) { i, m in
-                    Link(destination: lienMatiere(m.id)) {
-                        if famille == .systemMedium {
-                            VStack(spacing: 6) {
-                                LogoMatiere(m.symbole, 16).foregroundStyle(Charte.or).frame(width: 36, height: 36).overlay(Circle().stroke(Charte.or.opacity(0.45), lineWidth: 1))
-                                Text(m.nom).font(.caption).foregroundStyle(Charte.encre).lineLimit(1).minimumScaleFactor(0.7)
-                            }.frame(maxWidth: .infinity, minHeight: 70)
-                            .background(Charte.nuit.opacity(0.6), in: RoundedRectangle(cornerRadius: 14))
-                        } else {
-                            HStack(spacing: 8) {
-                                LogoMatiere(m.symbole, 12).foregroundStyle(Charte.or).frame(width: 26, height: 26).overlay(Circle().stroke(Charte.or.opacity(0.45), lineWidth: 1))
-                                Text(m.nom).font(.subheadline).foregroundStyle(Charte.encre).lineLimit(1).minimumScaleFactor(0.7)
-                                Spacer(minLength: 0)
-                            }.padding(10).background(Charte.nuit.opacity(0.6), in: RoundedRectangle(cornerRadius: 12))
-                        }
+        let colonnes = large ? 2 : 4
+        let liste = Array(matieres.prefix(8))
+        VStack(spacing: 8) {
+            ForEach(Array(stride(from: 0, to: liste.count, by: colonnes)), id: \.self) { debut in
+                HStack(spacing: 8) {
+                    ForEach(liste[debut..<min(debut + colonnes, liste.count)], id: \.id) { m in
+                        Link(destination: lienMatiere(m.id)) { large ? AnyView(grande(m)) : AnyView(petite(m)) }
                     }
                 }
             }
-            Spacer(minLength: 0)
         }
+    }
+    private func petite(_ m: Matiere) -> some View {
+        VStack(spacing: 5) {
+            LogoMatiere(m.symbole, 19).foregroundStyle(Charte.or).frame(height: 26)
+            Text(court(m)).font(.system(size: 10, weight: .medium)).foregroundStyle(Charte.encre).lineLimit(1).minimumScaleFactor(0.55)
+        }
+        .padding(.horizontal, 2)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Charte.encre.opacity(0.07), in: RoundedRectangle(cornerRadius: 12))
+        .contentShape(Rectangle())
+    }
+    private func grande(_ m: Matiere) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 8) {
+                LogoMatiere(m.symbole, 18).foregroundStyle(Charte.or).frame(width: 28, height: 26)
+                Spacer(minLength: 0)
+                if m.total > 0 { Text("\(m.faits)/\(m.total)").font(.caption2).foregroundStyle(Charte.gris) }
+            }
+            Text(court(m)).font(Charte.titre(17)).foregroundStyle(Charte.encre).lineLimit(1).minimumScaleFactor(0.6)
+        }
+        .padding(.horizontal, 12)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .background(Charte.encre.opacity(0.07), in: RoundedRectangle(cornerRadius: 14))
+        .contentShape(Rectangle())
+    }
+    private func court(_ m: Matiere) -> String {
+        if m.id == "si" { return "SI" }
+        return m.id == "francais" ? "Français" : m.nom
     }
 }
 struct WidgetMatiere: Widget {
