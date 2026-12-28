@@ -1,0 +1,14 @@
+include: [project.yml]
+targets:
+  Film:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [.github/film/Film.swift]
+    dependencies: [{target: PrepaMPSI}]
+    settings:
+      base: {GENERATE_INFOPLIST_FILE: YES, PRODUCT_BUNDLE_IDENTIFIER: fr.prepa-mpsi.film, TEST_TARGET_NAME: PrepaMPSI}
+schemes:
+  Film:
+    build: {targets: {PrepaMPSI: all, Film: [test]}}
+    test: {targets: [Film]}
+
