@@ -743,7 +743,8 @@ html[data-dev][data-style] #app .opt.opt{display:flex;flex-direction:column;alig
 html[data-dev] #app .opt b{font-weight:500;font-size:calc(var(--t4) + 2px)}html[data-dev] #app .opt span{font:400 var(--t5)/1.3 var(--ui,system-ui);color:var(--mute)}
 html[data-dev=iphone] #app .cases[style*="--n:3"] .opt{padding:14px 12px}html[data-dev=iphone] #app .cases[style*="--n:3"] .opt b{font-size:min(4.2vw,18px)}
 html[data-dev][data-style] #app .opt.opt[aria-pressed=true]{background:rgba(242,193,78,.12);border-color:var(--gold,#f2c14e);color:var(--gold,#f2c14e)}
-html[data-dev][data-style] #app .opt.mode{min-height:calc(var(--hc) * 1.5);gap:14px}#app .opt svg{width:30px;height:30px;flex:none}#app .mode:not([aria-pressed]) svg{color:var(--gold,#f2c14e)}html.large #app .opt svg{width:44px;height:44px}
+html[data-dev][data-style] #app .opt.mode{min-height:calc(var(--hc) * 1.5);gap:14px}#app .opt svg{width:30px;height:30px;flex:none}#app .mode svg{color:var(--gold,#f2c14e)}html.large #app .opt svg{width:44px;height:44px}
+html[data-dev][data-style] #app .opt.cen{align-items:center;text-align:center;gap:14px;min-height:calc(var(--hc) * 1.5)}#app .opt.cen:not([aria-pressed=true]) svg{color:var(--gold,#f2c14e)}
 html[data-dev=iphone] #app .modes:not([style]) .opt{align-items:center!important;padding:14px 4px!important}html[data-dev=iphone] #app .modes:not([style]) .opt b{font-size:min(4vw,17px)}
 html[data-dev][data-style] #app .opt.photo{align-items:center;text-align:center;min-height:calc(var(--hc) * 2.2);gap:18px;border-style:dashed;border-color:rgba(242,193,78,.45);position:relative}#app .photo svg{color:var(--gold,#f2c14e);width:44px;height:44px}
 html[data-dev] #app .photo input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
@@ -1230,7 +1231,7 @@ function drawEx(ids){const p=exPool(ids).filter(x=>LVF[DR.lv](x.st)&&(DR.kind===
  const src=failed.length&&Math.random()<.3?failed:(fresh.length?fresh:p);
  let c=src[Math.floor(Math.random()*src.length)];if(DR.cur&&c.key===DR.cur.key&&src.length>1)c=src.find(x=>x.key!==c.key);DR.cur=c;DR.open=false}
 /* S'entraîner : tous les choix visibles, en cases égales, puis un seul bouton */
-const cases=(titre,attr,cur,l)=>`<h3 class="chl">${titre}</h3><div class="cases" role="group" aria-label="${titre}" style="--n:${l.length}">${l.map(([v,n,s])=>`<button type="button" class="opt" ${attr}="${esc(v)}" aria-pressed="${String(v)===String(cur)}"><b>${n}</b>${s?`<span>${s}</span>`:''}</button>`).join('')}</div>`;
+const cases=(titre,attr,cur,l)=>`<h3 class="chl">${titre}</h3><div class="cases" role="group" aria-label="${titre}" style="--n:${l.length}">${l.map(([v,n,s,ic])=>`<button type="button" class="opt${ic?' cen':''}" ${attr}="${esc(v)}" aria-pressed="${String(v)===String(cur)}">${ic?sico(ic):''}<b>${n}</b>${s?`<span>${s}</span>`:''}</button>`).join('')}</div>`;
 const drawBox=ids=>{const p=exPool(ids);if(!p.length)return '';
  const c=DR.cur&&ids.includes(DR.cur.ch)?DR.cur:null,vide=!p.some(x=>LVF[DR.lv](x.st)&&(DR.kind==='all'||x.typ===DR.kind));
  if(c){const f=S.exos[c.key];return `<div class="glass card pick"><p class="note">${ids.length>1?esc(maths.find(x=>x.id===c.ch).t)+' · ':''}${KIND[c.typ]} · ${esc(c.sec)}</p>
@@ -1341,7 +1342,7 @@ V.matieres=()=>{setSky(SPECIAL.home);LANGS();return `<h1>Matières</h1><input id
 const nrm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const searchCh=q=>{q=nrm(q.trim());if(q.length<2)return '';const r=[];for(const k in SUB)for(const c of SUB[k].ch)if(nrm(c.t).includes(q))r.push([k,c]);
  return r.length?`<div class="list glass" style="margin-bottom:14px">${r.slice(0,12).map(([k,c])=>`<a class="row" href="#c-${c.id}"><span class="st ${S.progress[c.id]?.s||''}"></span><span class="tx"><span class="t">${esc(c.t)}</span><br><span class="s">${SUB[k].n}</span></span><span class="chev">›</span></a>`).join('')}</div>`:'<p class="note">Aucun chapitre trouvé.</p>'};
-app.addEventListener('input',e=>{if(e.target.id==='slg'){const l=e.target.value.trim();SC.lang=l&&(LANGS().find(x=>nrm(x)===nrm(l))||l[0].toUpperCase()+l.slice(1))}if(e.target.id==='sth')SC.theme=e.target.value.trim();const sx=e.target.dataset?.sx;if(sx&&SC.res){const [i,k]=sx.split(':'),x=SC.res.items[+i];x[k]=e.target.value;if(x.non&&x.mot&&x.traduction){x.non=false;const c=app.querySelector(`[data-pick="${i}"]`);if(c)c.checked=true}}if(e.target.id==='msearch'){const m=$('#mres');if(m)m.innerHTML=searchCh(e.target.value)}});
+app.addEventListener('input',e=>{if(e.target.id==='sth')SC.theme=e.target.value.trim();const sx=e.target.dataset?.sx;if(sx&&SC.res){const [i,k]=sx.split(':'),x=SC.res.items[+i];x[k]=e.target.value;if(x.non&&x.mot&&x.traduction){x.non=false;const c=app.querySelector(`[data-pick="${i}"]`);if(c)c.checked=true}}if(e.target.id==='msearch'){const m=$('#mres');if(m)m.innerHTML=searchCh(e.target.value)}});
 /* =============== Liseuse de PDF intégrée (fichiers envoyés par Estéban, privés) =============== */
 const LOCAL=[ /* {id,t,f:'docs/x.pdf',ch:'m07',tab:'cours'|'exos'|'dm',s:'Christophe Bertault'} */ ];
 const localFor=(ch,tab)=>LOCAL.filter(d=>d.ch===ch&&d.tab===tab).map(d=>({...d,u:''}));
@@ -1524,7 +1525,7 @@ const nat=m=>{try{window.webkit.messageHandlers.prepa.postMessage(m)}catch(e){}}
 let AG=null; // {evenements:[{t,d,f,j,lieu,c}], listes:{nom:[{id,t,d}]}, calendriers:[], listesRappels:[]}
 window.prepaNative={lu(n,r){const f=LUS[n];delete LUS[n];if(f)f(r)},coches(o){setCoche(o.cle,o.choisis)},bm(n,t){BMST=[n,t];const e=document.getElementById('bmst');if(e)e.textContent=n+' / '+t},dl(n,t){DLST=[n,t];const e=document.getElementById('dlst');if(e)e.textContent=n+' / '+t},planifie(ok,rap){calMsg(ok?(rap?'Rappel ajouté à Rappels.':'Ajouté à ton Calendrier.'):'Pas ajouté : autorise '+(rap?'Rappels':'le Calendrier')+' dans les réglages de l’appareil.')},agenda(a){AG=a;if(['accueil','reglages'].includes(parse().v)&&!saisie())render()},go(h){location.hash=h},onglet(v){nav(v)},verresPrets(on){on?document.documentElement.dataset.verres='1':delete document.documentElement.dataset.verres},verre(id,v){verres.choisi(id,v)},reponses(l){for(const r of l||[]){const v=S.vocab[r.id];if(v)grade(v,r.su==='1','')}render()}};
 /* Tous les documents à garder sur l'appareil (app native) : PDF des sites et notebooks, sauf Bertault et BibMath */
-let DLST=null,BMST=null,AGI=0;const APPV='28 déc. 9 h 30';
+let DLST=null,BMST=null,AGI=0;const APPV='28 déc. 9 h 26';
 const allDocs=()=>{const out=new Set(),add=x=>{if(!x)return;if(x.nb){out.add(nbSrc(x.nb));return}for(const u of [x.u,x.u2]){if(!u||!/^https?:/.test(u)||/bertault|bibmath/i.test(u))continue;const m=u.match(/drive\.google\.com\/file\/d\/([^/]+)/);if(m)out.add('https://drive.usercontent.google.com/download?id='+m[1]+'&export=download');else if(/\.pdf($|\?)/i.test(u))out.add(u)}};
  for(const k in SUB){const s=SUB[k];for(const c of s.ch){for(const t of ['cours','exos','dm'])(c[t]||[]).forEach(add);for(const t of ['cours','exos'])carFor(c.id,t).forEach(add)}[].concat(s.extra||[]).forEach(e=>(e.items||[]).forEach(add));carExtra(k).forEach(([t,a])=>a.forEach(add))}
  try{(THEME.l||[]).forEach(add);LMETH.forEach(add)}catch(e){}return [...out]};
@@ -1908,7 +1909,7 @@ V.scan=()=>{
  const n=Object.values(S.errors).filter(e=>!e.done).length;
  return `<h1>Scanner</h1>
  <div class="modes" style="--n:4">${Object.entries(KINDS).map(([v,x])=>`<button type="button" class="opt mode" data-sk="${v}" aria-pressed="${v===SC.kind}">${sico(TIC[v])}<b>${x}</b></button>`).join('')}</div>
- <div class="entr">${SC.kind==='vocab'?cases('Langue','data-slang',SC.autre?'+':SC.lang,[...LANGS().map(x=>[esc(x),esc(x)]),['+','Autre']])+(SC.autre?`<input id="slg" aria-label="Autre langue" placeholder="Allemand" value="${esc(SC.lang)}">`:'')+`<h3 class="chl">Thème</h3><input id="sth" aria-label="Thème" value="${esc(SC.theme)}" placeholder="Environnement">`:''}${SC.kind==='ds'?`<h3 class="chl">Chapitre</h3><select id="sch" aria-label="Chapitre"><option value="">Trouver tout seul</option>${chOptions(SC.ch)}</select>`:''}
+ <div class="entr">${SC.kind==='vocab'?cases('Langue','data-slang',SC.lang,LANGS().map(x=>[x,esc(x),'',DOTI[x.toLowerCase()]||DOTI.lang]))+`<h3 class="chl">Thème</h3><input id="sth" list="sthl" aria-label="Thème" value="${esc(SC.theme)}" placeholder="Environnement"><datalist id="sthl">${themes(SC.lang).map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`:''}${SC.kind==='ds'?`<h3 class="chl">Chapitre</h3><select id="sch" aria-label="Chapitre"><option value="">Trouver tout seul</option>${chOptions(SC.ch)}</select>`:''}
  <h3 class="chl">Photo</h3><label class="opt photo">${sico(SIC.scan)}<b id="sfn">${scNom()}</b><input id="sf" type="file" accept="image/*" multiple></label>
  <button id="sgo" class="grand" ${SC.busy||!scPret()?'disabled':''}>${SC.busy?'<span class="spin"></span> Lecture en cours…':NAT?'Lire la photo':'Analyser'}</button><p id="smsg" class="note">${NAT?'':ai?(aiImg?'':'La lecture d’images n’est pas disponible pour ce compte ici.'):'L’IA se connecte…'}</p></div>
  <div id="sres">${scanResult()}</div>
@@ -1997,7 +1998,7 @@ async function runScan(){
  const dire=t=>{const m=$('#smsg');if(m)m.textContent=t};
  if(!SC.f.length){dire('Choisis d’abord une photo.');return}
  if(!scPret()){dire('La lecture d’images n’est pas disponible ici.');return}
- if(SC.kind==='vocab'){SC.theme=$('#sth').value.trim();if(!SC.lang){dire('Écris d’abord la langue.');$('#slg')?.focus();return}}
+ if(SC.kind==='vocab'){SC.theme=$('#sth').value.trim();}
  if(SC.kind==='ds')SC.ch=$('#sch').value;
  const kind=SC.kind,montre=()=>{if(parse().v==='scan')render()};
  SC.busy=true;SC.res=null;render();
@@ -2033,7 +2034,7 @@ function saveScan(){
   if(r.kind==='err'&&x.erreur){const ch=x.ch||'';save('errors',id,{id,ch,err:x.erreur,fix:x.correction||'',tip:x.conseil||'',src:'Erreur scannée',date:today(),done:false,...ph});n++;continue}
   if(r.kind==='ds'&&x.erreur){const ch=x.ch||'';save('errors',id,{id,ch,err:x.erreur,fix:x.correction||'',tip:x.conseil||'',src:'DS scanné',date:today(),done:false,...ph});n++}}
  if(!n){const m=$('#smsg');if(m){m.textContent=r.kind==='vocab'?'Il manque un mot ou sa traduction.':'Rien à enregistrer.';m.scrollIntoView({block:'center'})}return}
- SC.res=null;SC.f=[];if(r.kind==='vocab')SC.autre=false;render();const m=$('#smsg');if(m)m.textContent=n+' élément'+(n>1?'s':'')+' enregistré'+(n>1?'s':'')+'.';
+ SC.res=null;SC.f=[];render();const m=$('#smsg');if(m)m.textContent=n+' élément'+(n>1?'s':'')+' enregistré'+(n>1?'s':'')+'.';
 }
 
 /* =============== Méthode : les concours et les fiches (contenu dans methode/methode.js) =============== */
@@ -2149,7 +2150,7 @@ app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.clo
  if(t.id==='bmdl'){SET.bmdl=1;saveSet();nat({type:'bibmathTout',urls:bmAll()});render();return}
  if(d.dbr){const [i,o]=d.dbr.split(':');const x=DB.items[+i],ok=o==='1';DB.res[x.key]=ok;save('exos',x.key,{ok,at:today(),ch:x.ch,n:(S.exos[x.key]?.n||0)+1});if(!ok){const id=uid();save('errors',id,{id,ch:x.ch,err:'Exercice raté en DS blanc : '+x.sec+', exercice '+x.n,fix:'',tip:'Refais-le : '+x.u,src:'DS blanc',date:today(),done:false})}if(Object.keys(DB.res).length===DB.items.length)DB.end=0;dbSave();render();dbTick();return}
  if(d.lth!==undefined){L.theme=d.lth;L.cur=null;render();return}if(d.lon){L.only=d.lon;L.cur=null;render();return}if(d.ldi){L.dir=d.ldi;L.shown=false;render();return}
- if(d.sk){SC.kind=d.sk;SC.res=null;render();return}if(d.slang==='+'){if(!SC.autre){SC.autre=true;SC.lang='';render();$('#slg')?.focus()}return}if(d.slang&&SC.autre){SC.autre=false;SC.lang=d.slang;render();return}if(d.slang){SC.lang=d.slang;app.querySelectorAll('[data-slang]').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
+ if(d.sk){SC.kind=d.sk;SC.res=null;render();return}if(d.slang){SC.lang=d.slang;app.querySelectorAll('[data-slang]').forEach(b=>b.setAttribute('aria-pressed',b===t));const l=$('#sthl');if(l)l.innerHTML=themes(SC.lang).map(x=>`<option value="${esc(x)}">`).join('');return}
  if(t.classList.contains('opt')&&t===document.activeElement){const a=[...t.attributes].find(x=>x.name.startsWith('data-'));if(a)setTimeout(()=>app.querySelector(`.opt[${a.name}="${CSS.escape(a.value)}"]`)?.focus({preventScroll:true}))}if(d.tr){TRM=d.tr;render();return}if(d.dkd){DR.kind=d.dkd;DR.cur=null;render();return}if(d.dlv){DR.lv=d.dlv;DR.cur=null;render();return}if(d.ddur){DB.dur=+d.ddur;render();return}if(t.id==='dchg'){DR.end=0;DR.cur=null;render();return}
  if(t.id==='dgo'){DR.end=0;const p=parse();drawEx(p.v==='chapter'?[p.id]:(()=>{const a=maths.filter(c=>S.progress[c.id]?.s&&exPool([c.id]).length).map(c=>c.id);return a.length?a:maths.map(c=>c.id)})());render();const q=$('.pick');if(q){const b=q.getBoundingClientRect();if(b.top<80||b.top>innerHeight*.45)$('#content').scrollTop+=b.top-110};return}
  if(d.chrono){DR.end=Date.now()+(+d.chrono)*60000;tick();return}
