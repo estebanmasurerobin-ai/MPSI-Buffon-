@@ -20,6 +20,7 @@
 		BEC52DA1232D2F59CE3D36C1 /* LentilleIOS.metallib in Resources */ = {isa = PBXBuildFile; fileRef = B6A0CD7FD386BDFD4205FFEB /* LentilleIOS.metallib */; };
 		C76F87C6AB1E60603FF6CB12 /* Organisation.swift in Sources */ = {isa = PBXBuildFile; fileRef = F947ABDB6067C8825AE798E7 /* Organisation.swift */; };
 		D749577676E8CD27FBA03F37 /* Verres.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75F29136F7CE2C8A67BE89DE /* Verres.swift */; };
+		D749577676E8CD27FBA03F38 /* Lecture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75F29136F7CE2C8A67BE89DF /* Lecture.swift */; };
 		DA7E2686A87AB0DF1A99FE64 /* Web in Resources */ = {isa = PBXBuildFile; fileRef = 27D531670D3E608B1BB6350D /* Web */; };
 		DFED6F0512804E788E0779D5 /* Widgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0356E9BE128A00CF673B5F6 /* Widgets.swift */; };
 		E1FB6FBFC5CF452D8805E1D8 /* Partage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A34D631D8B421E4422C51A11 /* Partage.swift */; };
@@ -64,6 +65,7 @@
 		56CC5DE6E35FCA778BE08894 /* OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = OFL.txt; sourceTree = "<group>"; };
 		65EA7C95D20C16D20361CFED /* Intentions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intentions.swift; sourceTree = "<group>"; };
 		75F29136F7CE2C8A67BE89DE /* Verres.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Verres.swift; sourceTree = "<group>"; };
+		75F29136F7CE2C8A67BE89DF /* Lecture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lecture.swift; sourceTree = "<group>"; };
 		7ADE7E3E0C60887DED02AACF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		97E6C28683951610D8E8E467 /* Fraunces.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Fraunces.ttf; sourceTree = "<group>"; };
 		9C9A7E5869FD207895F35539 /* Pont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pont.swift; sourceTree = "<group>"; };
@@ -94,6 +96,7 @@
 				E14BB47400BDB045A1D0B8AC /* PrepaApp.swift */,
 				2862F10B41BB9771D321CAC1 /* VerreMac.swift */,
 				75F29136F7CE2C8A67BE89DE /* Verres.swift */,
+				75F29136F7CE2C8A67BE89DF /* Lecture.swift */,
 				27D531670D3E608B1BB6350D /* Web */,
 			);
 			path = App;
@@ -296,6 +299,7 @@
 				FBDE2322E32ECC1160DF830F /* PrepaApp.swift in Sources */,
 				14202C8FF7050CF23DC876EA /* VerreMac.swift in Sources */,
 				D749577676E8CD27FBA03F37 /* Verres.swift in Sources */,
+				D749577676E8CD27FBA03F38 /* Lecture.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

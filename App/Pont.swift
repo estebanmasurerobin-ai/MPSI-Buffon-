@@ -216,6 +216,18 @@ extension Pont: WKScriptMessageHandler {
             }
         case "fichierSuppr":
             if let id = m["id"] as? String, let u = fichierMien(id) { try? FileManager.default.removeItem(at: u) }
+        case "lirePhoto":
+            // Scanner : lecture hors du fil principal, réponse à la page avec le numéro de sa demande.
+            let n = m["n"] as? Int ?? 0, langues = m["langues"] as? [String] ?? ["fr"]
+            var json = "null"
+            if let d = (m["data"] as? String).flatMap({ Data(base64Encoded: $0) }) {
+                json = await Task.detached(priority: .userInitiated) { () -> String in
+                    guard let r = Lecture.lire(d, langues: langues),
+                          let o = try? JSONSerialization.data(withJSONObject: r) else { return "null" }
+                    return String(data: o, encoding: .utf8) ?? "null"
+                }.value
+            }
+            appelerJS("prepaNative.lu(\(n),\(json))")
         case "telechargerTout":
             if let l = m["urls"] as? [String] { prechargerTout(l) }
         case "bibmathTout":
