@@ -30,6 +30,16 @@ private let clair = Color(red: 0.953, green: 0.945, blue: 0.918)
         override func acceptsFirstMouse(for e: NSEvent?) -> Bool { true }
         override var mouseDownCanMoveWindow: Bool { false }
     }
+    /// Le haut de la page, à côté de la barre : on y prend la fenêtre pour la déplacer (la page, elle, garderait le glissé)
+    final class Bande: NSView {
+        override var isFlipped: Bool { true }
+        override func acceptsFirstMouse(for e: NSEvent?) -> Bool { true }
+        override func mouseDown(with e: NSEvent) {
+            window?.isMovable = true
+            if e.clickCount == 2 { window?.performZoom(nil) } else { window?.performDrag(with: e) }
+        }
+    }
+    private let bande = Bande()
     private weak var web: WKWebView?
     private let agir: (String, String) -> Void
     private let prets: (Bool) -> Void
@@ -40,6 +50,7 @@ private let clair = Color(red: 0.953, green: 0.945, blue: 0.918)
 
     init(web: WKWebView, agir: @escaping (String, String) -> Void, prets: @escaping (Bool) -> Void) {
         self.web = web; self.agir = agir; self.prets = prets
+        web.addSubview(bande)
         plateau.wantsLayer = true
         plateau.clipsToBounds = true
         plateau.appearance = NSAppearance(named: .darkAqua)
@@ -52,6 +63,8 @@ private let clair = Color(red: 0.953, green: 0.945, blue: 0.918)
         if let c = m["cadre"] as? [NSNumber], c.count == 3 {
             plateau.frame = CGRect(x: c[0].doubleValue, y: 0, width: c[1].doubleValue, height: c[2].doubleValue)
         }
+        bande.isHidden = !(m["bande"] as? Bool ?? false)
+        bande.frame = CGRect(x: 0, y: 0, width: web.bounds.width, height: 44)
         if plateau.superview == nil { web.addSubview(plateau) }
         haut = CGFloat((m["haut"] as? NSNumber)?.doubleValue ?? 0)
         for id in vues.keys where !liste.contains(where: { $0.id == id }) { vues.removeValue(forKey: id)?.vue.removeFromSuperview() }

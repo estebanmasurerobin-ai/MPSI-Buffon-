@@ -33,5 +33,12 @@ final class FilmMac: XCTestCase {
             print("SEG", i, "glisse hors barre, hauteur", h, "(doit bouger)", w.frame)
         }
         photo("mc-deplacee")
+        // cartes en plein écran : le bouton du haut (36 à 80) doit répondre sur toute sa hauteur
+        func e(_ n: String) -> XCUIElement { w.descendants(matching: .any).matching(NSPredicate(format: "label == %@ OR title == %@", n, n)).firstMatch }
+        app.open(URL(string: "prepa://c-m01")!); sleep(4)
+        e("Cartes").click(); sleep(3); print("SEG plein", e("Plein écran").frame); e("Plein écran").click(); sleep(3); photo("md-cartes-plein")
+        let q = e("Quitter le plein écran").frame; print("SEG quitter", q, w.frame)
+        w.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: q.midX - w.frame.minX, dy: 40)).click(); sleep(3)
+        print("SEG quitte avec un clic en haut du bouton (doit etre false)", e("Quitter le plein écran").exists); photo("me-cartes-quitte")
     }
 }

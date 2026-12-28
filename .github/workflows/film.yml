@@ -5,7 +5,7 @@ on:
 permissions: {contents: write}
 jobs:
   iphone:
-    runs-on: macos-26
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - name: Shader de la bulle (iPhone, iPad, simulateur)
