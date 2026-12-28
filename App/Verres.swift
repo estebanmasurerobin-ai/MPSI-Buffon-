@@ -105,9 +105,8 @@ private let jaune = UIColor(red: 0.949, green: 0.757, blue: 0.306, alpha: 1)
         guard let web else { return }
         let liste = (m["items"] as? [[String: Any]] ?? []).compactMap(Verre.init)
         let avecVoile = m["voile"] as? Bool ?? false
-        let sousBarre = CGFloat((m["voileHaut"] as? NSNumber)?.doubleValue ?? 0)     // iPad, menu fermé, page défilée : fondu sous la barre du haut
-        voile.isHidden = !avecVoile && sousBarre == 0
-        voile.frame = CGRect(x: 0, y: 0, width: web.bounds.width, height: avecVoile ? max(web.safeAreaInsets.top, 59) + 6 : sousBarre)
+        voile.isHidden = !avecVoile
+        voile.frame = CGRect(x: 0, y: 0, width: web.bounds.width, height: max(web.safeAreaInsets.top, 59) + 6)
         plateau.hautCache = avecVoile ? voile.frame.height : 0
         if let c = m["cadre"] as? [NSNumber], c.count == 3 {
             plateau.frame = CGRect(x: c[0].doubleValue, y: 0, width: c[1].doubleValue, height: c[2].doubleValue)
