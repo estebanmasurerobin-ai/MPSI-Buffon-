@@ -28,7 +28,7 @@ struct PrepaApp: App {
         #else
         // `Window` et non `WindowGroup` : une seule fenêtre possible, même ouverte par un widget.
         Window("Prépa Buffon", id: "principale") {
-            contenu.frame(minWidth: 760, minHeight: 560)
+            contenu.frame(minWidth: 760, minHeight: 560).background(BoutonsFenetre())
         }
         .windowStyle(.hiddenTitleBar)          // la barre latérale monte jusqu'en haut, sous les boutons de fenêtre
         .defaultSize(width: 1280, height: 820)
@@ -59,6 +59,62 @@ struct CommandeFenetre: Commands {
     var body: some Commands {
         let _ = DelegueMac.ouvrirFenetre = { openWindow(id: "principale") }
         CommandGroup(after: .windowList) {}
+    }
+}
+
+/// Boutons rouge, orange et vert centrés sur une ligne de 52 points, la même que la barre du haut, comme dans les apps d'Apple.
+/// AppKit les remet à leur place à chaque redimensionnement : on les replace. Seulement avec la barre en verre (macOS 26).
+private struct BoutonsFenetre: NSViewRepresentable {
+    func makeCoordinator() -> Placeur { Placeur() }
+    func makeNSView(context: Context) -> Vue { Vue(context.coordinator) }
+    func updateNSView(_ v: Vue, context: Context) {}
+
+    final class Vue: NSView {
+        private let placeur: Placeur
+        init(_ p: Placeur) { placeur = p; super.init(frame: .zero) }
+        required init?(coder: NSCoder) { fatalError("init(coder:) non utilisé") }
+        override func hitTest(_ p: NSPoint) -> NSView? { nil }
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            #if compiler(>=6.2)
+            if #available(macOS 26.0, *) { placeur.suivre(window) }
+            #endif
+        }
+    }
+
+    @MainActor final class Placeur: NSObject {
+        private static let ligne: CGFloat = 52, gauche: CGFloat = 18
+        private weak var fenetre: NSWindow?
+        private var enCours = false
+
+        func suivre(_ f: NSWindow?) {
+            guard let f, f !== fenetre else { return }
+            fenetre = f
+            let c = NotificationCenter.default
+            c.removeObserver(self)
+            for n in [NSWindow.didResizeNotification, NSWindow.didExitFullScreenNotification, NSWindow.didBecomeKeyNotification, NSWindow.didResignKeyNotification] {
+                c.addObserver(self, selector: #selector(placer), name: n, object: f)
+            }
+            if let bande = f.standardWindowButton(.closeButton)?.superview?.superview {
+                bande.postsFrameChangedNotifications = true
+                c.addObserver(self, selector: #selector(placer), name: NSView.frameDidChangeNotification, object: bande)
+            }
+            placer()
+        }
+        @objc private func placer() {
+            guard !enCours, let f = fenetre, !f.styleMask.contains(.fullScreen) else { return }
+            let boutons = [NSWindow.ButtonType.closeButton, .miniaturizeButton, .zoomButton].compactMap { f.standardWindowButton($0) }
+            guard boutons.count == 3, let titre = boutons[0].superview, let bande = titre.superview, let fond = bande.superview else { return }
+            enCours = true
+            defer { enCours = false }
+            let pas = boutons[1].frame.minX - boutons[0].frame.minX
+            let cadre = NSRect(x: 0, y: fond.bounds.height - Self.ligne, width: fond.bounds.width, height: Self.ligne)
+            if bande.frame != cadre { bande.frame = cadre }
+            for (i, b) in boutons.enumerated() {
+                let o = NSPoint(x: Self.gauche + CGFloat(i) * pas, y: ((titre.bounds.height - b.frame.height) / 2).rounded())
+                if b.frame.origin != o { b.setFrameOrigin(o) }
+            }
+        }
     }
 }
 

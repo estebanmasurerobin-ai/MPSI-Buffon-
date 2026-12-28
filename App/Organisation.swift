@@ -4,6 +4,29 @@
 import EventKit
 import SwiftUI
 
+// Lieu d'un événement : le champ Lieu, sinon le lieu de la carte, sinon une ligne « Salle… » ou « Lieu : … » des notes.
+func lieuDe(_ e: EKEvent) -> String {
+    for l in [e.location, e.structuredLocation?.title] {
+        if let t = l?.trimmingCharacters(in: .whitespacesAndNewlines), !t.isEmpty { return t }
+    }
+    for ligne in (e.notes ?? "").components(separatedBy: .newlines) {
+        let t = ligne.trimmingCharacters(in: .whitespaces), b = t.lowercased()
+        if b.hasPrefix("salle") { return t }
+        if b.hasPrefix("lieu"), let i = t.firstIndex(of: ":") {
+            let v = t[t.index(after: i)...].trimmingCharacters(in: .whitespaces)
+            if !v.isEmpty { return v }
+        }
+    }
+    return ""
+}
+
+// EventKit ne donne pas les tags de Rappels : seuls les #mots écrits dans les notes du rappel sont lisibles.
+func motsCles(_ notes: String?) -> String {
+    (notes ?? "").components(separatedBy: .whitespacesAndNewlines)
+        .filter { $0.count > 1 && $0.hasPrefix("#") && $0.dropFirst().first?.isLetter == true }
+        .joined(separator: " ")
+}
+
 func dateDe(_ r: EKReminder) -> Date? {
     guard let c = r.dueDateComponents else { return nil }
     return (c.calendar ?? Calendar.current).date(from: c)
@@ -141,7 +164,7 @@ final class Organisation: ObservableObject {
         let nomEncore = reglagesOrga.string(forKey: CleOrga.encore) ?? "Encore"
         let travail = sessions.filter { !$0.isAllDay }.map { e -> [String: Any] in ["d": ms(e.startDate), "f": ms(min(e.endDate, .now))] }
         let forme: (EKEvent) -> [String: Any] = { e in
-            ["t": e.title ?? "", "d": ms(e.startDate), "f": ms(e.endDate), "j": e.isAllDay, "lieu": e.location ?? "", "c": hex(e.calendar.cgColor), "cal": e.calendar.title]
+            ["t": e.title ?? "", "d": ms(e.startDate), "f": ms(e.endDate), "j": e.isAllDay, "lieu": lieuDe(e), "c": hex(e.calendar.cgColor), "cal": e.calendar.title]
         }
         let montres = evenements.filter { $0.calendar.title != nomEncore }
         let ev = montres.filter { $0.endDate > .now }.prefix(60).map(forme)
@@ -151,6 +174,8 @@ final class Organisation: ObservableObject {
             listes[nom] = l.map { r -> [String: Any] in
                 var o: [String: Any] = ["id": r.calendarItemIdentifier, "t": r.title ?? ""]
                 if let d = dateDe(r) { o["d"] = ms(d) }
+                let mots = motsCles(r.notes)
+                if !mots.isEmpty { o["g"] = mots }
                 return o
             }
         }

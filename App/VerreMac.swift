@@ -30,6 +30,16 @@ private let clair = Color(red: 0.953, green: 0.945, blue: 0.918)
         override func acceptsFirstMouse(for e: NSEvent?) -> Bool { true }
         override var mouseDownCanMoveWindow: Bool { false }
     }
+    /// Le haut de la page, à côté de la barre : on y prend la fenêtre pour la déplacer (la page, elle, garderait le glissé)
+    final class Bande: NSView {
+        override var isFlipped: Bool { true }
+        override func acceptsFirstMouse(for e: NSEvent?) -> Bool { true }
+        override func mouseDown(with e: NSEvent) {
+            window?.isMovable = true
+            if e.clickCount == 2 { window?.performZoom(nil) } else { window?.performDrag(with: e) }
+        }
+    }
+    private let bande = Bande()
     private weak var web: WKWebView?
     private let agir: (String, String) -> Void
     private let prets: (Bool) -> Void
@@ -40,6 +50,7 @@ private let clair = Color(red: 0.953, green: 0.945, blue: 0.918)
 
     init(web: WKWebView, agir: @escaping (String, String) -> Void, prets: @escaping (Bool) -> Void) {
         self.web = web; self.agir = agir; self.prets = prets
+        web.addSubview(bande)
         plateau.wantsLayer = true
         plateau.clipsToBounds = true
         plateau.appearance = NSAppearance(named: .darkAqua)
@@ -52,6 +63,8 @@ private let clair = Color(red: 0.953, green: 0.945, blue: 0.918)
         if let c = m["cadre"] as? [NSNumber], c.count == 3 {
             plateau.frame = CGRect(x: c[0].doubleValue, y: 0, width: c[1].doubleValue, height: c[2].doubleValue)
         }
+        bande.isHidden = !(m["bande"] as? Bool ?? false)
+        bande.frame = CGRect(x: 0, y: 0, width: web.bounds.width, height: 44)
         if plateau.superview == nil { web.addSubview(plateau) }
         haut = CGFloat((m["haut"] as? NSNumber)?.doubleValue ?? 0)
         for id in vues.keys where !liste.contains(where: { $0.id == id }) { vues.removeValue(forKey: id)?.vue.removeFromSuperview() }
@@ -60,6 +73,7 @@ private let clair = Color(red: 0.953, green: 0.945, blue: 0.918)
                 let etat = EtatChoix(v) { [weak self] val in self?.agir(v.id, val) }
                 let h = Hote(rootView: ChoixVerre(etat: etat))
                 h.sizingOptions = []
+                h.safeAreaRegions = []      // sinon la zone de titre pousse la barre du haut hors de sa vue
                 plateau.addSubview(h, positioned: v.fixe ? .above : .below, relativeTo: nil)   // la barre du haut passe devant
                 vues[v.id] = (etat, h)
             }
@@ -102,6 +116,16 @@ private let clair = Color(red: 0.953, green: 0.945, blue: 0.918)
     }
 }
 
+/// Tailles de la barre du haut, différentes sur Mac (fine, comme les barres d'outils) et sur iPad. Les mêmes dans index.html (--hb, --hc1, --hf).
+private enum Fine {
+    #if os(macOS)
+    static let bouton: CGFloat = 46, bord: CGFloat = 3, gonfle: CGFloat = 7, mot: CGFloat = 13
+    #else
+    static let bouton: CGFloat = 50, bord: CGFloat = 4, gonfle: CGFloat = 8, mot: CGFloat = 18
+    #endif
+    static let dessin: CGFloat = 0.56     // logos, par rapport à la hauteur
+}
+
 @available(iOS 26.0, macOS 26.0, *)
 struct ChoixVerre: View {
     @ObservedObject var etat: EtatChoix
@@ -122,11 +146,14 @@ struct ChoixVerre: View {
     }
     /// Barre du haut (menu de côté fermé), comme celle d'Apple sur iPad : bouton du menu, onglets en mots, loupe où la bulle glisse aussi
     private func barreDuHaut(_ w: CGFloat, _ h: CGFloat) -> some View {
-        let c1 = 1.38 * h      // proportions de la barre d'Apple
+        let c1 = Fine.bouton
         return HStack(spacing: 0) {
             bouton(etat.gauche, "Afficher le menu", "menu", c1, h).zIndex(2)
             barre(w - c1, h, avant: c1).zIndex(1)     // la pilule passe sous le bouton ; la loupe est le dernier choix, la bulle y va
         }
+        #if os(macOS)
+        .background(FenetreFixe())
+        #endif
     }
     /// La pilule sous la bulle, en verre d'Apple elle aussi (une seule couche : une de plus la rendrait grise). Son bord suit la bulle qui appuie.
     @ViewBuilder private func pilule(_ f: Pilule) -> some View {
@@ -134,7 +161,7 @@ struct ChoixVerre: View {
     }
     private func bouton(_ d: Dessin?, _ nom: String, _ valeur: String, _ l: CGFloat, _ h: CGFloat) -> some View {
         Button { etat.agir(valeur) } label: {
-            Group { if let d { image(d).renderingMode(.template).resizable().frame(width: 0.55 * h, height: 0.55 * h) } else { Color.clear } }
+            Group { if let d { image(d).renderingMode(.template).resizable().frame(width: Fine.dessin * h, height: Fine.dessin * h) } else { Color.clear } }
                 .frame(width: l, height: h).contentShape(Rectangle())
         }
         .buttonStyle(Eclaire(h: h)).help(nom).accessibilityLabel(nom)
@@ -163,7 +190,7 @@ struct ChoixVerre: View {
     private func elastique(_ d: CGFloat) -> CGFloat { 28 * (1 - exp(-d / 45)) }
 
     private func barre(_ w: CGFloat, _ h: CGFloat, avant: CGFloat = 0) -> some View {
-        let n = etat.verre.choix.count, b: CGFloat = etat.verre.fixe ? 0.09 * h : 3
+        let n = etat.verre.choix.count, fixe = etat.verre.fixe, b: CGFloat = fixe ? Fine.bord : 3
         let cases = largeurs(w - 2 * b), debuts = cases.indices.map { cases[..<$0].reduce(0, +) }, milieux = zip(debuts, cases).map { $0 + $1 / 2 }
         let aucun = etat.choisi < 0 && glisse == nil
         let premier = milieux[0], dernier = milieux[n - 1]
@@ -171,8 +198,8 @@ struct ChoixVerre: View {
         let x = brut < premier ? premier - elastique(premier - brut) : (brut > dernier ? dernier + elastique(brut - dernier) : brut)   // milieu de la bulle
         let iw = largeur(x, milieux, cases)
         let actif = appuie || glisse != nil
-        let hRepos = h - 2 * b, hAppui = h + 8
-        let bw = iw + (actif ? min(iw * 0.28, 26) : 0)
+        let hRepos = h - 2 * b, hAppui = h + (fixe ? Fine.gonfle : 8)
+        let bw = iw + (actif ? min(iw * 0.28, fixe ? 18 : 26) : 0)
         let l = b + x - bw / 2
         // aux deux bouts, la bulle s'arrête au bord de la barre (le bout de la pilule ne se voit pas en double) et le dépasse un peu si on tire
         let gauche = etat.verre.fixe ? l : max(l, 0.35 * min(0, x - premier) - 1), droite = min(l + bw, w + 1 + 0.35 * max(0, x - dernier))
@@ -228,14 +255,14 @@ struct ChoixVerre: View {
         return cases[i] + (cases[i + 1] - cases[i]) * (x - milieux[i]) / (milieux[i + 1] - milieux[i])
     }
     private func rangee(_ cases: [CGFloat], _ h: CGFloat, _ b: CGFloat, colore: Bool, grossi: CGFloat = 1) -> some View {
-        let z = etat.verre.echelle
+        let z = etat.verre.echelle, fixe = etat.verre.fixe
         return HStack(spacing: 0) {
             ForEach(Array(etat.verre.choix.enumerated()), id: \.offset) { i, c in
                 Group {
                     if etat.images.indices.contains(i), let im = etat.images[i] {
-                        image(im).renderingMode(.template).resizable().frame(width: etat.verre.fixe ? 0.55 * h : 26 * z, height: etat.verre.fixe ? 0.55 * h : 26 * z)
+                        image(im).renderingMode(.template).resizable().frame(width: fixe ? Fine.dessin * h : 26 * z, height: fixe ? Fine.dessin * h : 26 * z)
                     } else {
-                        Text(c.nom).font(.system(size: etat.verre.fixe ? 0.386 * h : 16 * z, weight: colore || etat.verre.fixe ? .semibold : .medium)).lineLimit(1).minimumScaleFactor(0.7)
+                        Text(c.nom).font(.system(size: fixe ? Fine.mot : 16 * z, weight: colore && !fixe ? .semibold : .medium)).lineLimit(1).minimumScaleFactor(0.7)
                     }
                 }
                 .foregroundStyle(colore ? jaune : clair)
@@ -253,6 +280,27 @@ struct ChoixVerre: View {
     }
 }
 
+#if os(macOS)
+/// La barre du haut est dans la zone de titre, où un glissé déplace la fenêtre : la fenêtre ne bouge plus tant que la souris est sur la barre
+private struct FenetreFixe: NSViewRepresentable {
+    func makeNSView(context: Context) -> Zone { Zone() }
+    func updateNSView(_ v: Zone, context: Context) {}
+    final class Zone: NSView {
+        override var mouseDownCanMoveWindow: Bool { false }
+        override func hitTest(_ p: NSPoint) -> NSView? { nil }
+        override func updateTrackingAreas() {
+            super.updateTrackingAreas()
+            trackingAreas.forEach(removeTrackingArea)
+            addTrackingArea(NSTrackingArea(rect: .zero, options: [.mouseEnteredAndExited, .mouseMoved, .activeAlways, .inVisibleRect], owner: self))
+        }
+        override func mouseEntered(with e: NSEvent) { window?.isMovable = false }
+        override func mouseMoved(with e: NSEvent) { if window?.isMovable == true { window?.isMovable = false } }
+        override func mouseExited(with e: NSEvent) { window?.isMovable = true }
+        override func viewWillMove(toWindow w: NSWindow?) { if w !== window { window?.isMovable = true }; super.viewWillMove(toWindow: w) }
+    }
+}
+#endif
+
 /// Bouton de la barre du haut : une bulle claire et l'icône en jaune au survol, plus forte à l'appui
 private struct Eclaire: ButtonStyle {
     var h: CGFloat
@@ -263,7 +311,7 @@ private struct Eclaire: ButtonStyle {
         var body: some View {
             etiquette
                 .foregroundStyle(dessus || appuye ? jaune : clair)
-                .background { Capsule(style: .circular).fill(Color.white.opacity(appuye ? 0.34 : dessus ? 0.18 : 0)).padding(0.09 * h) }
+                .background { Capsule(style: .circular).fill(Color.white.opacity(appuye ? 0.34 : dessus ? 0.18 : 0)).padding(Fine.bord) }
                 .onHover { dessus = $0 }
                 .animation(.easeOut(duration: 0.12), value: dessus)
                 .animation(.easeOut(duration: 0.12), value: appuye)
