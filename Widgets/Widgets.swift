@@ -269,10 +269,10 @@ struct VueMatiere: View {
     var body: some View {
         let m = d.matieres.first { $0.id == id } ?? Matiere(id: id, nom: id.capitalized, faits: 0, total: 0, symbole: "book")
         if Forme(famille) == .rond {
-            FondRond { LogoMatiere(m.symbole, 22) }
+            FondRond { LogoMatiere(m.id, 22) }
         } else {
             VStack(alignment: .leading, spacing: 6) {
-                LogoMatiere(m.symbole, 18).foregroundStyle(Charte.or).frame(width: 40, height: 40).overlay(Circle().stroke(Charte.or.opacity(0.45), lineWidth: 1))
+                LogoMatiere(m.id, 18).foregroundStyle(Charte.or).frame(width: 40, height: 40).overlay(Circle().stroke(Charte.or.opacity(0.45), lineWidth: 1))
                 Spacer(minLength: 0)
                 Text(m.nom).font(Charte.titre(22)).foregroundStyle(Charte.encre).minimumScaleFactor(0.6).lineLimit(2)
                 if m.total > 0 {
@@ -306,7 +306,7 @@ struct GrilleMatieres: View {
     }
     private func petite(_ m: Matiere) -> some View {
         VStack(spacing: 5) {
-            LogoMatiere(m.symbole, 19).foregroundStyle(Charte.or).frame(height: 26)
+            LogoMatiere(m.id, 19).foregroundStyle(Charte.or).frame(height: 26)
             Text(court(m)).font(.system(size: 10, weight: .medium)).foregroundStyle(Charte.encre).lineLimit(1).minimumScaleFactor(0.55)
         }
         .padding(.horizontal, 2)
@@ -317,7 +317,7 @@ struct GrilleMatieres: View {
     private func grande(_ m: Matiere) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 8) {
-                LogoMatiere(m.symbole, 18).foregroundStyle(Charte.or).frame(width: 28, height: 26)
+                LogoMatiere(m.id, 18).foregroundStyle(Charte.or).frame(width: 28, height: 26)
                 Spacer(minLength: 0)
                 if m.total > 0 { Text("\(m.faits)/\(m.total)").font(.caption2).foregroundStyle(Charte.gris) }
             }
@@ -422,12 +422,11 @@ struct PrepaWidgets: WidgetBundle {
     }
 }
 
-/// Logo d'une matière : le Σ de l'appli pour les maths, un symbole d'Apple pour les autres
+/// Logo d'une matière : exactement les dessins de l'appli (DOTI dans index.html).
 private struct LogoMatiere: View {
-    let symbole: String, taille: CGFloat
-    init(_ s: String, _ t: CGFloat) { symbole = s; taille = t }
+    let id: String, taille: CGFloat
+    init(_ id: String, _ t: CGFloat) { self.id = id; taille = t }
     var body: some View {
-        if symbole == "sum" { Image("Sigma").renderingMode(.template).resizable().scaledToFit().frame(width: 1.25 * taille, height: 1.25 * taille) }
-        else { Image(systemName: symbole).font(.system(size: taille, weight: .light)) }
+        Image("Logo-" + id).renderingMode(.template).resizable().scaledToFit().frame(width: 1.3 * taille, height: 1.3 * taille)
     }
 }
