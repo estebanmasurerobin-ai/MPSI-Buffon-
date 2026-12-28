@@ -820,6 +820,18 @@ html[data-dev] #app .acts{gap:16px}html.large #app .acts{gap:22px}html[data-dev]
 html[data-dev] #app .two{gap:22px 20px}html.large #app .two{gap:30px 28px}
 html[data-dev] #app .mform{gap:20px;margin-top:20px}html[data-dev] #app .mform .mrow{gap:20px}html[data-dev=iphone] #app .mform .mrow{grid-template-columns:minmax(0,1fr)}
 html[data-dev] #app .card>.q:has(+form){margin:18px 0 22px}
+/* iPhone : listes de chapitres tassées (28/12, à sa demande) : le nom, les détails dessous, le bord au plus près. Pastille à droite, seulement si le chapitre a un état. Seulement les listes faites uniquement de chapitres : le reste de l'appli garde ses espaces. */
+html[data-dev=iphone][data-style] #app .list.list:has(>a.row[href^="#c-"]):not(:has(>:not([href^="#c-"]))){gap:8px}
+html[data-dev=iphone][data-style] #app .list.list:has(>a.row[href^="#c-"]):not(:has(>:not([href^="#c-"])))>.row{min-height:0;padding:10px 16px;gap:12px;border-radius:16px}
+html[data-dev=iphone][data-style] #app .list.list:has(>a.row[href^="#c-"]):not(:has(>:not([href^="#c-"]))) br{display:none}
+html[data-dev=iphone][data-style] #app .list.list:has(>a.row[href^="#c-"]):not(:has(>:not([href^="#c-"]))) .tx{min-width:0}
+html[data-dev=iphone][data-style] #app .list.list:has(>a.row[href^="#c-"]):not(:has(>:not([href^="#c-"]))) :is(.t,.s){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-dev=iphone][data-style] #app .list.list:has(>a.row[href^="#c-"]):not(:has(>:not([href^="#c-"]))) .t{display:block;line-height:1.22}
+html[data-dev=iphone][data-style] #app .list.list:has(>a.row[href^="#c-"]):not(:has(>:not([href^="#c-"]))) .s{display:block;margin-top:2px;line-height:1.35}
+html[data-dev=iphone][data-style] #app .list.list:has(>a.row[href^="#c-"]):not(:has(>:not([href^="#c-"]))) .s .pill{display:inline;padding:0;border:0;background:none;font-size:inherit;color:var(--red)}
+html[data-dev=iphone][data-style] #app .list.list:has(>a.row[href^="#c-"]):not(:has(>:not([href^="#c-"]))) .st{order:1}
+html[data-dev=iphone][data-style] #app .list.list:has(>a.row[href^="#c-"]):not(:has(>:not([href^="#c-"]))) .chev{order:2}
+html[data-dev=iphone][data-style] #app .list.list:has(>a.row[href^="#c-"]):not(:has(>:not([href^="#c-"]))) .st:not(.fait,.encours,.revoir){display:none}
 </style>
 </head>
 <body>
