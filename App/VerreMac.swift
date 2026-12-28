@@ -60,6 +60,7 @@ private let clair = Color(red: 0.953, green: 0.945, blue: 0.918)
                 let etat = EtatChoix(v) { [weak self] val in self?.agir(v.id, val) }
                 let h = Hote(rootView: ChoixVerre(etat: etat))
                 h.sizingOptions = []
+                h.safeAreaRegions = []      // sinon la zone de titre pousse la barre du haut hors de sa vue
                 plateau.addSubview(h, positioned: v.fixe ? .above : .below, relativeTo: nil)   // la barre du haut passe devant
                 vues[v.id] = (etat, h)
             }

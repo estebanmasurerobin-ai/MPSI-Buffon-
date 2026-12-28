@@ -28,7 +28,10 @@ final class FilmMac: XCTestCase {
         app.typeKey("\\", modifierFlags: .command); sleep(2)
         p(W - 40, w.frame.height - 0.5).click(forDuration: 0.3, thenDragTo: p(W - 40, w.frame.height - 80)); sleep(2)
         print("SEG apres taille", w.frame); photo("mb-taille")
-        p(150, y).click(forDuration: 0.3, thenDragTo: p(170, y + 30)); sleep(1)
-        print("SEG apres glisse hors barre (doit bouger)", w.frame); photo("mc-deplacee")
+        for (i, h) in [CGFloat(8), 26, 44].enumerated() {
+            p(200, h).click(forDuration: 0.4, thenDragTo: p(240, h + 30), withVelocity: 120, thenHoldForDuration: 0.3); sleep(1)
+            print("SEG", i, "glisse hors barre, hauteur", h, "(doit bouger)", w.frame)
+        }
+        photo("mc-deplacee")
     }
 }
