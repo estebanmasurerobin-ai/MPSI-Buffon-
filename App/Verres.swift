@@ -83,6 +83,7 @@ private let jaune = UIColor(red: 0.949, green: 0.757, blue: 0.306, alpha: 1)
     private weak var zone: UIScrollView?
     private var suivi: NSKeyValueObservation?
     private var haut: CGFloat = 0
+    private var controle: Task<Void, Never>?
     private var pose = false
 
     init(web: WKWebView, agir: @escaping (String, String) -> Void, prets: @escaping (Bool) -> Void) {
@@ -186,11 +187,29 @@ private let jaune = UIColor(red: 0.949, green: 0.757, blue: 0.306, alpha: 1)
             suivi = z?.observe(\.contentOffset) { [weak self] s, _ in MainActor.assumeIsolated { self?.placer(s.contentOffset.y) } }
         }
         placer(z?.contentOffset.y ?? haut)
+        controler()
+    }
+    /// Page longue défilée, puis page courte : sa vue qui défile disparaît juste après, sans rien signaler, et les boutons resteraient
+    /// placés pour l'ancien défilement, hors de l'écran. On revérifie donc une fois la page posée ; la position dite par la page fait foi.
+    private func controler() {
+        controle?.cancel()
+        controle = Task { @MainActor [weak self] in
+            for attente in [60, 240, 700] {
+                try? await Task.sleep(for: .milliseconds(attente))
+                guard !Task.isCancelled, let self else { return }
+                let z = self.chercherZone()
+                if z !== self.zone {
+                    self.zone = z
+                    self.suivi = z?.observe(\.contentOffset) { [weak self] s, _ in MainActor.assumeIsolated { self?.placer(s.contentOffset.y) } }
+                }
+                if let z, z.isTracking || z.isDecelerating || attente < 240 { self.placer(z.contentOffset.y) } else { self.placer(self.haut) }
+            }
+        }
     }
     /// Défilement dit par la page : sert seulement tant que sa vue qui défile n'est pas trouvée
     func defiler(_ y: CGFloat) {
         haut = y
-        if zone?.window == nil { suivre() }
+        if zone?.window == nil { suivre() } else { controler() }
     }
     private func placer(_ y: CGFloat) { if plateau.bounds.origin.y != y { plateau.bounds.origin.y = y } }
     /// Page rechargée : elle a oublié que les boutons sont là
