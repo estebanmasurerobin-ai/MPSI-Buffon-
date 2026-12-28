@@ -22,7 +22,7 @@ let reglagesOrga = UserDefaults(suiteName: "group.fr.prepa-mpsi") ?? .standard
 @MainActor
 final class Organisation: ObservableObject {
     let store = EKEventStore()
-    @Published var evenements: [EKEvent] = []     // emploi du temps, colles, DS…
+    @Published var evenements: [EKEvent] = []     // emploi du temps, colles, DS… (dès lundi)
     @Published var rappels: [EKReminder] = []     // rappels non terminés
     @Published var acces = false
     @Published var sessions: [EKEvent] = []      // sessions Encore des 35 derniers jours
@@ -37,10 +37,16 @@ final class Organisation: ObservableObject {
         if acces { await rafraichir() }
     }
 
-    // Les 21 prochains jours (pour retrouver le prochain jour de cours pendant les vacances), plus les rappels à faire.
+    // Lundi de la semaine en cours : l'emploi du temps montre la semaine entière, jours passés compris.
+    static var lundi: Date {
+        var c = Calendar(identifier: .iso8601); c.timeZone = .current
+        return c.dateInterval(of: .weekOfYear, for: .now)?.start ?? Calendar.current.startOfDay(for: .now)
+    }
+
+    // Quatre semaines à partir de lundi (pour retrouver le prochain jour de cours pendant les vacances), plus les rappels à faire.
     func rafraichir() async {
-        let debut = Calendar.current.startOfDay(for: .now)
-        let fin = Calendar.current.date(byAdding: .day, value: 21, to: debut)!
+        let debut = Self.lundi
+        let fin = Calendar.current.date(byAdding: .day, value: 28, to: debut)!
         evenements = store.events(matching: store.predicateForEvents(withStart: debut, end: fin, calendars: nil))
             .sorted { $0.startDate < $1.startDate }
         // Sessions de travail d'Encore (minuteur) : calendrier choisi dans Réglages, « Encore » par défaut.
@@ -134,9 +140,12 @@ final class Organisation: ObservableObject {
         let ms: (Date) -> Double = { $0.timeIntervalSince1970 * 1000 }
         let nomEncore = reglagesOrga.string(forKey: CleOrga.encore) ?? "Encore"
         let travail = sessions.filter { !$0.isAllDay }.map { e -> [String: Any] in ["d": ms(e.startDate), "f": ms(min(e.endDate, .now))] }
-        let ev = evenements.filter { $0.endDate > .now && $0.calendar.title != nomEncore }.prefix(60).map { e -> [String: Any] in
+        let forme: (EKEvent) -> [String: Any] = { e in
             ["t": e.title ?? "", "d": ms(e.startDate), "f": ms(e.endDate), "j": e.isAllDay, "lieu": e.location ?? "", "c": hex(e.calendar.cgColor), "cal": e.calendar.title]
         }
+        let montres = evenements.filter { $0.calendar.title != nomEncore }
+        let ev = montres.filter { $0.endDate > .now }.prefix(60).map(forme)
+        let semaines = montres.prefix(400).map(forme)
         var listes: [String: Any] = [:]
         for (nom, l) in rappelsParListe {
             listes[nom] = l.map { r -> [String: Any] in
@@ -146,7 +155,7 @@ final class Organisation: ObservableObject {
             }
         }
         let tous = store.calendars(for: .event).map(\.title).sorted()
-        return ["evenements": ev, "listes": listes, "calendriers": nomsCalendriers, "listesRappels": nomsListes, "tousCalendriers": tous, "travail": travail, "encore": nomEncore]
+        return ["evenements": ev, "semaines": semaines, "listes": listes, "calendriers": nomsCalendriers, "listesRappels": nomsListes, "tousCalendriers": tous, "travail": travail, "encore": nomEncore]
     }
 
     // Crée au besoin le calendrier « Révisions » et la liste « Prépa » (iCloud de préférence).
