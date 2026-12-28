@@ -79,7 +79,7 @@ label{display:block;font-size:13px;color:var(--mute)}
 /* Révision en plein écran : la carte prend tout l'écran, le reste est masqué */
 body.kfull :is(#side,#sidetg,.lg-tabbar){display:none!important}body.kfull #content{left:0!important;width:auto!important;margin-left:0!important}
 body.kfull #app>:not(.kwrap){display:none!important}body.kfull #app{max-width:none!important;margin:0!important;padding:calc(var(--ks,env(safe-area-inset-top,0px)) + var(--kt,14px)) calc(env(safe-area-inset-right,0px) + 18px) calc(env(safe-area-inset-bottom,0px) + 18px) calc(env(safe-area-inset-left,0px) + 18px)!important}
-body.kfull .kwrap{display:flex;flex-direction:column;min-height:calc((100dvh - var(--ks,env(safe-area-inset-top,0px)) - env(safe-area-inset-bottom,0px)) / var(--mz,1) - var(--kt,14px) - 18px)}html[data-native=mac] body.kfull{--kt:36px}html[data-native=ipad] body.kfull{--ks:max(env(safe-area-inset-top,0px),24px)}body.kfull .kprog{margin-top:0}
+body.kfull .kwrap{display:flex;flex-direction:column;min-height:calc((100dvh - var(--ks,env(safe-area-inset-top,0px)) - env(safe-area-inset-bottom,0px)) / (var(--mz,1) * var(--tz,1)) - var(--kt,14px) - 18px)}html[data-native=mac] body.kfull{--kt:36px}html[data-native=ipad] body.kfull{--ks:max(env(safe-area-inset-top,0px),24px)}body.kfull .kprog{margin-top:0}
 body.kfull .kwrap .kcard{flex:1;font-size:23px;scroll-margin:0}html body.kfull .kact{scroll-margin-bottom:18px}
 html:is([data-dev=ipad],[data-dev=mac]) body.kfull .kcard{font-size:32px;padding:40px 8%}html:is([data-dev=ipad],[data-dev=mac]) body.kfull .kact button{min-height:60px;font-size:19px}
 .kact{margin-top:12px;scroll-margin-bottom:24px}[data-dev=iphone] .kact{scroll-margin-bottom:120px}.kact button{flex:1;min-height:50px}
@@ -293,7 +293,7 @@ button.tcard.tcard.tcard{align-items:flex-start;text-align:left;justify-content:
 .lg-btn{text-decoration:none}
 .lab{margin:14px 4px -4px;font-size:13px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
 .row.set{align-items:center;gap:12px}.row.set select,.row.set input{width:auto;max-width:52%;margin:0}.row.set .tx{flex:1}
-:root[data-text=s] #app{zoom:.9}:root[data-text=l] #app{zoom:1.15}
+:root[data-text=s]{--tz:.9}:root[data-text=l]{--tz:1.15}:root[data-text=s] #app{zoom:.9}:root[data-text=l] #app{zoom:1.15}
 :root.calm #app.enter{animation:none}:root.calm .sky i{transition:none}
 html[data-verres] :is([data-lg-seg].segw,.lg-capsule.gear){opacity:0;pointer-events:none}
 .lg-seg.segw{display:flex;width:100%;margin:10px 0 16px}
@@ -604,7 +604,7 @@ html.etroit #side .slab{margin:20px 14px!important}
 @media(max-width:1000px){html:not(.etroit) #app[data-v=accueil] .blkgrid>.blk{grid-column:1/-1!important}html:not(.etroit) #app[data-v=accueil] .dhead{flex-wrap:wrap}}
 /* Accueil iPad/Mac : blocs rangés en colonnes qui se remplissent, sans trou */
 html[data-dev=ipad] [data-v=accueil] .blkgrid,html[data-dev=mac] [data-v=accueil] .blkgrid{display:block!important;columns:3 360px;column-gap:26px;orphans:1;widows:1}
-html[data-dev=ipad] [data-v=accueil] .blkgrid>*,html[data-dev=mac] [data-v=accueil] .blkgrid>*{break-inside:avoid;-webkit-column-break-inside:avoid;display:inline-block;width:100%;margin:0 0 26px!important;box-sizing:border-box}
+html[data-dev=ipad] [data-v=accueil] .blkgrid>*,html[data-dev=mac] [data-v=accueil] .blkgrid>*{break-inside:avoid;-webkit-column-break-inside:avoid;display:inline-block;width:100%;margin:0 0 var(--e1)!important;box-sizing:border-box}
 /* Échelle des tailles, la même sur toutes les pages (27/12) : --t1 titre de page, --t2 catégorie, --t3 sous-catégorie, --t4 élément, --t5 détail.
    Changer une taille ici, pas dans les règles plus haut. La barre latérale (#side) et les choix à bulle ont leurs propres tailles. */
 :root{--t1:52px;--t1c:38px;--t2:31px;--t3:22px;--t4:17px;--t5:13px}
@@ -619,7 +619,7 @@ html[data-dev] #app h2{font-size:var(--t2)!important;line-height:1.15;font-weigh
 html[data-dev] #app .scard .sn,html[data-dev] #app .tcard .tn,html[data-dev] #app .rub b,html[data-dev] #app .bmh h3,html[data-dev] #app .jury>summary,html[data-dev] #app .met b{font-size:var(--t3)!important;line-height:1.2}
 html[data-dev] #app .scard.big .sn{font-size:calc(var(--t3)*1.35)!important}
 /* Thèmes sur iPhone : une case avec un mot trop long prend toute la ligne, le mot n'est jamais coupé */
-html[data-dev] #app h2.dh span{white-space:nowrap;flex:none}html[data-dev=iphone] #app .tgrid{display:flex;flex-wrap:wrap}html[data-dev=iphone] #app .tcard{flex:1 1 40%;min-width:min-content}html[data-dev=iphone] #app .tcard .tn{font-size:min(4.7vw,20px)!important;max-width:100%}
+html[data-dev] #app h2.dh span{white-space:nowrap;flex:none}html[data-dev=iphone] #app .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-dev=iphone] #app .tcard .tn{font-size:min(4.3vw,20px)!important;max-width:100%}
 html[data-dev] #app .lab{font-size:var(--t4)!important;color:var(--ink);text-transform:none;letter-spacing:0;margin:18px 4px 10px}
 html[data-dev] #app .row .t{font-size:var(--t4)!important;font-weight:600;line-height:1.3}
 html[data-dev] #app .sub{font-size:calc(var(--t5) + 3px)!important}
@@ -660,7 +660,7 @@ html[data-dev] #app>.search{margin:0}
 html[data-dev=iphone] #app:not(:has(.gear))>h1{padding-right:0!important}
 html[data-dev=iphone] #app .sub{margin:14px 4px var(--e2)}
 html[data-dev=iphone] #app .row{padding:18px 20px;gap:16px}html[data-dev=iphone] #app .row .s{display:inline-block;margin-top:5px;line-height:1.45}
-html[data-dev=iphone] #app .glass.card{padding:24px 18px}html[data-dev=iphone] #app .scard{padding:22px 16px 20px}html[data-dev=iphone] #app .scard:not(.big) .sn{font-size:min(5.1vw,21px)!important}html[data-dev=iphone] #app .tcard{padding:18px 18px}
+html[data-dev=iphone] #app .glass.card{padding:24px 18px}html[data-dev=iphone] #app .scard{padding:22px 16px 20px}html[data-dev=iphone] #app .scard:not(.big) .sn{font-size:min(5.1vw,21px)!important}html[data-dev=iphone] #app .tcard{padding:18px 14px}
 html[data-dev] #app label:has(>select,>input:not([type=checkbox],[type=file])){margin-bottom:16px}html[data-dev] #app label:has(>select,>input)>:is(select,input){margin-top:7px}
 /* ---- Corrections d'affichage du 27/12 (vérification) ---- */
 /* iPhone couché : ni bande de barre d'état ni menu sous l'encoche */
@@ -682,7 +682,7 @@ html[data-dev] #app>.acts:has(+.glass),html[data-dev] #app[data-v=erreurs]>.acts
 [data-dev=iphone] #app .row.lk .btn.up{margin-left:50px}
 /* iPhone : « Informatique » (petit iPhone) et « Thermodynamique 0 / 5 » (texte Grande) restent dans la marge */
 [data-dev=iphone]{--t1:min(52px,13.2vw)}
-html[data-dev=iphone] #app:is([data-v=subject],[data-v=methode]){--t1:min(50px,11.2vw)}html[data-dev=iphone][data-text=l] #app:is([data-v=subject],[data-v=methode]){--t1:min(46px,10.4vw)} /* « Mathématiques » tient sur une ligne */
+html[data-dev=iphone] #app:is([data-v=subject],[data-v=methode]){--t1:min(50px,11.2vw)}html[data-dev=iphone][data-text=l] #app:is([data-v=subject],[data-v=methode]){--t1:min(46px,9.9vw)} /* « Mathématiques » tient sur une ligne */
 html[data-dev=iphone][data-text=l]{--t1:min(52px,11.4vw);--t2:min(31px,6.6vw)}
 /* iPad couché : « Voir la réponse » visible sans défiler (même hauteur de carte que sur iPhone) */
 @media(max-height:900px){html[data-dev=ipad] body:not(.kfull) .kcard{min-height:200px}}
@@ -716,11 +716,11 @@ html.large #app .glass.card{padding:32px 34px}
 html.large #app .jury li{font-size:20px;line-height:1.5;margin:14px 0}html.large #app .jury .jsrc{white-space:normal}
 html.large #app .jdoc{margin-top:22px;padding-top:16px}html.large #app .jdoc a{font-size:18px;padding:9px 0}
 html.large #app .segi{max-width:680px!important}html.large #app .segi>.mi{min-height:58px}html.large #app .tgi{width:32px;height:32px}
-html.large #app .segw:not(.segi){max-width:760px}html.large #app .segw:not(.segi)>.mi{min-height:54px;font-size:20px}
+html.large #app .segw:not(.segi){max-width:760px}html.large #app .segw:not(.segi)>.mi{min-height:54px;font-size:20px}html.large #app .lg-seg .lg-tint-o{font-size:20px!important}
 html.large #app a.back{font-size:23px}
 html.large #app .chtools{padding-top:20px;gap:14px}html.large #app .chtools .stsel{min-height:56px;font-size:20px;padding:8px 40px 8px 20px;border-radius:16px}html.large #app .chtools .ico{width:56px;height:56px;border-radius:16px}html.large #app .chtools .ico svg{width:26px;height:26px}
 html.large #app :is(.btn,button:not(.mi,.ico,.chk,.agb0,.kfs,.rub,.tcard,.scard,.cover,.go,[style])){font-size:20px;min-height:54px;padding:12px 26px}
-html.large #app :is(label,.note){font-size:18px}html.large #app :is(input,select,textarea):not(.stsel,[type=checkbox]){font-size:20px;min-height:54px}
+html.large #app :is(label,.note){font-size:18px}html.large #app textarea{font-size:20px;min-height:180px}html.large #app :is(input,select):not(.stsel,[type=checkbox]){font-size:20px;min-height:54px}
 html.large #app .search{max-width:none;font-size:22px;min-height:62px}
 html.large #app .hh{display:flex;align-items:baseline;justify-content:space-between;gap:20px}
 html.large #app .hh button{all:unset;cursor:pointer;font:600 20px/1.2 var(--ui,-apple-system,system-ui,sans-serif);color:var(--acc)}html.large #app .hh button:focus-visible{outline:2px solid var(--gold);border-radius:6px}
@@ -765,16 +765,22 @@ html[data-dev]:is([data-dev=ipad],[data-dev=mac]) #app[data-v=accueil] .blk h2,h
 html[data-dev=iphone] #app #qf button,html[data-dev=iphone] #app .card>#qs{flex:1 1 100%;width:100%;min-height:54px}html[data-dev] #app .card>#qs{margin-top:22px}
 #haut .segw>.mi:last-child{padding:0 calc(var(--hb) * .3)!important}
 html[data-dev] #app .tile>div:first-child:not(.dot){white-space:nowrap}html[data-dev=ipad] #app .tile>div:first-child:not(.dot){font-size:min(44px,5vw)!important}
+#mres:not(:empty){margin-top:var(--e2)}#app h2.dh{gap:16px}#app .row .ebts{display:flex;flex-wrap:wrap;gap:12px;flex:none}#app .row:has(.ebts .btn){flex-wrap:wrap}#app .row:has(.ebts .btn)>.tx{flex:1 1 190px}#app .row :is(.ebts>*,[data-clr],[data-del]){min-height:40px;padding:8px 16px;font-size:15px;margin:0;flex:none}
+html[data-dev=iphone][data-text=l]{--t1c:min(36px,7.6vw)}html[data-dev=iphone]:not([data-text=l]){--t1c:min(38px,9.2vw)}
+html[data-dev=iphone] #app .scard:not(.big) .sn{font-size:min(4.4vw,21px)!important;overflow-wrap:normal}html[data-dev=iphone][data-text=l] #app :is(.scard:not(.big) .sn,.tcard .tn){font-size:min(3.6vw,18px)!important}
+html[data-dev=iphone][data-text=l] #app .cases .opt b{font-size:min(4.1vw,18px)}html[data-dev=iphone][data-text=l] #app [style*="--n:3"] .opt.opt{padding-inline:6px}html[data-dev=iphone][data-text=l] #app .modes[style*="--n:3"] .opt.opt b,html[data-dev=iphone][data-text=l] #app .cases[style*="--n:3"] .opt.opt b{font-size:3.2vw}
+html.etroit #app .mco .sn{font-size:22px}html.etroit[data-text=l] #app .mco .sn{font-size:18px}html.etroit #app .opt.opt{padding-inline:18px}html.etroit #app .opt b{font-size:19px}html.etroit[data-text=l] #app .opt b{font-size:17px}html.large #app .mco .scard{padding-inline:24px}html.large #app .mco .sn{font-size:min(1.25vw,34px)}
+html[data-dev=mac] #app[data-v=matieres] .sgrid{grid-template-columns:repeat(12,minmax(0,1fr))}html[data-dev=mac] #app[data-v=matieres] .sgrid>*{grid-column:span 4!important}html[data-dev=mac] #app[data-v=matieres] .sgrid>:first-child:nth-last-child(5){grid-column:span 8!important}html.large #app[data-v=methode] .sgrid:not(.mco){grid-template-columns:repeat(3,minmax(0,1fr))}html.etroit[data-text=l] #app[data-v=methode] .sgrid.sgrid:not(.mco) .sn{font-size:20px!important}@media(max-width:400px){html[data-dev=iphone][data-text=l] #app .modes.modes{grid-template-columns:minmax(0,1fr)}html[data-dev=iphone][data-text=l] #app .modes .opt.opt.mode{flex-direction:row;align-items:center;justify-content:flex-start;min-height:72px;padding-inline:20px!important}html[data-dev=iphone][data-text=l] #app .modes.modes .opt.opt b{font-size:18px}}
 /* Tout ce qui se touche s'éclaire : au survol (souris), plus fort à l'appui */
 #app :is(button,.btn,a.row,a.scard,.opt,.tcard):not(.mi),#side .si,#sidetg{transition:background-color .12s,border-color .12s,filter .12s}
-@media(hover:hover){html[data-dev][data-style] #app :is(.opt:not([aria-pressed=true]),a.row,a.scard,button.tcard,button.scard):hover{background:#1a3158!important;border-color:rgba(242,193,78,.5)!important}
-html[data-dev] #app :is(button,.btn):not(.mi,.opt,.tcard,.scard,:disabled):hover{filter:brightness(1.18)}#side .si:not(.on):hover{background:rgba(255,255,255,.12)!important}#sidetg:hover{background:rgba(255,255,255,.28)!important}}
-html[data-dev][data-style] #app :is(.opt,a.row,a.scard,button.tcard,button.scard):active{background:#27457a!important;border-color:var(--gold,#f2c14e)!important}
+@media(hover:hover){html[data-dev][data-style] #app :is(.opt:not([aria-pressed=true]),a.row,.row.lk,details.jury:not([open]),a.scard,button.tcard,button.scard):hover{background:#1a3158!important;border-color:rgba(242,193,78,.5)!important}
+html[data-dev] #app :is(button,.btn,select):not(.mi,.opt,.tcard,.scard,.cover,:disabled):hover{filter:brightness(1.18)}html[data-dev] #app button.agb0:not(:disabled):hover{background:rgba(242,193,78,.2)!important}html[data-dev] #app :is(a.back,.jdoc a,.jury[open]>summary):hover{color:#ffe09a;opacity:1}html[data-dev] #app .segw>.mi:not([aria-checked=true]):hover{color:#ffe09a}#side .si:not(.on):hover{background:rgba(255,255,255,.12)!important}#sidetg:hover{background:rgba(255,255,255,.28)!important}}
+html[data-dev][data-style] #app :is(.opt,a.row,.row.lk,details.jury:not([open]),a.scard,button.tcard,button.scard):active{background:#27457a!important;border-color:var(--gold,#f2c14e)!important}
 html[data-dev] #app :is(button,.btn):not(.mi,.opt,.tcard,.scard,:disabled):active{filter:brightness(1.4)}#side .si:active,#sidetg:active{background:rgba(242,193,78,.3)!important}
 /* Boutons et champs des autres pages */
 html[data-dev] #app .acts{gap:16px}html.large #app .acts{gap:22px}html[data-dev] #app .row .acts{margin-top:18px}
 html[data-dev] #app .two{gap:22px 20px}html.large #app .two{gap:30px 28px}
-html[data-dev] #app .mform{gap:20px;margin-top:20px}html[data-dev] #app .mform .mrow{gap:20px}
+html[data-dev] #app .mform{gap:20px;margin-top:20px}html[data-dev] #app .mform .mrow{gap:20px}html[data-dev=iphone] #app .mform .mrow{grid-template-columns:minmax(0,1fr)}
 html[data-dev] #app .card>.q:has(+form){margin:18px 0 22px}
 </style>
 </head>
@@ -1212,18 +1218,18 @@ function drawEx(ids){const p=exPool(ids).filter(x=>LVF[DR.lv](x.st)&&(DR.kind===
  const src=failed.length&&Math.random()<.3?failed:(fresh.length?fresh:p);
  let c=src[Math.floor(Math.random()*src.length)];if(DR.cur&&c.key===DR.cur.key&&src.length>1)c=src.find(x=>x.key!==c.key);DR.cur=c;DR.open=false}
 /* S'entraîner : tous les choix visibles, en cases égales, puis un seul bouton */
-const cases=(titre,attr,cur,l)=>`<h3 class="chl">${titre}</h3><div class="cases" style="--n:${l.length}">${l.map(([v,n,s])=>`<button type="button" class="opt" ${attr}="${v}" aria-pressed="${String(v)===String(cur)}"><b>${n}</b>${s?`<span>${s}</span>`:''}</button>`).join('')}</div>`;
+const cases=(titre,attr,cur,l)=>`<h3 class="chl">${titre}</h3><div class="cases" role="group" aria-label="${titre}" style="--n:${l.length}">${l.map(([v,n,s])=>`<button type="button" class="opt" ${attr}="${esc(v)}" aria-pressed="${String(v)===String(cur)}"><b>${n}</b>${s?`<span>${s}</span>`:''}</button>`).join('')}</div>`;
 const drawBox=ids=>{const p=exPool(ids);if(!p.length)return '';
  const c=DR.cur&&ids.includes(DR.cur.ch)?DR.cur:null,vide=!p.some(x=>LVF[DR.lv](x.st)&&(DR.kind==='all'||x.typ===DR.kind));
  if(c){const f=S.exos[c.key];return `<div class="glass card pick"><p class="note">${ids.length>1?esc(maths.find(x=>x.id===c.ch).t)+' · ':''}${KIND[c.typ]} · ${esc(c.sec)}</p>
- <div class="q">Exercice ${c.n} <span class="stars" title="Difficulté ${c.st}/5">${STARS(c.st)}</span></div>${f?`<p class="note">Déjà tenté le ${esc(f.at)} : ${f.ok?'réussi':'raté'}.</p>`:''}
+ <div class="q">Exercice ${c.n} <span class="stars" title="Difficulté ${c.st}/5">${STARS(c.st)}</span></div>${f?`<p class="note">Déjà tenté le ${isNaN(new Date(f.at))?esc(f.at):new Date(f.at).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})} : ${f.ok?'réussi':'raté'}.</p>`:''}
  <a class="btn" href="${esc(bmHref(c.u))}" rel="noopener" id="dopen">${NAT?'Ouvrir l’exercice':'Ouvrir l’énoncé et le corrigé ↗'}</a>
  <h3 class="chl">Chrono<b id="chrono"></b></h3><div class="cases" style="--n:3">${[10,20,30].map(m=>`<button type="button" class="opt" data-chrono="${m}"><b>${m} min</b></button>`).join('')}</div>
  <h3 class="chl">Résultat</h3><div class="cases" style="--n:2"><button type="button" class="opt" data-dres="1"><b>Réussi</b></button><button type="button" class="opt" data-dres="0"><b>Raté</b></button></div></div>
- <div class="cases bas" style="--n:2"><button type="button" class="opt" id="dgo"><b>Un autre</b></button><button type="button" class="opt" id="dchg"><b>Changer mes choix</b></button></div>`}
- return `<div class="entr">${cases('Type','data-dkd',DR.kind,[['all','Tous'],['feuillesexo','Feuilles'],['colles','Colles'],['oraux','Oraux']])}${cases('Niveau','data-dlv',DR.lv,[['all','Tous'],['f','Facile','★ à ★★'],['m','Moyen','★★★'],['d','Difficile','★★★★ et plus']])}
+ <div class="cases bas" style="--n:2"><button type="button" class="opt" id="dgo"${p.filter(x=>LVF[DR.lv](x.st)&&(DR.kind==='all'||x.typ===DR.kind)).length<2?' disabled':''}><b>Un autre</b></button><button type="button" class="opt" id="dchg"><b>Changer mes choix</b></button></div>`}
+ return `<div class="entr">${cases('Type','data-dkd',DR.kind,[['all','Tous'],['feuillesexo','Feuilles'],['colles','Colles'],['oraux','Oraux']])}${cases('Niveau','data-dlv',DR.lv,[['all','Tous'],['f','Facile','★ à ★★'],['m','Moyen','★★★'],['d','Difficile','★★★★ +']])}
  <button id="dgo" class="grand"${vide?' disabled':''}>${vide?'Aucun exercice de ce type':'Tirer un exercice'}</button></div>`};
-const dsBox=()=>DB.items?'<div class="entr"><a class="btn grand" href="#dsblanc">Reprendre le DS en cours</a></div>':`<div class="entr">${cases('Durée','data-ddur',DB.dur,[[60,'1 h','3 exercices'],[120,'2 h','4 exercices'],[240,'4 h','5 exercices']])}<button id="dbgo" class="grand">Commencer</button></div>`;
+const dsBox=()=>DB.items&&DB.items.some(x=>DB.res[x.key]===undefined)?'<div class="entr"><a class="btn grand" href="#dsblanc">Reprendre le DS en cours</a></div>':`<div class="entr">${cases('Durée','data-ddur',DB.dur,[[60,'1 h','3 exercices'],[120,'2 h','4 exercices'],[240,'4 h','5 exercices']])}<button id="dbgo" class="grand">Commencer</button></div>`;
 /* Statistiques de maths, sur place */
 const statBox=()=>{const e=Object.values(S.exos),ok=e.filter(v=>v.ok).length,[n,m]=pct(maths.map(c=>c.id));
  return `<div class="tiles">${[['Exercices réussis',ok],['Exercices ratés',e.length-ok],['Taux de réussite',e.length?Math.round(100*ok/e.length)+' %':'–'],['Chapitres faits',n+' / '+m]].map(([l,v])=>`<div class="tile glass"><div style="font-weight:700;color:var(--acc);line-height:1">${v}</div><h3>${l}</h3></div>`).join('')}</div>
@@ -1245,7 +1251,7 @@ const vDS=()=>{setSky(SUB.maths.c);const it=DB.items;
  const done=Object.keys(DB.res).length,ok=Object.values(DB.res).filter(Boolean).length;
  return head+`<div class="glass card" style="text-align:center"><div class="note">Temps restant</div><b id="dbchrono" style="font-size:44px;font-variant-numeric:tabular-nums">--:--</b></div>
  <div class="list glass" style="margin-top:14px">${it.map((x,i)=>`<div class="row" style="align-items:flex-start"><span class="ic">${i+1}</span><span class="tx"><span class="t">${esc(maths.find(c=>c.id===x.ch).t)} · exercice ${x.n}</span> <span class="stars">${STARS(x.st)}</span><br><span class="s">${esc(x.sec)}</span><div class="acts"><a class="btn g" href="${esc(bmHref(x.u))}" rel="noopener">${NAT?'Énoncé et corrigé':'Énoncé et corrigé ↗'}</a>${x.key in DB.res?`<span class="pill">${DB.res[x.key]?'Réussi':'Raté'}</span>`:`<button class="g" data-dbr="${i}:1">Réussi</button><button class="g" data-dbr="${i}:0">Raté</button>`}</div></span></div>`).join('')}</div>
- ${done===it.length?`<div class="glass card" style="margin-top:14px"><div class="q">${ok} / ${it.length} exercices réussis</div><button id="dbnew">Nouveau DS blanc</button></div>`:`<div class="acts" style="margin-top:12px"><button class="g" id="dbnew">Abandonner et recommencer</button></div>`}`};
+ ${done===it.length?`<div class="glass card" style="margin-top:14px"><div class="q">${ok} / ${it.length} exercices réussis</div><button id="dbnew">Nouveau DS blanc</button></div>`:`<div class="acts" style="margin-top:var(--e2)"><button class="g" id="dbnew">Abandonner et recommencer</button></div>`}`};
 const dbTick=()=>{const el=$('#dbchrono');if(!el||!DB.end)return;const s=Math.max(0,Math.round((DB.end-Date.now())/1000));el.textContent=s?String(Math.floor(s/3600))+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0'):'Posez les stylos';};
 setInterval(dbTick,1000);
 
@@ -1423,11 +1429,11 @@ document.addEventListener('toggle',e=>{const d=e.target;if(!d.classList?.contain
 V.subject=k=>{
  const s=SUB[k];setSky(s.c);
  const G=[];for(const c of s.ch){let x=G.find(y=>y.g===(c.g||''));if(!x)G.push(x={g:c.g||'',a:[]});x.a.push(c)}
- const row=c=>{const st=S.progress[c.id]?.s||'';return `<a class="row" href="#c-${c.id}"><span class="st ${st}"></span><span class="tx"><span class="t">${esc(c.t)}</span><br><span class="s">${c.cours.length+carFor(c.id,'cours').length+mineFor(c.id,'cours').length} cours · ${c.exos.length+carFor(c.id,'exos').length+mineFor(c.id,'exos').length} exercices${(n=>n?' · '+n+' DM':'')(c.dm.length+mineFor(c.id).filter(x=>x.k==='dm').length)}${(n=>n?' · '+n+' DS':'')(mineFor(c.id).filter(x=>x.k==='ds').length)}${Object.values(S.errors).some(e=>e.ch===c.id&&!e.done)?' · <span class="pill">erreurs</span>':''}</span></span><span class="chev">›</span></a>`};
+ const row=c=>{const st=S.progress[c.id]?.s||'';return `<a class="row" href="#c-${c.id}"><span class="st ${st}"></span><span class="tx"><span class="t">${esc(c.t)}</span><br><span class="s">${c.cours.length+carFor(c.id,'cours').length+mineFor(c.id,'cours').length} cours · ${c.exos.length+carFor(c.id,'exos').length+mineFor(c.id,'exos').length} ${c.exos.length+carFor(c.id,'exos').length+mineFor(c.id,'exos').length>1?'exercices':'exercice'}${(n=>n?' · '+n+' DM':'')(c.dm.length+mineFor(c.id).filter(x=>x.k==='dm').length)}${(n=>n?' · '+n+' DS':'')(mineFor(c.id).filter(x=>x.k==='ds').length)}${Object.values(S.errors).some(e=>e.ch===c.id&&!e.done)?' · <span class="pill">erreurs</span>':''}</span></span><span class="chev">›</span></a>`};
  const [n,t]=pct(s.ch.map(c=>c.id));
  const act=s.ch.filter(c=>S.progress[c.id]?.s&&(k!=='maths'||exPool([c.id]).length)).map(c=>c.id);
  const multi=G.length>1;
- const over=multi?`<div class="tgrid">${G.map((x,i)=>{const [a,b]=pct(x.a.map(c=>c.id));return `<button class="tcard glass" data-sec="dom${i}"><span class="tn">${esc(x.g)}</span><span class="tm">${b} chapitre${b>1?'s':''}${a?' · '+a+' faits':''}</span></button>`}).join('')}</div>`:'';
+ const over=multi?`<div class="tgrid">${G.map((x,i)=>{const [a,b]=pct(x.a.map(c=>c.id));return `<button class="tcard glass" data-sec="dom${i}"><span class="tn">${esc(x.g)}</span><span class="tm">${b} chapitre${b>1?'s':''}${a?' · '+a+(a>1?' faits':' fait'):''}</span></button>`}).join('')}</div>`:'';
  const secs=`<div class="blkgrid">`+G.map((x,i)=>{const [a,b]=pct(x.a.map(c=>c.id));return `<section class="blk">${multi?`<h2 class="dh" id="dom${i}">${esc(x.g)}<span>${a} / ${b}</span></h2>`:''}<div class="list glass">${x.a.map(row).join('')}</div></section>`}).join('')+`</div>`;
  const train=k==='maths'?trainBox(act.length?act:s.ch.map(c=>c.id)):'';
  const stab0=R.stab||'ch',hasJ=!!(JURY[k]&&JURY[k].length),TABS=[['ch','Chapitres'],...(train?[['train','Entraînement']]:[]),['docs','Documents'],...(hasJ?[['jury','Jury']]:[])],stab=TABS.some(x=>x[0]===stab0)?stab0:'ch';
@@ -1491,7 +1497,7 @@ const nat=m=>{try{window.webkit.messageHandlers.prepa.postMessage(m)}catch(e){}}
 let AG=null; // {evenements:[{t,d,f,j,lieu,c}], listes:{nom:[{id,t,d}]}, calendriers:[], listesRappels:[]}
 window.prepaNative={coches(o){setCoche(o.cle,o.choisis)},bm(n,t){BMST=[n,t];const e=document.getElementById('bmst');if(e)e.textContent=n+' / '+t},dl(n,t){DLST=[n,t];const e=document.getElementById('dlst');if(e)e.textContent=n+' / '+t},planifie(ok,rap){calMsg(ok?(rap?'Rappel ajouté à Rappels.':'Ajouté à ton Calendrier.'):'Pas ajouté : autorise '+(rap?'Rappels':'le Calendrier')+' dans les réglages de l’appareil.')},agenda(a){AG=a;if(['accueil','reglages'].includes(parse().v)&&!saisie())render()},go(h){location.hash=h},onglet(v){nav(v)},verresPrets(on){on?document.documentElement.dataset.verres='1':delete document.documentElement.dataset.verres},verre(id,v){verres.choisi(id,v)},reponses(l){for(const r of l||[]){const v=S.vocab[r.id];if(v)grade(v,r.su==='1','')}render()}};
 /* Tous les documents à garder sur l'appareil (app native) : PDF des sites et notebooks, sauf Bertault et BibMath */
-let DLST=null,BMST=null,AGI=0;const APPV='28 déc. 2 h 55';
+let DLST=null,BMST=null,AGI=0;const APPV='28 déc. 3 h 22';
 const allDocs=()=>{const out=new Set(),add=x=>{if(!x)return;if(x.nb){out.add(nbSrc(x.nb));return}for(const u of [x.u,x.u2]){if(!u||!/^https?:/.test(u)||/bertault|bibmath/i.test(u))continue;const m=u.match(/drive\.google\.com\/file\/d\/([^/]+)/);if(m)out.add('https://drive.usercontent.google.com/download?id='+m[1]+'&export=download');else if(/\.pdf($|\?)/i.test(u))out.add(u)}};
  for(const k in SUB){const s=SUB[k];for(const c of s.ch){for(const t of ['cours','exos','dm'])(c[t]||[]).forEach(add);for(const t of ['cours','exos'])carFor(c.id,t).forEach(add)}[].concat(s.extra||[]).forEach(e=>(e.items||[]).forEach(add));carExtra(k).forEach(([t,a])=>a.forEach(add))}
  try{(THEME.l||[]).forEach(add);LMETH.forEach(add)}catch(e){}return [...out]};
@@ -1643,7 +1649,7 @@ function showExo(step=0){
 }
 
 /* =============== Erreurs (DS, exercices, scans) =============== */
-const errRow=e=>`<div class="row" style="align-items:flex-start"><span class="ic" style="background:var(--red)">!</span><span class="tx"><span class="t">${esc(e.err)}</span>${e.fix?`<br><span class="s">Correction : ${esc(e.fix)}</span>`:''}${e.tip?`<br><span class="s">Conseil : ${esc(e.tip)}</span>`:''}<br><span class="s">${esc(e.src||'')}${e.date?' · '+esc(e.date):''}</span></span><button class="g" style="min-height:36px;padding:6px 12px;font-size:14px" data-edone="${esc(e.id)}">Compris</button></div>`;
+const errRow=e=>{const u=(e.tip||'').match(/https?:\/\/\S+/)?.[0],tip=u?e.tip.replace(u,'').replace(/\s*:\s*$/,'.'):e.tip;return `<div class="row" style="align-items:flex-start"><span class="ic" style="background:var(--red)">!</span><span class="tx"><span class="t">${esc(e.err)}</span>${e.fix?`<br><span class="s">Correction : ${esc(e.fix)}</span>`:''}${tip?`<br><span class="s">Conseil : ${esc(tip)}</span>`:''}<br><span class="s">${esc(e.src||'')}${e.date?' · '+(isNaN(new Date(e.date))?esc(e.date):new Date(e.date).toLocaleDateString('fr-FR',{day:'numeric',month:'long'})):''}</span></span><span class="ebts">${u?`<a class="btn g" href="${esc(bmHref(u))}" rel="noopener">Ouvrir</a>`:''}<button class="g" data-edone="${esc(e.id)}">Compris</button></span></div>`};
 V.erreurs=()=>{
  setSky(SPECIAL.erreurs);
  const all=Object.values(S.errors).filter(e=>!e.done);const by={};all.forEach(e=>{const [k]=findCh(e.ch);(by[e.ch==='langue'?'langue':k||'autre']??=[]).push(e)});
@@ -1818,11 +1824,11 @@ V.langues=()=>{
  <div class="row"><span class="tx"><span class="t">Méthode de l’épreuve</span><br><span class="s">Sujets et rapports de jury</span></span><button class="go" data-ltab="res">Voir</button></div>
  </div></section>`:'';
  const rub=wide?`<h2 class="sh">Toutes les rubriques</h2><div class="rubs">${[['add','Ajouter','Coller une liste de mots'],['list','Ma liste',mv.length+' mots'],['res','Épreuves et méthode','Format, jury, sujets']].map(([k,t,x])=>`<button class="rub" data-ltab="${k}"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${LI[k]}</svg></span><b>${t}</b><span>${x}</span></button>`).join('')}</div>`:'';
- return (wide?head.replace(/<div[^>]*data-lg-seg[^>]*data-k="ltab"[\s\S]*$/,''):head)+(LARGE()?duo:(a,b)=>b+a)(quizBox()+`<div class="entr">${(T=>!T.length?'':T.length<4?cases('Thème','data-lth',L.theme,[['','Tous'],...T.map(x=>[esc(x),esc(x)])]):`<h3 class="chl">Thème</h3><select id="ft" aria-label="Thème">${opts(T,L.theme,'Tous')}</select>`)(themes(L.lang))}${cases('Mots','data-lon',L.only,[['due','À réviser'],['err','Mes erreurs'],['all','Tous']])}${cases('Sens','data-ldi',L.dir,[['fr','Du français'],['lv','Vers le français']])}</div>`,dash)+rub;
+ return (wide?head.replace(/<div[^>]*data-lg-seg[^>]*data-k="ltab"[\s\S]*$/,''):head)+(LARGE()?duo:(a,b)=>b+a)(quizBox()+`<div class="entr">${(T=>!T.length?'':T.length<4?cases('Thème','data-lth',L.theme,[['','Tous'],...T.map(x=>[x,esc(x)])]):`<h3 class="chl">Thème</h3><select id="ft" aria-label="Thème">${opts(T,L.theme,'Tous')}</select>`)(themes(L.lang))}${cases('Mots','data-lon',L.only,[['due','À réviser'],['err','Mes erreurs'],['all','Tous']])}${cases('Sens','data-ldi',L.dir,[['fr','Du français'],['lv','Vers le français']])}</div>`,dash)+rub;
 };
 const quizBox=()=>{
  if(!L.cur||!S.vocab[L.cur.id])L.cur=pick(),L.shown=false;
- const c=L.cur;if(!c)return `<div class="glass card"><div class="q">Rien à réviser ici aujourd’hui.</div><p class="note">Choisis « Tous » ou « Seulement mes erreurs », ou ajoute du vocabulaire.</p></div>`;
+ const c=L.cur;if(!c)return `<div class="glass card"><div class="q">Rien à réviser ici aujourd’hui.</div><p class="note">Choisis « Tous » ou « Mes erreurs », ou ajoute du vocabulaire.</p></div>`;
  const ask=L.dir==='fr'?c.fr:c.lv,ans=L.dir==='fr'?c.lv:c.fr;
  return `<div class="glass card"><div class="note">${esc(c.lang)}${c.theme?' · '+esc(c.theme):''} · reste ${pool().length}${c.err?` · <span class="pill">${c.err} erreur${c.err>1?'s':''}</span>`:''}</div>
  <div class="q">${esc(ask)}</div>
@@ -1835,9 +1841,9 @@ const addForm=()=>`<div class="glass form"><h3 style="margin:0">Coller une liste
  <label>Liste<textarea id="ax" placeholder="to thrive ; prospérer&#10;a shortage ; une pénurie ; faux ami&#10;to cope with ; faire face à / se débrouiller avec"></textarea></label>
  <div class="acts"><button>Ajouter</button><span id="am" class="note"></span></div></form></div>`;
 const errView=()=>{const e=Object.values(S.vocab).filter(v=>v.err>0&&v.lang===L.lang).sort((a,b)=>b.err-a.err);if(!e.length)return '<div class="glass card note">Aucune erreur enregistrée pour le moment.</div>';
- return `<div class="glass scroll"><table class="stack"><thead><tr><th>Mot</th><th>Français</th><th>Erreurs</th><th>Tes réponses fausses</th><th></th></tr></thead><tbody>${e.map(v=>`<tr><td>${esc(v.lv)}</td><td>${esc(v.fr)}</td><td><span class="pill">${v.err}</span></td><td>${esc((v.wrong||[]).join(' · '))}</td><td><button class="g" style="min-height:36px;padding:6px 12px;font-size:14px" data-clr="${v.id}">Je le maîtrise</button></td></tr>`).join('')}</tbody></table></div>`};
+ return `<div class="list glass">${e.map(v=>`<div class="row"><span class="tx"><span class="t">${esc(v.lv)}</span><br><span class="s">${esc(v.fr)}</span>${(v.wrong||[]).length?`<br><span class="s">Tes réponses : ${esc(v.wrong.join(' · '))}</span>`:''}<br><span class="pill">${v.err} erreur${v.err>1?'s':''}</span></span><button class="g" data-clr="${v.id}">Je le maîtrise</button></div>`).join('')}</div>`};
 const listView=()=>{const a=Object.values(S.vocab).filter(v=>v.lang===L.lang).sort((x,y)=>(x.lang+x.theme+x.lv).localeCompare(y.lang+y.theme+y.lv));if(!a.length)return '<div class="glass card note">Pas encore de vocabulaire.</div>';
- return `<div class="glass scroll"><table class="stack"><thead><tr><th>Langue</th><th>Thème</th><th>Mot</th><th>Français</th><th>Niveau</th><th></th></tr></thead><tbody>${a.map(v=>`<tr><td>${esc(v.lang)}</td><td>${esc(v.theme)}</td><td>${esc(v.lv)}</td><td>${esc(v.fr)}</td><td>${v.box||0}/5</td><td><button class="g" style="min-height:36px;padding:6px 12px;font-size:14px" data-del="${v.id}">Supprimer</button></td></tr>`).join('')}</tbody></table></div>`};
+ return `<div class="list glass">${a.map(v=>`<div class="row"><span class="tx"><span class="t">${esc(v.lv)}</span><br><span class="s">${esc(v.fr)}</span><br><span class="s">${v.theme?esc(v.theme)+' · ':''}niveau ${v.box||0} sur 5</span></span><button class="g" data-del="${v.id}">Supprimer</button></div>`).join('')}</div>`};
 
 /* =============== Français-philo =============== */
 const THEME={t:'Les arcanes de la création',w:[['Platon','Ion et La République, livre X (595a-608b)','trad. Monique Canto et Georges Leroux'],['Émile Zola','L’Œuvre',''],['Virginia Woolf','Un lieu à soi','trad. Marie Darrieussecq']],
@@ -1972,7 +1978,7 @@ const segAct=b=>{const d=b.dataset;
  else if(d.ftab){F.tab=d.ftab;render()}
  else if(d.sk){SC.kind=d.sk;SC.res=null;render()}};
 app.addEventListener('lg-change',e=>{if(e.detail.button)segAct(e.detail.button)});
-const allerHaut=v=>{if(v==='menu'){$('#sidetg').click();return}RCH=v==='chercher';if(RCH){nav('matieres');drawDock('matieres');$('#content').scrollTop=0;app.querySelector('.search')?.focus();return}if(v==='matieres'&&location.hash==='#matieres')drawDock(v);nav(v)};
+const allerHaut=v=>{document.activeElement?.blur?.();if(v==='menu'){$('#sidetg').click();return}RCH=v==='chercher';if(RCH){nav('matieres');drawDock('matieres');$('#content').scrollTop=0;app.querySelector('.search')?.focus();return}if(v==='matieres'&&location.hash==='#matieres')drawDock(v);nav(v)};
 {const c=$('#content'),f=()=>document.body.classList.toggle('defile',c.scrollTop>12);c.addEventListener('scroll',f,{passive:true});new ResizeObserver(f).observe($('#app'))}
 $('#haut').addEventListener('lg-change',e=>{if(e.detail.button)allerHaut(e.detail.button.dataset.value)});
 $('#haut').addEventListener('click',e=>{const b=e.target.closest('.mi,.hb')||[...$('#haut').querySelectorAll('.segw>.mi')].find(x=>{const r=x.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right});if(b)allerHaut(b.dataset.h||b.dataset.value)});
@@ -2027,8 +2033,8 @@ app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.clo
  if(d.dbr){const [i,o]=d.dbr.split(':');const x=DB.items[+i],ok=o==='1';DB.res[x.key]=ok;save('exos',x.key,{ok,at:today(),ch:x.ch,n:(S.exos[x.key]?.n||0)+1});if(!ok){const id=uid();save('errors',id,{id,ch:x.ch,err:'Exercice raté en DS blanc : '+x.sec+', exercice '+x.n,fix:'',tip:'Refais-le : '+x.u,src:'DS blanc',date:today(),done:false})}if(Object.keys(DB.res).length===DB.items.length)DB.end=0;dbSave();render();dbTick();return}
  if(d.lth!==undefined){L.theme=d.lth;L.cur=null;render();return}if(d.lon){L.only=d.lon;L.cur=null;render();return}if(d.ldi){L.dir=d.ldi;L.shown=false;render();return}
  if(d.sk){SC.kind=d.sk;SC.res=null;render();return}if(d.slang){SC.lang=d.slang;app.querySelectorAll('[data-slang]').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
- if(d.tr){TRM=d.tr;render();return}if(d.dkd){DR.kind=d.dkd;DR.cur=null;render();return}if(d.dlv){DR.lv=d.dlv;DR.cur=null;render();return}if(d.ddur){DB.dur=+d.ddur;render();return}if(t.id==='dchg'){DR.cur=null;render();return}
- if(t.id==='dgo'){const p=parse();drawEx(p.v==='chapter'?[p.id]:(()=>{const a=maths.filter(c=>S.progress[c.id]?.s&&exPool([c.id]).length).map(c=>c.id);return a.length?a:maths.map(c=>c.id)})());render();return}
+ if(t.classList.contains('opt')&&t===document.activeElement){const a=[...t.attributes].find(x=>x.name.startsWith('data-'));if(a)setTimeout(()=>app.querySelector(`.opt[${a.name}="${CSS.escape(a.value)}"]`)?.focus({preventScroll:true}))}if(d.tr){TRM=d.tr;render();return}if(d.dkd){DR.kind=d.dkd;DR.cur=null;render();return}if(d.dlv){DR.lv=d.dlv;DR.cur=null;render();return}if(d.ddur){DB.dur=+d.ddur;render();return}if(t.id==='dchg'){DR.end=0;DR.cur=null;render();return}
+ if(t.id==='dgo'){DR.end=0;const p=parse();drawEx(p.v==='chapter'?[p.id]:(()=>{const a=maths.filter(c=>S.progress[c.id]?.s&&exPool([c.id]).length).map(c=>c.id);return a.length?a:maths.map(c=>c.id)})());render();const q=$('.pick');if(q){const b=q.getBoundingClientRect();if(b.top<80||b.top>innerHeight*.45)$('#content').scrollTop+=b.top-110};return}
  if(d.chrono){DR.end=Date.now()+(+d.chrono)*60000;tick();return}
  if(d.bmr){const [k,ch,o,n]=d.bmr.split('|'),ok=o==='1',[,typ]=k.match(/-(feuillesexo|colles|oraux)-/)||[];save('exos',k,{ok,at:today(),ch,n:(S.exos[k]?.n||0)+1});
   const tip='Refais-le dans quelques jours : '+location.hash.split('~')[0]+'~'+n;if(!ok&&!Object.values(S.errors).some(e=>!e.done&&e.tip===tip)){const id=uid();save('errors',id,{id,ch,err:'Exercice à revoir : '+(KIND[typ]||'exercice').toLowerCase()+' BibMath, exercice '+n,fix:'',tip,src:'BibMath',date:today(),done:false})}
