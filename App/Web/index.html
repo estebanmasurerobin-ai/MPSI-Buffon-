@@ -661,14 +661,12 @@ html[data-dev=iphone] #app .row{padding:18px 20px;gap:16px}html[data-dev=iphone]
 html[data-dev=iphone] #app .glass.card{padding:24px 18px}html[data-dev=iphone] #app .scard{padding:22px 16px 20px}html[data-dev=iphone] #app .scard:not(.big) .sn{font-size:min(5.1vw,21px)!important}html[data-dev=iphone] #app .tcard{padding:18px 14px}
 html[data-dev] #app label:has(>select,>input:not([type=checkbox],[type=file])){margin-bottom:16px}html[data-dev] #app label:has(>select,>input)>:is(select,input){margin-top:7px}
 /* ---- Corrections d'affichage du 27/12 (vérification) ---- */
-/* iPhone couché : ni bande de barre d'état ni menu sous l'encoche */
-html[data-native=iphone]:not([data-dev=iphone]) body::after{display:none!important}
-html[data-native=iphone]:not([data-dev=iphone]){--ig:env(safe-area-inset-left,0px);--id:env(safe-area-inset-right,0px)}
-html[data-native=iphone].etroit.etroit{--sw:calc(78px + var(--ig))}
-html[data-native=iphone].etroit #side{padding-left:calc(10px + var(--ig))!important}
-html[data-native=iphone].etroit #sidetg{left:calc(15px + var(--ig))!important}
-html[data-native=iphone].etroit #app{padding-right:max(32px,calc(var(--id) + 8px))}
-html[data-native=iphone].etroit.sideoff #app{padding-left:max(32px,calc(var(--ig) + 8px))}
+/* iPhone couché : la page de l'iPhone debout, sans barre d'état, à l'écart de l'encoche */
+html[data-native=iphone].couche{--st:14px;--ig:max(env(safe-area-inset-left,0px),20px);--id:max(env(safe-area-inset-right,0px),20px)}
+html[data-native=iphone].couche body::after{display:none!important}
+html[data-native=iphone].couche body:not(.kfull) #app{max-width:none!important;padding-left:var(--ig)!important;padding-right:var(--id)!important}
+html[data-native=iphone].couche #app>.back{left:var(--ig)}
+html[data-native=iphone].couche .lg-capsule.gear{right:var(--id)}
 /* Cartes à revoir : même écart sous le titre que les autres pages */
 html[data-dev] #app>h1:has(+.kwrap){margin-bottom:var(--e2)}
 /* Dernière carte seule sur sa ligne : elle prend toute la largeur ; Langues et lettres : Français-philo, puis deux cartes égales */
@@ -1162,7 +1160,7 @@ const verres=(()=>{
     if(!it.ops.some(x=>x.img===null))items.push(it)}
    const b=$('#haut'),r=b.getBoundingClientRect(),l=[...b.querySelectorAll('.segw>.mi')],g=image(b.querySelector('.hb svg')),d=l.map(x=>{const s=x.querySelector('svg.tgi');return s?image(s):''});
    if(r.width&&g!==null&&!d.includes(null))items.push({id:'haut',fixe:true,gauche:g,x:r.left-o.left,y:r.top-o.top,w:r.width,h:r.height,z:1,sel:l.findIndex(x=>x.getAttribute('aria-checked')==='true'),ops:l.map((x,i)=>({v:x.dataset.value,l:x.getAttribute('aria-label')||x.textContent,img:d[i],b:x.getBoundingClientRect().width}))})}
-  const m={type:'verres',items,haut:cont.scrollTop,cadre:[cont.offsetLeft,cont.clientWidth,cont.clientHeight],voile:h.dataset.native==='iphone'&&h.dataset.dev==='iphone'&&!c.contains('imm')&&!c.contains('kfull'),voileHaut:c.contains('defile')&&h.classList.contains('sideoff')?$('#voileh').offsetHeight:0},j=JSON.stringify(m.items)+m.cadre+m.voile+m.voileHaut;
+  const m={type:'verres',items,haut:cont.scrollTop,cadre:[cont.offsetLeft,cont.clientWidth,cont.clientHeight],voile:h.dataset.native==='iphone'&&!h.classList.contains('couche')&&!c.contains('imm')&&!c.contains('kfull'),voileHaut:c.contains('defile')&&h.classList.contains('sideoff')?$('#voileh').offsetHeight:0},j=JSON.stringify(m.items)+m.cadre+m.voile+m.voileHaut;
   if(j===der)return;der=j;nat(m)};
  const bientot=()=>{if(!t)t=setTimeout(envoyer,0)};
  ob=new MutationObserver(bientot);ob.observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-checked','open','hidden']});ob.observe($('#haut'),{subtree:true,attributes:true,attributeFilter:['aria-checked']});ob.observe(document.body,{attributes:true,attributeFilter:['class']});ob.observe(h,{attributes:true,attributeFilter:['data-dev','data-text','class','style']});
@@ -1489,10 +1487,10 @@ V.subject=k=>{
 
 /* =============== Trois mises en page : iPhone (barre du bas), iPad (barre latérale, colonnes), Mac (fenêtre de bureau) =============== */
 const DEVP=window.PREPA_PLATFORM||'';if(DEVP)document.documentElement.dataset.native=DEVP;
-const devNow=()=>{const w=innerWidth;if(w<700)return 'iphone';if(DEVP==='mac')return 'mac';if(DEVP)return w>=700?'ipad':'iphone';return w>=1100?'mac':'ipad'};
+const devNow=()=>{const w=innerWidth;if(w<700||DEVP==='iphone')return 'iphone';if(DEVP)return DEVP;return w>=1100?'mac':'ipad'};
 /* Un champ rempli ou un menu ouvert : on ne redessine pas la page, la saisie serait perdue */
 const saisie=()=>[...app.querySelectorAll('textarea,input:not([type]),input[type=text],input[type=search],input[type=url],input[type=file]')].some(e=>e.value&&e.value!==e.defaultValue)||!!document.activeElement?.matches?.('.csel');
-const setDev=first=>{const d=devNow(),h=document.documentElement;h.classList.toggle('etroit',d!=='iphone'&&innerWidth<1040);const lg=d==='mac'&&innerWidth>=1600,dx=d!=='iphone'&&innerWidth>=1100,chg=h.classList.contains('large')!==lg||h.classList.contains('deux')!==dx;h.classList.toggle('large',lg);h.classList.toggle('deux',dx);h.style.setProperty('--mz',d==='mac'?String(Math.round((1+0.2*Math.min(1,Math.max(0,(innerWidth-1280)/1280)))*100)/100):'1');if(h.dataset.dev!==d||chg){h.dataset.dev=d;if(!first)try{saisie()?drawSide(parse()):render()}catch(e){}}};
+const setDev=first=>{const d=devNow(),h=document.documentElement;h.classList.toggle('etroit',d!=='iphone'&&innerWidth<1040);h.classList.toggle('couche',DEVP==='iphone'&&innerWidth>innerHeight);const lg=d==='mac'&&innerWidth>=1600,dx=d!=='iphone'&&innerWidth>=1100,chg=h.classList.contains('large')!==lg||h.classList.contains('deux')!==dx;h.classList.toggle('large',lg);h.classList.toggle('deux',dx);h.style.setProperty('--mz',d==='mac'?String(Math.round((1+0.2*Math.min(1,Math.max(0,(innerWidth-1280)/1280)))*100)/100):'1');if(h.dataset.dev!==d||chg){h.dataset.dev=d;if(!first)try{saisie()?drawSide(parse()):render()}catch(e){}}};
 setDev(true);setTimeout(()=>{document.documentElement.dataset.pret='1'},500);addEventListener('resize',()=>{clearTimeout(setDev.t);setDev.t=setTimeout(setDev,120)});
 const SIC={methode:'<path d="M9 18h6M10.2 21h3.6M12 3a6 6 0 0 0-3.8 10.6c.7.6 1 1.3 1 2.1h5.6c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 3z"/>',accueil:'<path d="M3 9.2 12 4l9 5.2M5.5 10v8M10 10v8M14 10v8M18.5 10v8M3.5 20.5h17"/>',matieres:'<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/>',scan:'<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3.2"/>',erreurs:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.3"/>',stats:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',dsblanc:'<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>',reglages:'<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
 const sico=(d,sm)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sm?1.4:1.6}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -1542,7 +1540,7 @@ const nat=m=>{try{window.webkit.messageHandlers.prepa.postMessage(m)}catch(e){}}
 let AG=null; // {evenements:[{t,d,f,j,lieu,c}], listes:{nom:[{id,t,d}]}, calendriers:[], listesRappels:[]}
 window.prepaNative={lu(n,r){const f=LUS[n];delete LUS[n];if(f)f(r)},coches(o){setCoche(o.cle,o.choisis)},bm(n,t){BMST=[n,t];const e=document.getElementById('bmst');if(e)e.textContent=n+' / '+t},dl(n,t){DLST=[n,t];const e=document.getElementById('dlst');if(e)e.textContent=n+' / '+t},planifie(ok,rap){calMsg(ok?(rap?'Rappel ajouté à Rappels.':'Ajouté à ton Calendrier.'):'Pas ajouté : autorise '+(rap?'Rappels':'le Calendrier')+' dans les réglages de l’appareil.')},agenda(a){AG=a;if(['accueil','reglages','edt'].includes(parse().v)&&!saisie())render()},go(h){location.hash=h},onglet(v){nav(v)},verresPrets(on){on?document.documentElement.dataset.verres='1':delete document.documentElement.dataset.verres},verre(id,v){verres.choisi(id,v)},reponses(l){for(const r of l||[]){const v=S.vocab[r.id];if(v)grade(v,r.su==='1','')}render()}};
 /* Tous les documents à garder sur l'appareil (app native) : PDF des sites et notebooks, sauf Bertault et BibMath */
-let DLST=null,BMST=null,AGI=0;const APPV='28 déc. 9 h 45';
+let DLST=null,BMST=null,AGI=0;const APPV='28 déc. 10 h 15';
 const allDocs=()=>{const out=new Set(),add=x=>{if(!x)return;if(x.nb){out.add(nbSrc(x.nb));return}for(const u of [x.u,x.u2]){if(!u||!/^https?:/.test(u)||/bertault|bibmath/i.test(u))continue;const m=u.match(/drive\.google\.com\/file\/d\/([^/]+)/);if(m)out.add('https://drive.usercontent.google.com/download?id='+m[1]+'&export=download');else if(/\.pdf($|\?)/i.test(u))out.add(u)}};
  for(const k in SUB){const s=SUB[k];for(const c of s.ch){for(const t of ['cours','exos','dm'])(c[t]||[]).forEach(add);for(const t of ['cours','exos'])carFor(c.id,t).forEach(add)}[].concat(s.extra||[]).forEach(e=>(e.items||[]).forEach(add));carExtra(k).forEach(([t,a])=>a.forEach(add))}
  try{(THEME.l||[]).forEach(add);LMETH.forEach(add)}catch(e){}return [...out]};

@@ -94,7 +94,12 @@ private struct BarreApple: UIViewRepresentable {
         let bar = UITabBar()
         private var verre = CGRect.zero
         private var hBarre: CGFloat = 83     // Apple ajoute une marge autour du verre (21 pt sur iPhone, 10 sur iPad)
-        init() { super.init(frame: .zero); bar.traitOverrides.horizontalSizeClass = .compact; addSubview(bar) }
+        init() {
+            super.init(frame: .zero)
+            bar.traitOverrides.horizontalSizeClass = .compact
+            bar.traitOverrides.verticalSizeClass = .regular     // iPhone couché : même barre que debout
+            addSubview(bar)
+        }
         required init?(coder: NSCoder) { fatalError() }
         private var plaque: UIView? {
             bar.subviews.filter { $0.bounds.height > 40 && $0.bounds.height < hBarre - 4 && $0.bounds.width > 150 }.max { $0.bounds.width < $1.bounds.width }
