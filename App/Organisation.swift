@@ -57,7 +57,7 @@ final class Organisation: ObservableObject {
         let cal = (try? await store.requestFullAccessToEvents()) ?? false
         _ = try? await store.requestFullAccessToReminders()   // refusé : le Calendrier marche quand même
         acces = cal
-        if acces { await rafraichir() }
+        if acces || accesRappels { await rafraichir() }
     }
 
     // Lundi de la semaine en cours : l'emploi du temps montre la semaine entière, jours passés compris.
@@ -187,7 +187,7 @@ final class Organisation: ObservableObject {
     private func calendrier(nom: String) throws -> EKCalendar { try trouverOuCreer(nom, type: .event) }
     private func liste(nom: String) throws -> EKCalendar { try trouverOuCreer(nom, type: .reminder) }
     private func trouverOuCreer(_ nom: String, type: EKEntityType) throws -> EKCalendar {
-        if let c = store.calendars(for: type).first(where: { $0.title == nom }) { return c }
+        if let c = store.calendars(for: type).first(where: { $0.title == nom && $0.allowsContentModifications }) { return c }
         let c = EKCalendar(for: type, eventStore: store)
         c.title = nom
         c.cgColor = CGColor(red: 0.949, green: 0.757, blue: 0.306, alpha: 1)   // or de la charte

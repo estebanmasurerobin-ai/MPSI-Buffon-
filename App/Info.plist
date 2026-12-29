@@ -48,6 +48,8 @@
 			</dict>
 		</dict>
 	</dict>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Pour enregistrer une photo de tes erreurs dans Photos.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>Pour afficher tes prochains cours sur l’Accueil et y planifier tes révisions.</string>
 	<key>NSCameraUsageDescription</key>

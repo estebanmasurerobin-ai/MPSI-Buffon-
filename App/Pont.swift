@@ -122,7 +122,7 @@ final class Pont: NSObject, ObservableObject {
         return String(t.dropFirst().dropLast())
     }
     private func envoyerAgenda() async {
-        guard orga.acces else { return }
+        guard orga.acces || orga.accesRappels else { return }
         await orga.rafraichir()
         guard let d = try? JSONSerialization.data(withJSONObject: orga.pourInterface()),
               let json = String(data: d, encoding: .utf8) else { return }
@@ -132,8 +132,10 @@ final class Pont: NSObject, ObservableObject {
     private func envoyerReponsesWidget() {
         guard let u = groupe?.appendingPathComponent("reponses.json"), let d = try? Data(contentsOf: u),
               let json = String(data: d, encoding: .utf8) else { return }
-        appelerJS("prepaNative.reponses(\(json))")
-        try? FileManager.default.removeItem(at: u)
+        // Effacées seulement une fois reçues par la page, et si le widget n'en a pas ajouté entre-temps.
+        web?.evaluateJavaScript("prepaNative.reponses(\(json));true") { _, erreur in
+            if erreur == nil, (try? Data(contentsOf: u)) == d { try? FileManager.default.removeItem(at: u) }
+        }
     }
 }
 
@@ -174,7 +176,7 @@ extension Pont: WKScriptMessageHandler {
             #endif
         case "acces":
             await orga.demanderAcces()
-            await envoyerAgenda()
+            if orga.acces || orga.accesRappels { await envoyerAgenda() } else { appelerJS("prepaNative.refus()") }
         case "cocher":
             if let id = m["id"] as? String { try? orga.cocher(id: id) }
             await envoyerAgenda()
@@ -187,7 +189,7 @@ extension Pont: WKScriptMessageHandler {
                                    debut: debut, minutes: m["minutes"] as? Int ?? 60,
                                    lien: (m["lien"] as? String).flatMap(URL.init(string:)))
             } catch { ok = false }
-            appelerJS("prepaNative.planifie(\(ok))")
+            appelerJS("prepaNative.planifie(\(ok),false,\(orga.acces))")
             await envoyerAgenda()
         case "rappelQuotidien":
             if !orga.accesRappels { await orga.demanderAcces() }
@@ -262,7 +264,9 @@ extension Pont: WKScriptMessageHandler {
         let p = NSSavePanel()
         p.nameFieldStringValue = u.lastPathComponent
         p.allowedContentTypes = [.json]
-        if p.runModal() == .OK, let dest = p.url { try? FileManager.default.removeItem(at: dest); try? FileManager.default.copyItem(at: u, to: dest) }
+        if p.runModal() == .OK, let dest = p.url {
+            do { try Data(contentsOf: u).write(to: dest, options: .atomic) } catch { NSAlert(error: error).runModal() }
+        }
         #endif
     }
 }

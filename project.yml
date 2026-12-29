@@ -40,6 +40,7 @@ targets:
         ATSApplicationFontsPath: "."
         LSApplicationCategoryType: public.app-category.education
         ITSAppUsesNonExemptEncryption: false
+        NSPhotoLibraryAddUsageDescription: Pour enregistrer une photo de tes erreurs dans Photos.
         NSCalendarsFullAccessUsageDescription: Pour afficher tes prochains cours sur l’Accueil et y planifier tes révisions.
         NSCameraUsageDescription: Pour photographier tes documents et tes copies.
         NSRemindersFullAccessUsageDescription: Pour afficher tes devoirs et tes choses à faire, et y ajouter des rappels.
