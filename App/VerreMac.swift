@@ -123,7 +123,7 @@ private enum Fine {
     #else
     static let bouton: CGFloat = 50, bord: CGFloat = 4, gonfle: CGFloat = 8, mot: CGFloat = 18
     #endif
-    static let dessin: CGFloat = 0.48     // logos, par rapport à la hauteur
+    static let dessin: CGFloat = 0.56     // logos, par rapport à la hauteur
 }
 
 @available(iOS 26.0, macOS 26.0, *)
