@@ -13,6 +13,7 @@ struct ReponseMot: AppIntent {
         var i = Instantane.lire()
         i.motsDus.removeAll { $0.id == id }
         i.faitsAujourdhui += 1
+        i.date = .now
         i.ecrire()
         // L'app relit la file « reponses.json » au lancement pour mettre à jour
         // la boîte de Leitner (box, due, err) puis synchroniser.
