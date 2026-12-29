@@ -96,6 +96,7 @@ private let clair = Color(red: 0.953, green: 0.945, blue: 0.918)
 @MainActor final class EtatChoix: ObservableObject {
     @Published private(set) var verre: Verre
     @Published var choisi: Int
+    @Published var defile = false     // iPhone, iPad : le doigt fait défiler la page, il ne choisit rien
     private(set) var images: [Dessin?]
     var gauche: Dessin? { verre.gauche.flatMap(Dessin.init(data:)) }
     let agir: (String) -> Void
@@ -197,7 +198,7 @@ struct ChoixVerre: View {
         let brut = glisse ?? milieux[min(n - 1, max(0, etat.choisi))]
         let x = brut < premier ? premier - elastique(premier - brut) : (brut > dernier ? dernier + elastique(brut - dernier) : brut)   // milieu de la bulle
         let iw = largeur(x, milieux, cases)
-        let actif = appuie || glisse != nil
+        let actif = !etat.defile && (appuie || glisse != nil)
         let hRepos = h - 2 * b, hAppui = h + (fixe ? Fine.gonfle : 8)
         let bw = iw + (actif ? min(iw * 0.28, fixe ? 18 : 26) : 0)
         let l = b + x - bw / 2
@@ -235,8 +236,12 @@ struct ChoixVerre: View {
         .contentShape(Capsule())
         .gesture(DragGesture(minimumDistance: 0, coordinateSpace: .local)
             .updating($appuie) { _, s, _ in if !s { s = true } }
-            .onChanged { g in if glisse != nil || abs(g.translation.width) > 6 { glisse = g.location.x - b } }
+            .onChanged { g in
+                if etat.defile { glisse = nil; return }
+                if glisse != nil || abs(g.translation.width) > 6 { glisse = g.location.x - b }
+            }
             .onEnded { g in
+                if etat.defile { glisse = nil; return }
                 if glisse == nil && abs(g.translation.height) > 10 { return }   // geste vertical : c'est un défilement, pas un choix
                 let p = glisse ?? g.location.x - b
                 glisse = nil

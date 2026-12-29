@@ -85,6 +85,8 @@ private let jaune = UIColor(red: 0.949, green: 0.757, blue: 0.306, alpha: 1)
     private var haut: CGFloat = 0
     private var controle: Task<Void, Never>?
     private var pose = false
+    private var lien: CADisplayLink?
+    private var elan: CGFloat = 0, depart: CGFloat = 0, instant: CFTimeInterval = 0
 
     init(web: WKWebView, agir: @escaping (String, String) -> Void, prets: @escaping (Bool) -> Void) {
         self.web = web; self.agir = agir; self.prets = prets
@@ -132,6 +134,7 @@ private let jaune = UIColor(red: 0.949, green: 0.757, blue: 0.306, alpha: 1)
             vues[v.id]?.removeFromSuperview()
             let n = v.estRoue ? roue(v) : bulle(v)
             vues[v.id] = n
+            if !v.fixe { n.addGestureRecognizer(glissement(v.id)) }
             (v.fixe ? plateauFixe : plateau).addSubview(n)
         }
         bulles[v.id]?.etat.mettre(v)
@@ -210,9 +213,62 @@ private let jaune = UIColor(red: 0.949, green: 0.757, blue: 0.306, alpha: 1)
         haut = y
         if zone?.window == nil { suivre() } else { controler() }
     }
+    // MARK: Faire défiler la page en partant d'un bouton
+    /// Les boutons sont à côté de la vue qui défile : un doigt posé dessus ne la ferait pas bouger. On la déplace donc nous-mêmes, avec l'élan d'Apple.
+    private func glissement(_ id: String) -> UIPanGestureRecognizer {
+        let g = UIPanGestureRecognizer(target: self, action: #selector(tirer(_:)))
+        g.name = id
+        g.maximumNumberOfTouches = 1
+        g.delegate = self
+        return g
+    }
+    private func bouger(_ z: UIScrollView, _ y: CGFloat) -> Bool {
+        let i = z.adjustedContentInset, mini = -i.top, maxi = max(mini, z.contentSize.height + i.bottom - z.bounds.height)
+        let but = min(maxi, max(mini, y))
+        z.contentOffset.y = but
+        return but == y
+    }
+    @objc private func tirer(_ g: UIPanGestureRecognizer) {
+        let etat = g.name.flatMap { bulles[$0]?.etat }
+        switch g.state {
+        case .began, .changed:
+            if g.state == .began { arreter(); etat?.defile = true; depart = zone?.contentOffset.y ?? 0 }
+            if let zone { _ = bouger(zone, depart - g.translation(in: web).y) }
+        case .ended, .cancelled, .failed:
+            // après la fin du geste de la bulle, qui ne doit rien choisir
+            Task { @MainActor in try? await Task.sleep(for: .milliseconds(80)); etat?.defile = false }
+            let v = -g.velocity(in: web).y
+            if g.state == .ended, zone != nil, abs(v) > 60 {
+                elan = v; instant = CACurrentMediaTime()
+                let l = CADisplayLink(target: self, selector: #selector(continuer(_:)))
+                l.add(to: .main, forMode: .common); lien = l
+            }
+        default: break
+        }
+    }
+    @objc private func continuer(_ l: CADisplayLink) {
+        guard let zone, zone.window != nil, !zone.isTracking else { arreter(); return }
+        let t = CACurrentMediaTime(), dt = min(0.05, t - instant)
+        instant = t
+        let suite = bouger(zone, zone.contentOffset.y + elan * dt)
+        elan *= pow(UIScrollView.DecelerationRate.normal.rawValue, dt * 1000)
+        if !suite || abs(elan) < 12 { arreter() }
+    }
+    private func arreter() { lien?.invalidate(); lien = nil }
     private func placer(_ y: CGFloat) { if plateau.bounds.origin.y != y { plateau.bounds.origin.y = y } }
     /// Page rechargée : elle a oublié que les boutons sont là
     func recommencer() { pose = false }
+}
+
+@available(iOS 26.0, *)
+extension Verres: UIGestureRecognizerDelegate {
+    func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
+        guard let g = g as? UIPanGestureRecognizer, let zone, zone.contentSize.height > zone.bounds.height else { return false }
+        let v = g.velocity(in: web)
+        return abs(v.y) > abs(v.x)
+    }
+    /// Avec le geste de la bulle, qui commence dès que le doigt se pose
+    func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith autre: UIGestureRecognizer) -> Bool { true }
 }
 #endif
 #endif
