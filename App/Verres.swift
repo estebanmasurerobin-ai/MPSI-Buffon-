@@ -233,12 +233,13 @@ private let jaune = UIColor(red: 0.949, green: 0.757, blue: 0.306, alpha: 1)
         switch g.state {
         case .began, .changed:
             if g.state == .began { arreter(); etat?.defile = true; depart = zone?.contentOffset.y ?? 0 }
+            instant = CACurrentMediaTime()
             if let zone { _ = bouger(zone, depart - g.translation(in: web).y) }
         case .ended, .cancelled, .failed:
             // après la fin du geste de la bulle, qui ne doit rien choisir
             Task { @MainActor in try? await Task.sleep(for: .milliseconds(80)); etat?.defile = false }
             let v = -g.velocity(in: web).y
-            if g.state == .ended, zone != nil, abs(v) > 60 {
+            if g.state == .ended, zone != nil, abs(v) > 60, CACurrentMediaTime() - instant < 0.08 {   // doigt arrêté avant de se lever : pas d'élan
                 elan = v; instant = CACurrentMediaTime()
                 let l = CADisplayLink(target: self, selector: #selector(continuer(_:)))
                 l.add(to: .main, forMode: .common); lien = l
@@ -267,6 +268,8 @@ extension Verres: UIGestureRecognizerDelegate {
         let v = g.velocity(in: web)
         return abs(v.y) > abs(v.x)
     }
+    /// Un doigt posé arrête la page, comme partout
+    func gestureRecognizer(_ g: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool { arreter(); return true }
     /// Avec le geste de la bulle, qui commence dès que le doigt se pose
     func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith autre: UIGestureRecognizer) -> Bool { true }
 }
