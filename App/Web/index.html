@@ -314,8 +314,10 @@ html[data-verres] :is([data-lg-seg].segw,.lg-capsule.gear){opacity:0;pointer-eve
 #sidetg{display:none}
 /* Un seul logo pour ouvrir et fermer le menu, toujours en haut (celui d'Apple) : ici menu ouvert ; menu fermé, il est dans la barre du haut */
 [data-dev=ipad] #sidetg,[data-dev=mac] #sidetg{display:grid;place-items:center;position:fixed;z-index:7;box-sizing:border-box;top:calc(var(--ht) + 4px);left:20px;width:48px;height:48px;min-height:0;padding:0;border-radius:14px;background:none;border:0;color:var(--ink);cursor:pointer;transition:background .2s}
-#sidetg svg{width:calc(var(--tg) * .64);height:calc(var(--tg) * .64);stroke-width:1.5!important}html{--tg:36px}html[data-dev=mac]{--tg:28px}html:is([data-dev=ipad],[data-dev=mac]) #sidetg{width:var(--tg);height:var(--tg);top:calc(var(--ht) + 27px - var(--tg)/2);border-radius:50%;background:rgba(255,255,255,.14)}html:not(.etroit):is([data-dev=ipad],[data-dev=mac]) #sidetg{left:calc(var(--sw) - 18px - var(--tg))}#sidetg::before{content:"";position:absolute;inset:-6px;border-radius:50%} /* petit rond, zone à toucher plus large */#sidetg:hover{background:rgba(242,193,78,.12);color:#f2c14e}
-html.etroit #sidetg{left:calc((var(--sw) - var(--tg))/2)!important}
+#sidetg svg{width:36px;height:36px;stroke-width:1.5!important}html:not(.etroit):is([data-dev=ipad],[data-dev=mac]) #sidetg{left:calc(var(--sw) - 62px)}html:is([data-dev=ipad],[data-dev=mac]) #sidetg{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14)}#sidetg:hover{background:rgba(242,193,78,.12);color:#f2c14e}
+html.etroit #sidetg{left:calc((var(--sw) - 48px)/2)!important}
+/* Mac seulement : petit rond (demande du 29/12), zone à cliquer un peu plus large ; l'iPad garde le sien */
+html[data-dev=mac] #sidetg{width:28px;height:28px;top:calc(var(--ht) + 13px)}html[data-dev=mac] #sidetg svg{width:18px;height:18px}html[data-dev=mac]:not(.etroit) #sidetg{left:calc(var(--sw) - 46px)}html[data-dev=mac].etroit #sidetg{left:calc((var(--sw) - 28px)/2)!important}html[data-dev=mac] #sidetg::before{content:"";position:absolute;inset:-6px;border-radius:50%}
 html[data-dev] #side.side,html[data-dev=ipad] #side,html[data-dev=mac] #side{padding-top:calc(var(--ht) + 58px)!important}#side .sh-top.sh-top{height:0}
 [data-dev=ipad] #side,[data-dev=mac] #side{transition:transform .3s ease}
 [data-dev=ipad] #content,[data-dev=mac] #content{transition:left .3s ease}
