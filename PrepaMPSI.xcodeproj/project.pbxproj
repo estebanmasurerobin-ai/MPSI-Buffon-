@@ -13,7 +13,6 @@
 		37E3468D6728437DBFA09349 /* OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 56CC5DE6E35FCA778BE08894 /* OFL.txt */; };
 		45BA3CD50DAB39F9B63C65A7 /* PrepaWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 113438468845737B2FBE6CEC /* PrepaWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		4C132DBB94A176749D5DB865 /* Lentille.metallib in Resources */ = {isa = PBXBuildFile; fileRef = 0782992E38C19C176D542AC9 /* Lentille.metallib */; };
-		4D9D4183C46EB8AEE3D5804E /* Lecture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93BBC4BC546CC1D8A5E19EEB /* Lecture.swift */; };
 		71435008843FB8CDDA5561F7 /* BarreApple.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD6F3325375B48C86B8BE10F /* BarreApple.swift */; };
 		73E04A4821607866434866AD /* Partage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A34D631D8B421E4422C51A11 /* Partage.swift */; };
 		9E6DD59CDCAEFFCBBBA27792 /* Intentions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65EA7C95D20C16D20361CFED /* Intentions.swift */; };
@@ -89,9 +88,7 @@
 				AB4D6FC497741521435B505A /* Assets.xcassets */,
 				AD6F3325375B48C86B8BE10F /* BarreApple.swift */,
 				075408CFFA1490BB4E896DBE /* Info.plist */,
-				93BBC4BC546CC1D8A5E19EEB /* Lecture.swift */,
 				0782992E38C19C176D542AC9 /* Lentille.metallib */,
-				B6A0CD7FD386BDFD4205FFEB /* LentilleIOS.metallib */,
 				F947ABDB6067C8825AE798E7 /* Organisation.swift */,
 				9C9A7E5869FD207895F35539 /* Pont.swift */,
 				E14BB47400BDB045A1D0B8AC /* PrepaApp.swift */,
@@ -247,7 +244,6 @@
 				A58992E09670C34760424DA6 /* Assets.xcassets in Resources */,
 				198AF11B93D0FD79B69A7A75 /* Fraunces.ttf in Resources */,
 				4C132DBB94A176749D5DB865 /* Lentille.metallib in Resources */,
-				BEC52DA1232D2F59CE3D36C1 /* LentilleIOS.metallib in Resources */,
 				2ABAA151AD226D9391A64ED5 /* OFL.txt in Resources */,
 				DA7E2686A87AB0DF1A99FE64 /* Web in Resources */,
 			);
