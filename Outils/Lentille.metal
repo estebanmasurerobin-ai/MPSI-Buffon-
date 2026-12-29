@@ -5,7 +5,7 @@ using namespace metal;
 
 // Sous-bulle de la bulle Liquid Glass : une lentille de la même forme que la bulle, sans couleur ni contour
 // (on ne la voit donc pas) ; seul son effet se voit. Le centre reste net ; près du bord, icônes et lettres
-// sont étirées vers la paroi, tout autour de la bulle, avec une fine frange de couleur (comme la barre d'Apple).
+// sont étirées vers la paroi, tout autour de la bulle, sans séparer les couleurs (Estéban : flou en haut de la bulle).
 //
 // b     : pour chaque bulle, [x, y, largeur, hauteur, force 0…1] dans le repère de la vue ; count = nombre de flottants.
 // Hors des bulles : rien n'est changé (la vue est ensuite découpée à la forme de la bulle).
@@ -25,14 +25,13 @@ using namespace metal;
         float2 n = len > 1e-3 ? o / len : (e.x > e.y ? float2(1, 0) : float2(0, 1));
         n *= float2(q.x < 0 ? -1 : 1, q.y < 0 ? -1 : 1);
         // force : nulle au centre, de plus en plus vive vers la paroi (profil d'un bord de verre arrondi)
-        float band = min(14.0, half_.y * 0.4);
+        // plus large en haut et en bas, pour que logos et lettres s'y étirent aussi ; douce sur les côtés, où elle dédoublait les logos
+        float haut = n.y * n.y;
+        float band = mix(min(14.0, half_.y * 0.4), half_.y * 0.8, haut);
         float t = clamp(1.0 + d / band, 0.0, 1.0);
         if (t <= 0) return layer.sample(p);
-        float s = band * 1.15 * k * (1.0 - sqrt(max(0.0, 1.0 - t * t)));
-        half4 cr = layer.sample(p - n * s * 1.14);
-        half4 cg = layer.sample(p - n * s);
-        half4 cb = layer.sample(p - n * s * 0.86);
-        return half4(cr.r, cg.g, cb.b, (cr.a + cg.a + cb.a) / 3.0h);
+        float s = band * mix(0.55, 0.5, haut) * k * (1.0 - sqrt(max(0.0, 1.0 - t * t)));
+        return layer.sample(p - n * s);
     }
     return layer.sample(p);
 }

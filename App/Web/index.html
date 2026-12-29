@@ -295,7 +295,7 @@ button.tcard.tcard.tcard{align-items:flex-start;text-align:left;justify-content:
 .row.set{align-items:center;gap:12px}.row.set select,.row.set input{width:auto;max-width:52%;margin:0}.row.set .tx{flex:1}
 :root[data-text=s]{--tz:.9}:root[data-text=l]{--tz:1.15}:root[data-text=s] #app{zoom:.9}:root[data-text=l] #app{zoom:1.15}
 :root.calm #app.enter{animation:none}:root.calm .sky i{transition:none}
-html[data-verres] :is([data-lg-seg].segw,.lg-capsule.gear){opacity:0;pointer-events:none}html[data-verres][data-native=iphone] body::after{display:none!important}
+html[data-verres] :is([data-lg-seg].segw,.lg-capsule.gear){opacity:0;pointer-events:none}
 .lg-seg.segw{display:flex;width:100%;margin:10px 0 16px}
 .lg-seg.segw>.mi{flex:1 1 0;min-width:0;padding:0 6px}
 .lg-seg.segw .lg-tint-o{padding:0 6px}
@@ -588,14 +588,14 @@ html[data-native=iphone] body:not(.kfull):not(.imm)::after{content:'';position:f
 #side .sdef{flex:1 1 0;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:18px;--h:0px;--b:0px;-webkit-mask-image:linear-gradient(#0000,#000 var(--h),#000 calc(100% - var(--b)),#0000);mask-image:linear-gradient(#0000,#000 var(--h),#000 calc(100% - var(--b)),#0000)}
 #side .sdef::-webkit-scrollbar{display:none}#side .sdef.sh{--h:34px}#side .sdef.sb{--b:44px}
 #side .sbas{flex:none;padding:10px 0 max(14px,env(safe-area-inset-bottom,0px));border-top:1px solid rgba(142,155,180,.16)}
-#side .sgrp{gap:8px}
-#side .si{min-height:54px;box-sizing:border-box}
-html:not(.etroit)[data-dev=ipad] #side .si,html:not(.etroit)[data-dev=mac] #side .si{font-size:20px;line-height:1.2;gap:18px;padding:8px 12px;min-height:61px}
-html:not(.etroit)[data-dev=ipad] #side .si svg,html:not(.etroit)[data-dev=mac] #side .si svg{width:40px;height:40px;stroke-width:1.5}
-html:not(.etroit)[data-dev=ipad]{--sw:328px}html:not(.etroit)[data-dev=mac]{--sw:calc(308px * var(--mz,1))}
-html:not(.etroit)[data-dev=ipad] #side .slab,html:not(.etroit)[data-dev=mac] #side .slab{font-size:24px;margin:32px 12px 13px;padding-bottom:9px}
-html.etroit.etroit{--sw:88px}
-html.etroit #side .si{min-height:60px;border-radius:14px}html.etroit #side .si svg{width:38px;height:38px;stroke-width:1.5}
+#side .sgrp{gap:6px}
+#side .si{min-height:50px;box-sizing:border-box}
+html:not(.etroit)[data-dev=ipad] #side .si,html:not(.etroit)[data-dev=mac] #side .si{font-size:17px;line-height:1.2;gap:15px;padding:6px 11px;min-height:51px}
+html:not(.etroit)[data-dev=ipad] #side .si svg,html:not(.etroit)[data-dev=mac] #side .si svg{width:33px;height:33px;stroke-width:1.5}
+html:not(.etroit)[data-dev=ipad]{--sw:284px}html:not(.etroit)[data-dev=mac]{--sw:calc(268px * var(--mz,1))}
+html:not(.etroit)[data-dev=ipad] #side .slab,html:not(.etroit)[data-dev=mac] #side .slab{font-size:30px;font-weight:600;margin:30px 11px 12px;padding-bottom:9px}
+html.etroit.etroit{--sw:78px}
+html.etroit #side .si{min-height:51px;border-radius:13px}html.etroit #side .si svg{width:32px;height:32px;stroke-width:1.5}
 html.etroit #side .slab{margin:20px 14px!important}
 .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}[data-dev=iphone] .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:600px){.stack tr+tr{border-top:1px solid var(--hair)}}
@@ -1179,16 +1179,18 @@ const verres=(()=>{
   if(!c.contains('imm')&&!c.contains('kfull')){const z=parseFloat(getComputedStyle(app).zoom)||1,f=echelle(z),o=cont.getBoundingClientRect();if(ob)ob.takeRecords();
    for(const e of app.querySelectorAll('[data-lg-seg][data-k],.lg-capsule.gear')){const r=e.getBoundingClientRect();if(!r.width)continue;const seg=e.dataset.k,ops=seg?[...e.querySelectorAll(':scope>.mi')]:[e.querySelector('.lg-btn')];
     const it={id:seg||'roue',x:r.left*f-o.left+cont.scrollLeft,y:r.top*f-o.top+cont.scrollTop,w:r.width*f,h:r.height*f,z,sel:ops.findIndex(b=>b.getAttribute('aria-checked')==='true'),ops:ops.map(b=>{const s=b.querySelector('svg.tgi')||(seg?null:b.querySelector('svg'));return{v:b.dataset.value||'',l:b.getAttribute('aria-label')||b.textContent,img:s?image(s):''}})};
-    if(!it.ops.some(x=>x.img===null))items.push(it)}}
-  const m={type:'verres',items,haut:cont.scrollTop,cadre:[cont.offsetLeft,cont.clientWidth,cont.clientHeight],voile:h.dataset.native==='iphone'&&!c.contains('imm')&&!c.contains('kfull')},j=JSON.stringify(m.items)+m.cadre+m.voile;
+    if(!it.ops.some(x=>x.img===null))items.push(it)}
+   const b=$('#haut'),r=b.getBoundingClientRect(),l=[...b.querySelectorAll('.segw>.mi')],g=image(b.querySelector('.hb svg')),d=l.map(x=>{const s=x.querySelector('svg.tgi');return s?image(s):''});
+   if(r.width&&g!==null&&!d.includes(null))items.push({id:'haut',fixe:true,gauche:g,x:r.left-o.left,y:r.top-o.top,w:r.width,h:r.height,z:1,sel:l.findIndex(x=>x.getAttribute('aria-checked')==='true'),ops:l.map((x,i)=>({v:x.dataset.value,l:x.getAttribute('aria-label')||x.textContent,img:d[i],b:x.getBoundingClientRect().width}))})}
+  const m={type:'verres',items,haut:cont.scrollTop,cadre:[cont.offsetLeft,cont.clientWidth,cont.clientHeight],voile:h.dataset.native==='iphone'&&!h.classList.contains('couche')&&!c.contains('imm')&&!c.contains('kfull'),bande:h.dataset.native==='mac'&&!c.contains('imm')&&!c.contains('kfull')},j=JSON.stringify(m.items)+m.cadre+m.voile+m.bande;
   if(j===der)return;der=j;nat(m)};
  const bientot=()=>{if(!t)t=setTimeout(envoyer,0)};
- ob=new MutationObserver(bientot);ob.observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-checked','open','hidden']});ob.observe(document.body,{attributes:true,attributeFilter:['class']});ob.observe(h,{attributes:true,attributeFilter:['data-dev','data-text','class','style']});
+ ob=new MutationObserver(bientot);ob.observe(app,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-checked','open','hidden']});ob.observe($('#haut'),{subtree:true,attributes:true,attributeFilter:['aria-checked']});ob.observe(document.body,{attributes:true,attributeFilter:['class']});ob.observe(h,{attributes:true,attributeFilter:['data-dev','data-text','class','style']});
  const ro=new ResizeObserver(bientot);ro.observe(app);ro.observe(cont);document.fonts?.ready.then(bientot);
  cont.addEventListener('scroll',()=>nat({type:'verresHaut',haut:cont.scrollTop}),{passive:true});
  /* Logos préparés d'avance : aucun trou à la première ouverture d'une page */
  setTimeout(()=>{for(const d of new Set(Object.values(TIC))){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.innerHTML=d;image(s)}},0);
- return{envoyer:bientot,choisi(id,v){if(id==='roue'){nav('reglages');return}const e=[...app.querySelectorAll('[data-lg-seg][data-k]')].find(x=>x.dataset.k===id),b=e&&[...e.querySelectorAll(':scope>.mi')].find(x=>x.dataset.value===v);if(!b||b.getAttribute('aria-checked')==='true')return;
+ return{envoyer:bientot,choisi(id,v){if(id==='roue'){nav('reglages');return}if(id==='haut'){allerHaut(v);return}const e=[...app.querySelectorAll('[data-lg-seg][data-k]')].find(x=>x.dataset.k===id),b=e&&[...e.querySelectorAll(':scope>.mi')].find(x=>x.dataset.value===v);if(!b||b.getAttribute('aria-checked')==='true')return;
   e.querySelectorAll(':scope>.mi').forEach(x=>x.setAttribute('aria-checked',x===b?'true':'false'));segAct(b)}};
 })();
 /* Choix à bulle (moteur liquid-glass-complet.js) : on garde les mêmes éléments d'un rendu à l'autre pour que la bulle glisse */
@@ -1528,9 +1530,9 @@ const drawSide=p=>{const el=document.getElementById('side');if(!el||document.doc
  const it=(href,ic,t,sm)=>`<a class="si${on(href)}" href="${href}" title="${t}">${sico(ic,sm)}<span>${t}</span></a>`;
  const subs=['maths','physique','chimie','info','si'].filter(x=>SUB[x]).map(x=>it('#s-'+x,DOTI[x],SUB[x].n,1)).join('')+it('#francais',DOTI.francais,'Français-philo',1)+LANGS().map(x=>it('#l-'+encodeURIComponent(x.toLowerCase()),DOTI[x.toLowerCase()]||DOTI.lang,esc(x),1)).join('');
  const mac=document.documentElement.dataset.dev==='mac';
- const html=`<div class="sh-top"></div><div class="sdef"><nav class="sgrp">${it('#accueil',SIC.accueil,'Accueil')}${it('#matieres',SIC.matieres,'Matières')}${mac?'':it('#scan',SIC.scan,'Scanner')}</nav>
+ const html=`<div class="sh-top"></div><div class="sdef"><p class="slab">Principal</p><nav class="sgrp">${it('#accueil',SIC.accueil,'Accueil')}${it('#matieres',SIC.matieres,'Matières')}${it('#scan',SIC.scan,'Scanner')}</nav>
  <p class="slab">Matières</p><nav class="sgrp">${subs}</nav>
- <p class="slab">Travail</p><nav class="sgrp">${it('#erreurs',SIC.erreurs,'Erreurs')}${it('#dsblanc',SIC.dsblanc,'DS blanc')}${it('#stats',SIC.stats,'Statistiques')}${it('#methode',SIC.methode,'Méthode')}${mac?it('#scan',SIC.scan,'Importer une photo',1):''}</nav>
+ <p class="slab">Travail</p><nav class="sgrp">${it('#erreurs',SIC.erreurs,'Erreurs')}${it('#dsblanc',SIC.dsblanc,'DS blanc')}${it('#stats',SIC.stats,'Statistiques')}${it('#methode',SIC.methode,'Méthode')}</nav>
  </div><nav class="sgrp sbas">${it('#reglages',SIC.reglages,'Réglages')}</nav>`;
  if(el._h!==html){const y=el.querySelector('.sdef')?.scrollTop||0;el._h=html;el.innerHTML=html;const d=el.querySelector('.sdef');d.scrollTop=y;d.addEventListener('scroll',bordSide,{passive:true});
   const a=d.querySelector('.si.on');if(a){const r=a.getBoundingClientRect(),c=d.getBoundingClientRect();if(r.top<c.top+34)d.scrollTop-=c.top+34-r.top;else if(r.bottom>c.bottom-44)d.scrollTop+=r.bottom-c.bottom+44}}
@@ -1560,9 +1562,9 @@ const blocks=html=>{const parts=html.split(/(?=<h2[ >])/);return parts[0]+`<div 
 const NAT=!!window.webkit?.messageHandlers?.prepa;
 const nat=m=>{try{window.webkit.messageHandlers.prepa.postMessage(m)}catch(e){}};
 let AG=null; // {evenements:[{t,d,f,j,lieu,c}], listes:{nom:[{id,t,d}]}, calendriers:[], listesRappels:[]}
-window.prepaNative={coches(o){setCoche(o.cle,o.choisis)},bm(n,t){BMST=[n,t];const e=document.getElementById('bmst');if(e)e.textContent=n+' / '+t},dl(n,t){DLST=[n,t];const e=document.getElementById('dlst');if(e)e.textContent=n+' / '+t},planifie(ok,rap){calMsg(ok?(rap?'Rappel ajouté à Rappels.':'Ajouté à ton Calendrier.'):'Pas ajouté : autorise '+(rap?'Rappels':'le Calendrier')+' dans les réglages de l’appareil.')},agenda(a){AG=a;if(['accueil','reglages'].includes(parse().v)&&!saisie())render()},go(h){location.hash=h},onglet(v){nav(v)},verresPrets(on){on?document.documentElement.dataset.verres='1':delete document.documentElement.dataset.verres},verre(id,v){verres.choisi(id,v)},reponses(l){for(const r of l||[]){const v=S.vocab[r.id];if(v)grade(v,r.su==='1','')}render()}};
+window.prepaNative={lu(n,r){const f=LUS[n];delete LUS[n];if(f)f(r)},coches(o){setCoche(o.cle,o.choisis)},bm(n,t){BMST=[n,t];const e=document.getElementById('bmst');if(e)e.textContent=n+' / '+t},dl(n,t){DLST=[n,t];const e=document.getElementById('dlst');if(e)e.textContent=n+' / '+t},planifie(ok,rap){calMsg(ok?(rap?'Rappel ajouté à Rappels.':'Ajouté à ton Calendrier.'):'Pas ajouté : autorise '+(rap?'Rappels':'le Calendrier')+' dans les réglages de l’appareil.')},agenda(a){AG=a;if(['accueil','reglages','edt'].includes(parse().v)&&!saisie())render()},go(h){location.hash=h},onglet(v){nav(v)},verresPrets(on){on?document.documentElement.dataset.verres='1':delete document.documentElement.dataset.verres},verre(id,v){verres.choisi(id,v)},reponses(l){for(const r of l||[]){const v=S.vocab[r.id];if(v)grade(v,r.su==='1','')}render()}};
 /* Tous les documents à garder sur l'appareil (app native) : PDF des sites et notebooks, sauf Bertault et BibMath */
-let DLST=null,BMST=null,AGI=0;const APPV='29 déc. 1 h 07';
+let DLST=null,BMST=null,AGI=0;const APPV='29 déc. 1 h 12';
 const allDocs=()=>{const out=new Set(),add=x=>{if(!x)return;if(x.nb){out.add(nbSrc(x.nb));return}for(const u of [x.u,x.u2]){if(!u||!/^https?:/.test(u)||/bertault|bibmath/i.test(u))continue;const m=u.match(/drive\.google\.com\/file\/d\/([^/]+)/);if(m)out.add('https://drive.usercontent.google.com/download?id='+m[1]+'&export=download');else if(/\.pdf($|\?)/i.test(u))out.add(u)}};
  for(const k in SUB){const s=SUB[k];for(const c of s.ch){for(const t of ['cours','exos','dm'])(c[t]||[]).forEach(add);for(const t of ['cours','exos'])carFor(c.id,t).forEach(add)}[].concat(s.extra||[]).forEach(e=>(e.items||[]).forEach(add));carExtra(k).forEach(([t,a])=>a.forEach(add))}
  try{(THEME.l||[]).forEach(add);LMETH.forEach(add)}catch(e){}return [...out]};

@@ -156,6 +156,8 @@ extension Pont: WKScriptMessageHandler {
             // Le lien d'abord : l'agenda peut être long à lire.
             pagePrete = true
             if let u = lienEnAttente { lienEnAttente = nil; ouvrir(u) }
+            await envoyerAgenda()
+            envoyerReponsesWidget()
         case "verres", "verresHaut":
             #if os(iOS) && compiler(>=6.2)
             if #available(iOS 26.0, *), let v = verres as? Verres {
